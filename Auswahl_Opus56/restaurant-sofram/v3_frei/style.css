@@ -1,0 +1,233 @@
+/* Opus 5.6, Auswahltest: Streifentuch: das Tischtuch hat sieben Bahnen, am Ruhetag bleiben nur die Fäden */
+@font-face { font-family: "Bricolage Grotesque"; src: url("../../../fonts/BricolageGrotesque.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+:root {
+  --grund: #FFFFFF;
+  --text: #2E0F2A;
+  --akzent: #C4243F;
+  --auf-akzent: #FFFFFF;
+  --flaeche: #FBE4DC;
+  --aubergine: #3D1238;
+  --orange: #F5A03C;
+  --tuerkis: #8FD3CB;
+  --rosa: #F6B9BF;
+  --linie: #C4243F;
+  --ueberschrift: #A81C35;
+  --service: #2E0F2A;
+  --auf-service: #FFFFFF;
+  --service-akzent: #F5A03C;
+  --ecke: 0.5rem;
+  --rand: 1.25rem;
+  --schrift: "Bricolage Grotesque", "Segoe UI", sans-serif;
+}
+/* --- Basis: für alle Archetypen gleich --- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  background: var(--grund);
+  scrollbar-color: var(--akzent) var(--flaeche);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--grund);
+  color: var(--text);
+  caret-color: var(--akzent);
+  font-family: var(--schrift);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+::selection { background: var(--akzent); color: var(--auf-akzent); }
+h1, h2, p, dl, dd, ul, ol, address { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+address { font-style: normal; }
+img, svg { display: block; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+
+/* Alles in der Service-Farbe (Band oben, Angebot unten) kommt von uns, der Rest ist die Seite des Betriebs. */
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.5rem var(--rand);
+  background: var(--service);
+  color: var(--auf-service);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.band a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.85rem;
+  background: var(--auf-service);
+  color: var(--service);
+  border-radius: var(--ecke);
+  font-weight: 700;
+  text-decoration: none;
+}
+.band a:hover, .knopf--ja:hover { text-decoration: underline; }
+
+/* Name, Status, Knöpfe */
+h1 span { display: block; }
+.unterzeile { font-size: 1.125rem; line-height: 1.35; }
+.status { font-size: 1.125rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.status strong { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.status i { display: none; }
+.knoepfe { display: grid; max-width: 32rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.knopf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: var(--ecke);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.knopf span { font-size: 0.9375rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.knopf--rand { padding-inline: 0.25rem; }
+.knopf--rand span { white-space: normal; }
+.knopf:active { transform: translateY(1px); }
+
+/* Unterer Teil der Betriebsseite */
+.innen {
+  display: grid;
+  gap: 2.75rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3rem var(--rand) 3.5rem;
+}
+.stichworte h2, .weg h2, .platzhalter h2 { color: var(--ueberschrift); }
+.stichworte ul { display: flex; flex-wrap: wrap; column-gap: 0.25em; margin-top: 0.35rem; font-size: 2.625rem; line-height: 1.1; font-weight: 700; }
+.stichworte li:not(:last-child)::after { content: ","; }
+.weg address { margin-top: 0.5rem; font-size: 1.25rem; }
+.textlink { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 700; }
+.textlink:hover { text-decoration-thickness: 2px; }
+.platzhalter { padding-top: 1.25rem; border-top: 2px dashed var(--linie); }
+.platzhalter p { margin-top: 0.5rem; max-width: 45ch; }
+
+/* Angebot */
+.angebot { background: var(--service); color: var(--auf-service); }
+.angebot__innen { display: grid; gap: 2rem; max-width: 76rem; margin: 0 auto; padding: 3rem var(--rand); }
+.angebot h2 { font-size: 1.875rem; }
+.preis { margin: 0.75rem 0 0.5rem; font-size: 5rem; line-height: 1; font-weight: 700; font-variant-numeric: lining-nums; }
+.angebot__preis p { max-width: 45ch; }
+.angebot ol { counter-reset: schritt; display: grid; gap: 0.85rem; margin-bottom: 1.5rem; }
+.angebot ol li { counter-increment: schritt; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); font-size: 1.1875rem; line-height: 1.4; }
+.angebot ol li::before { content: counter(schritt); font-weight: 700; color: var(--service-akzent); }
+.knopf--ja { min-height: 3.75rem; background: var(--auf-service); border-color: var(--auf-service); color: var(--service); }
+.angebot__klein { font-size: 1rem; max-width: 62ch; }
+.fuss { padding: 1.25rem var(--rand) 1.75rem; background: var(--service); color: var(--auf-service); font-size: 0.9375rem; }
+.fuss a { display: inline-flex; align-items: center; min-height: 3rem; }
+
+@media (max-width: 22.4rem) {
+  .band a { flex: 0 0 8rem; text-align: center; }
+}
+@media (min-width: 75rem) {
+  .band { justify-content: flex-end; gap: 1.5rem; }
+  .status strong { display: inline; font-size: inherit; }
+  .status { font-size: 1.625rem; }
+  .status i { display: inline; font-style: normal; }
+  .knoepfe { grid-template-columns: repeat(2, 14.5rem); }
+  .innen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 5rem; }
+  .stichworte ul { font-size: 4rem; }
+  .innen:not(:has(.stichworte)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
+  .innen:not(:has(.stichworte)) .weg { padding-top: calc(1.25rem + 2px); }
+  .angebot__innen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 3rem; }
+  .fuss { padding-inline: max(4rem, calc((100% - 76rem) / 2)); }
+  .angebot__klein { grid-column: 1 / -1; }
+  .preis { font-size: 7rem; }
+  .knopf--ja { max-width: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knopf { transition: none; }
+  .knopf:active { transform: none; }
+}
+
+/* --- Eigener Teil --- */
+.kopf { background: var(--aubergine); color: var(--auf-akzent); }
+.kopf__text { padding: 1.5rem var(--rand) 1.75rem; }
+h1 { font-weight: 700; line-height: 0.85; letter-spacing: -0.05em; }
+h1 span:first-child { font-size: 2.25rem; line-height: 1; letter-spacing: -0.03em; }
+h1 span:last-child { margin-left: -0.05em; font-size: clamp(5rem, 28vw, 8rem); }
+.unterzeile { margin-top: 1.25rem; }
+.status { margin-top: 0.9rem; }
+.status strong { color: var(--orange); }
+.knoepfe { margin-top: 1.1rem; }
+.knopf--voll { background: var(--orange); border-color: var(--orange); color: var(--text); }
+.knopf--voll:hover { background: var(--auf-akzent); border-color: var(--auf-akzent); }
+.knopf--rand:hover { background: var(--auf-akzent); color: var(--text); }
+/* Jede Bahn: Grundfarbe, zwei schmale Zierstreifen (z), feine Fäden (f) */
+.bahn {
+  display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; padding: 0.7rem var(--rand) 0.95rem;
+  background:
+    linear-gradient(var(--z), var(--z)) 0 calc(100% - 0.35rem) / 100% 0.3rem no-repeat,
+    linear-gradient(var(--z), var(--z)) 0 calc(100% - 0.9rem) / 100% 0.1rem no-repeat,
+    var(--b);
+  color: var(--s);
+}
+.bahn dt { font-size: 1.1875rem; font-weight: 600; }
+.bahn dd { font-size: 1.1875rem; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+.b1 { --b: var(--akzent); --z: var(--orange); --s: var(--auf-akzent); }
+.b2 { --b: var(--orange); --z: var(--akzent); --s: var(--text); }
+.b4 { --b: var(--tuerkis); --z: var(--aubergine); --s: var(--text); }
+.b5 { --b: var(--rosa); --z: var(--akzent); --s: var(--text); }
+.b6 { --b: var(--akzent); --z: var(--tuerkis); --s: var(--auf-akzent); }
+.b7 { --b: var(--orange); --z: var(--aubergine); --s: var(--text); }
+.b3 { --b: var(--rosa); --s: var(--auf-akzent); background: repeating-linear-gradient(90deg, var(--rosa) 0 1px, transparent 1px 0.55rem); }
+.b3 dt, .b3 dd { padding: 0.1rem 0.5rem; margin: 0 -0.5rem; background: var(--aubergine); }
+.bahn.heute dt::after { content: ", heute"; }
+.bahn.heute dt { font-weight: 800; }
+.tuch { padding-bottom: 1.5rem; background: linear-gradient(var(--aubergine), var(--aubergine)) 0 0 / 100% calc(100% - 1.5rem) no-repeat, var(--grund); }
+.tuch dl { position: relative; }
+.tuch dl::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 1.25rem; background: repeating-linear-gradient(90deg, var(--akzent) 0 2px, transparent 2px 0.55rem); }
+.stichworte ul { font-weight: 700; letter-spacing: -0.045em; }
+
+@media (min-width: 75rem) {
+  .kopf__text { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 5rem; align-items: end; padding: 2.75rem max(4rem, calc((100% - 76rem) / 2)) 3rem; }
+  h1 { grid-row: 1 / span 3; }
+  h1 span:first-child { font-size: 4.5rem; }
+  h1 span:last-child { font-size: 12.25rem; line-height: 0.82; }
+  .unterzeile { margin: 0; font-size: 1.375rem; align-self: end; }
+  .status { margin-top: 0.75rem; }
+  .status strong { display: block; font-size: 2rem; }
+  .status i { display: none; }
+  .knoepfe { margin-top: 1.5rem; }
+  .tuch { padding-bottom: 2.75rem; background-size: 100% calc(100% - 2.75rem); }
+  .tuch dl { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .tuch dl::after { display: none; }
+  .bahn::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 2.25rem; background: repeating-linear-gradient(90deg, var(--b) 0 3px, transparent 3px 0.6rem); }
+  .bahn {
+    position: relative; display: block; height: 24.5rem; padding: 1.5rem 0.5rem 1.5rem 1.25rem;
+    background:
+      linear-gradient(var(--z), var(--z)) calc(100% - 0.9rem) 0 / 0.75rem 100% no-repeat,
+      linear-gradient(var(--z), var(--z)) calc(100% - 2.15rem) 0 / 0.2rem 100% no-repeat,
+      linear-gradient(var(--z), var(--z)) 0 calc(100% - 4.5rem) / 100% 0.25rem no-repeat,
+      linear-gradient(var(--z), var(--z)) 0 calc(100% - 2rem) / 100% 1.75rem no-repeat,
+      linear-gradient(var(--z), var(--z)) 0 calc(100% - 1.25rem) / 100% 0.25rem no-repeat,
+      var(--b);
+  }
+  .bahn dt { font-size: 1.25rem; }
+  .bahn dd { max-width: 7.5rem; font-size: 1.5rem; line-height: 1.15; }
+  .b3 { background: repeating-linear-gradient(90deg, var(--rosa) 0 1px, transparent 1px 0.75rem); }
+  .b3 dt, .b3 dd { display: table; }
+  .bahn.heute dt { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+  .bahn.heute dt::after { content: ""; }
+}

@@ -1,0 +1,205 @@
+/* Opus 5.6, Auswahltest: Gedeckter Tisch: Name über die ganze Breite, die Zeichnung liegt ohne Kasten auf der Seite */
+@font-face { font-family: "Literata"; src: url("../../../fonts/Literata.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+:root {
+  --grund: #F9F5EC;
+  --text: #2B1D16;
+  --akzent: #9A3324;
+  --auf-akzent: #FFFFFF;
+  --flaeche: #EFE6D3;
+  --gruen: #47592A;
+  --linie: #47592A;
+  --ueberschrift: #47592A;
+  --service: #2B1D16;
+  --auf-service: #F9F5EC;
+  --service-akzent: #F0C9A0;
+  --ecke: 0.5rem;
+  --rand: 1.25rem;
+  --schrift: "Literata", Georgia, serif;
+}
+/* --- Basis: für alle Archetypen gleich --- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  background: var(--grund);
+  scrollbar-color: var(--akzent) var(--flaeche);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--grund);
+  color: var(--text);
+  caret-color: var(--akzent);
+  font-family: var(--schrift);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+::selection { background: var(--akzent); color: var(--auf-akzent); }
+h1, h2, p, dl, dd, ul, ol, address { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+address { font-style: normal; }
+img, svg { display: block; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+
+/* Alles in der Service-Farbe (Band oben, Angebot unten) kommt von uns, der Rest ist die Seite des Betriebs. */
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.5rem var(--rand);
+  background: var(--service);
+  color: var(--auf-service);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.band a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.85rem;
+  background: var(--auf-service);
+  color: var(--service);
+  border-radius: var(--ecke);
+  font-weight: 700;
+  text-decoration: none;
+}
+.band a:hover, .knopf--ja:hover { text-decoration: underline; }
+
+/* Name, Status, Knöpfe */
+h1 span { display: block; }
+.unterzeile { font-size: 1.125rem; line-height: 1.35; }
+.status { font-size: 1.125rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.status strong { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.status i { display: none; }
+.knoepfe { display: grid; max-width: 32rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.knopf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: var(--ecke);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.knopf span { font-size: 0.9375rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.knopf--rand { padding-inline: 0.25rem; }
+.knopf--rand span { white-space: normal; }
+.knopf:active { transform: translateY(1px); }
+
+/* Unterer Teil der Betriebsseite */
+.innen {
+  display: grid;
+  gap: 2.75rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3rem var(--rand) 3.5rem;
+}
+.stichworte h2, .weg h2, .platzhalter h2 { color: var(--ueberschrift); }
+.stichworte ul { display: flex; flex-wrap: wrap; column-gap: 0.25em; margin-top: 0.35rem; font-size: 2.625rem; line-height: 1.1; font-weight: 700; }
+.stichworte li:not(:last-child)::after { content: ","; }
+.weg address { margin-top: 0.5rem; font-size: 1.25rem; }
+.textlink { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 700; }
+.textlink:hover { text-decoration-thickness: 2px; }
+.platzhalter { padding-top: 1.25rem; border-top: 2px dashed var(--linie); }
+.platzhalter p { margin-top: 0.5rem; max-width: 45ch; }
+
+/* Angebot */
+.angebot { background: var(--service); color: var(--auf-service); }
+.angebot__innen { display: grid; gap: 2rem; max-width: 76rem; margin: 0 auto; padding: 3rem var(--rand); }
+.angebot h2 { font-size: 1.875rem; }
+.preis { margin: 0.75rem 0 0.5rem; font-size: 5rem; line-height: 1; font-weight: 700; font-variant-numeric: lining-nums; }
+.angebot__preis p { max-width: 45ch; }
+.angebot ol { counter-reset: schritt; display: grid; gap: 0.85rem; margin-bottom: 1.5rem; }
+.angebot ol li { counter-increment: schritt; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); font-size: 1.1875rem; line-height: 1.4; }
+.angebot ol li::before { content: counter(schritt); font-weight: 700; color: var(--service-akzent); }
+.knopf--ja { min-height: 3.75rem; background: var(--auf-service); border-color: var(--auf-service); color: var(--service); }
+.angebot__klein { font-size: 1rem; max-width: 62ch; }
+.fuss { padding: 1.25rem var(--rand) 1.75rem; background: var(--service); color: var(--auf-service); font-size: 0.9375rem; }
+.fuss a { display: inline-flex; align-items: center; min-height: 3rem; }
+
+@media (max-width: 22.4rem) {
+  .band a { flex: 0 0 8rem; text-align: center; }
+}
+@media (min-width: 75rem) {
+  .band { justify-content: flex-end; gap: 1.5rem; }
+  .status strong { display: inline; font-size: inherit; }
+  .status { font-size: 1.625rem; }
+  .status i { display: inline; font-style: normal; }
+  .knoepfe { grid-template-columns: repeat(2, 14.5rem); }
+  .innen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 5rem; }
+  .stichworte ul { font-size: 4rem; }
+  .innen:not(:has(.stichworte)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
+  .innen:not(:has(.stichworte)) .weg { padding-top: calc(1.25rem + 2px); }
+  .angebot__innen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 3rem; }
+  .fuss { padding-inline: max(4rem, calc((100% - 76rem) / 2)); }
+  .angebot__klein { grid-column: 1 / -1; }
+  .preis { font-size: 7rem; }
+  .knopf--ja { max-width: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knopf { transition: none; }
+  .knopf:active { transform: none; }
+}
+
+/* --- Eigener Teil --- */
+.kopf { overflow: hidden; }
+.kopf__text { position: relative; z-index: 1; padding: 1.5rem var(--rand) 0; }
+h1 { color: var(--akzent); font-weight: 600; line-height: 0.95; letter-spacing: -0.04em; }
+h1 span:first-child { font-size: 2rem; letter-spacing: -0.02em; }
+h1 span:last-child { margin-left: -0.04em; font-size: clamp(4.75rem, 25.5vw, 7.5rem); line-height: 0.9; }
+.unterzeile { margin-top: 0.9rem; }
+.status { margin-top: 1rem; }
+.status strong { color: var(--gruen); }
+.knoepfe { margin-top: 1.1rem; }
+.knopf--voll { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+.knopf--voll:hover { background: var(--text); border-color: var(--text); }
+.knopf--rand:hover { background: var(--text); color: var(--auf-service); }
+/* Der Rand der Zeichnung läuft weich aus, so entsteht auch bei kleinen Farbabweichungen kein Kasten */
+.zeichnung { margin: -1.25rem -4.5rem -2.25rem; }
+.zeichnung img { width: 100%; max-width: 42rem; height: auto; margin: 0 auto; -webkit-mask-image: radial-gradient(closest-side, var(--text) 86%, transparent); mask-image: radial-gradient(closest-side, var(--text) 86%, transparent); }
+.zeiten { position: relative; padding: 0 var(--rand); }
+.zeiten dl { max-width: 32rem; margin: 0 auto; }
+.zeiten dl > div { padding: 0.7rem 0; border-top: 2px solid var(--gruen); }
+.zeiten dt { font-size: 1rem; line-height: 1.3; }
+.zeiten dd { font-size: 1.375rem; line-height: 1.3; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+.zeiten .heute { color: var(--akzent); }
+.zeiten .heute dt { font-weight: 700; }
+.stichworte ul { font-weight: 600; letter-spacing: -0.03em; color: var(--akzent); }
+
+@media (min-width: 75rem) {
+  .kopf { position: relative; max-width: 84rem; margin: 0 auto; padding: 1.75rem 4rem 0; }
+  .kopf__text { padding: 0; pointer-events: none; }
+  .kopf__text a { pointer-events: auto; }
+  h1 { display: flex; align-items: baseline; gap: 1.5rem; }
+  h1 span:first-child { font-size: 4.25rem; letter-spacing: -0.035em; }
+  h1 span:last-child { margin: 0; font-size: 13.5rem; line-height: 0.85; }
+  .unterzeile { margin-top: 2.25rem; font-size: 1.375rem; }
+  .status { margin-top: 1.5rem; }
+  .status strong { display: block; font-size: 2rem; }
+  .status i { display: none; }
+  .knoepfe { margin-top: 1.75rem; grid-template-columns: 14.5rem; }
+  .zeichnung { position: absolute; top: 8rem; right: -0.5rem; width: 57rem; margin: 0; }
+  .zeichnung img { max-width: none; }
+  .zeiten { margin-top: 6.5rem; padding: 0; }
+  .zeiten dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; max-width: none; border-top: 2px solid var(--gruen); }
+  .zeiten dl > div { border: 0; padding: 0.9rem 0 0; }
+  .zeiten dt { font-size: 1.0625rem; }
+  .zeiten dd { font-size: 1.5rem; }
+}

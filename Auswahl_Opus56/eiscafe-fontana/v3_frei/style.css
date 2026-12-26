@@ -1,0 +1,216 @@
+/* Opus 5.6, Auswahltest: Fünf Kugeln: jeder geöffnete Tag ist eine Kugel, die Ruhetage stehen auf der Waffel */
+@font-face { font-family: "Bricolage Grotesque"; src: url("../../../fonts/BricolageGrotesque.ttf") format("truetype"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+:root {
+  --grund: #FFFFFF;
+  --text: #3A0A1E;
+  --akzent: #B8124A;
+  --auf-akzent: #FFFFFF;
+  --flaeche: #FCE1EA;
+  --k1: #FFE9A8;
+  --k2: #BFE3B4;
+  --k3: #FFC2A1;
+  --k4: #F9B6CC;
+  --k5: #BFE2F2;
+  --teig: #EDB256;
+  --rille: #C9822B;
+  --linie: #B8124A;
+  --ueberschrift: #B8124A;
+  --service: #3A0A1E;
+  --auf-service: #FFFFFF;
+  --service-akzent: #FFE9A8;
+  --ecke: 2rem;
+  --rand: 1.25rem;
+  --schrift: "Bricolage Grotesque", "Segoe UI", sans-serif;
+}
+/* --- Basis: für alle Archetypen gleich --- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  background: var(--grund);
+  scrollbar-color: var(--akzent) var(--flaeche);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--grund);
+  color: var(--text);
+  caret-color: var(--akzent);
+  font-family: var(--schrift);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+::selection { background: var(--akzent); color: var(--auf-akzent); }
+h1, h2, p, dl, dd, ul, ol, address { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+address { font-style: normal; }
+img, svg { display: block; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+
+/* Alles in der Service-Farbe (Band oben, Angebot unten) kommt von uns, der Rest ist die Seite des Betriebs. */
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.5rem var(--rand);
+  background: var(--service);
+  color: var(--auf-service);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.band a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.85rem;
+  background: var(--auf-service);
+  color: var(--service);
+  border-radius: var(--ecke);
+  font-weight: 700;
+  text-decoration: none;
+}
+.band a:hover, .knopf--ja:hover { text-decoration: underline; }
+
+/* Name, Status, Knöpfe */
+h1 span { display: block; }
+.unterzeile { font-size: 1.125rem; line-height: 1.35; }
+.status { font-size: 1.125rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.status strong { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.status i { display: none; }
+.knoepfe { display: grid; max-width: 32rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.knopf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: var(--ecke);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.knopf span { font-size: 0.9375rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.knopf--rand { padding-inline: 0.25rem; }
+.knopf--rand span { white-space: normal; }
+.knopf:active { transform: translateY(1px); }
+
+/* Unterer Teil der Betriebsseite */
+.innen {
+  display: grid;
+  gap: 2.75rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3rem var(--rand) 3.5rem;
+}
+.stichworte h2, .weg h2, .platzhalter h2 { color: var(--ueberschrift); }
+.stichworte ul { display: flex; flex-wrap: wrap; column-gap: 0.25em; margin-top: 0.35rem; font-size: 2.625rem; line-height: 1.1; font-weight: 700; }
+.stichworte li:not(:last-child)::after { content: ","; }
+.weg address { margin-top: 0.5rem; font-size: 1.25rem; }
+.textlink { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 700; }
+.textlink:hover { text-decoration-thickness: 2px; }
+.platzhalter { padding-top: 1.25rem; border-top: 2px dashed var(--linie); }
+.platzhalter p { margin-top: 0.5rem; max-width: 45ch; }
+
+/* Angebot */
+.angebot { background: var(--service); color: var(--auf-service); }
+.angebot__innen { display: grid; gap: 2rem; max-width: 76rem; margin: 0 auto; padding: 3rem var(--rand); }
+.angebot h2 { font-size: 1.875rem; }
+.preis { margin: 0.75rem 0 0.5rem; font-size: 5rem; line-height: 1; font-weight: 700; font-variant-numeric: lining-nums; }
+.angebot__preis p { max-width: 45ch; }
+.angebot ol { counter-reset: schritt; display: grid; gap: 0.85rem; margin-bottom: 1.5rem; }
+.angebot ol li { counter-increment: schritt; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); font-size: 1.1875rem; line-height: 1.4; }
+.angebot ol li::before { content: counter(schritt); font-weight: 700; color: var(--service-akzent); }
+.knopf--ja { min-height: 3.75rem; background: var(--auf-service); border-color: var(--auf-service); color: var(--service); }
+.angebot__klein { font-size: 1rem; max-width: 62ch; }
+.fuss { padding: 1.25rem var(--rand) 1.75rem; background: var(--service); color: var(--auf-service); font-size: 0.9375rem; }
+.fuss a { display: inline-flex; align-items: center; min-height: 3rem; }
+
+@media (max-width: 22.4rem) {
+  .band a { flex: 0 0 8rem; text-align: center; }
+}
+@media (min-width: 75rem) {
+  .band { justify-content: flex-end; gap: 1.5rem; }
+  .status strong { display: inline; font-size: inherit; }
+  .status { font-size: 1.625rem; }
+  .status i { display: inline; font-style: normal; }
+  .knoepfe { grid-template-columns: repeat(2, 14.5rem); }
+  .innen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 5rem; }
+  .stichworte ul { font-size: 4rem; }
+  .innen:not(:has(.stichworte)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
+  .innen:not(:has(.stichworte)) .weg { padding-top: calc(1.25rem + 2px); }
+  .angebot__innen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 3rem; }
+  .fuss { padding-inline: max(4rem, calc((100% - 76rem) / 2)); }
+  .angebot__klein { grid-column: 1 / -1; }
+  .preis { font-size: 7rem; }
+  .knopf--ja { max-width: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knopf { transition: none; }
+  .knopf:active { transform: none; }
+}
+
+/* --- Eigener Teil --- */
+.kopf { overflow: hidden; background: var(--akzent); color: var(--auf-akzent); }
+.kopf__text { padding: 1.5rem var(--rand) 0; }
+h1 { font-weight: 800; font-size: clamp(4rem, 23.5vw, 7rem); line-height: 0.82; letter-spacing: -0.055em; margin-left: -0.04em; }
+.unterzeile { margin-top: 1.25rem; }
+.status { margin-top: 1rem; }
+.status strong { color: var(--k1); }
+.knoepfe { margin-top: 1.1rem; }
+.knopf--voll { background: var(--auf-akzent); border-color: var(--auf-akzent); color: var(--akzent); }
+.knopf--voll:hover { background: var(--k1); border-color: var(--k1); }
+.knopf--rand:hover { background: var(--auf-akzent); color: var(--akzent); }
+.tuete { width: 21.5rem; max-width: 100%; margin: 2rem auto 0; padding: 0 0.5rem; color: var(--text); text-align: center; }
+.vorrat { position: absolute; }
+.kugel { position: relative; height: 5.6rem; padding-top: 2.95rem; }
+.kugel:nth-child(1) { z-index: 5; }
+.kugel:nth-child(2) { z-index: 4; }
+.kugel:nth-child(3) { z-index: 3; }
+.kugel:nth-child(4) { z-index: 2; }
+.kugel:nth-child(5) { z-index: 1; }
+.kugel svg { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 8.35rem; fill: var(--kugel); }
+.k1 { --kugel: var(--k1); }
+.k2 { --kugel: var(--k2); }
+.k3 { --kugel: var(--k3); }
+.k4 { --kugel: var(--k4); }
+.k5 { --kugel: var(--k5); }
+.tuete dt { font-size: 1.0625rem; line-height: 1.15; font-weight: 600; }
+.tuete dd { font-size: 1.4375rem; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
+.kugel.heute { --kugel: var(--auf-akzent); }
+.kugel.heute dt { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+.rand { position: relative; width: 91%; margin: 0 auto; padding: 3rem 0 0.7rem; background: var(--teig); border-radius: 0 0 1.25rem 1.25rem; }
+.rand.heute dt { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+.waffel { width: 83%; height: 13rem; margin: 0 auto; }
+.teig { fill: var(--teig); }
+.rille { fill: none; stroke: var(--rille); stroke-width: 4; }
+
+@media (min-width: 75rem) {
+  .kopf { display: grid; grid-template-columns: minmax(0, 1fr) 27rem; column-gap: 2rem; padding: 0 max(4rem, calc((100% - 76rem) / 2)); height: 52.25rem; }
+  .kopf__text { align-self: center; padding: 0; }
+  h1 { font-size: 12.5rem; }
+  .unterzeile { margin-top: 2rem; font-size: 1.375rem; }
+  .status { margin-top: 1.25rem; }
+  .knoepfe { margin-top: 1.75rem; }
+  .tuete { width: 25rem; margin: 2.25rem 0 0; }
+  .kugel { height: 6.1rem; padding-top: 3.4rem; }
+  .kugel svg { height: 9.4rem; }
+  .tuete dt { font-size: 1.125rem; }
+  .tuete dd { font-size: 1.6875rem; }
+  .rand { padding-top: 3.5rem; }
+  .waffel { height: 16rem; }
+}

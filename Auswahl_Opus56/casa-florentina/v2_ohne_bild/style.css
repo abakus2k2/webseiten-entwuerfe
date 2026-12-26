@@ -1,0 +1,208 @@
+/* Opus 5.6, Auswahltest: Marmorhaus: Kirchenfassaden in Florenz sind aus farbigem Stein eingelegt, hier wird daraus ein Haus mit den Zeiten im Tor */
+@font-face { font-family: "Fraunces"; src: url("../../../fonts/Fraunces.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+:root {
+  --grund: #FFFFFF;
+  --text: #1F1A17;
+  --akzent: #8C2F39;
+  --auf-akzent: #FFFFFF;
+  --flaeche: #E3E7D0;
+  --zweit: #55612F;
+  --linie: #55612F;
+  --ueberschrift: #8C2F39;
+  --service: #1F1A17;
+  --auf-service: #FFFFFF;
+  --service-akzent: #E3E7D0;
+  --ecke: 0;
+  --rand: 1.25rem;
+  --schrift: "Fraunces", Georgia, serif;
+}
+/* --- Basis: für alle Archetypen gleich --- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  background: var(--grund);
+  scrollbar-color: var(--akzent) var(--flaeche);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--grund);
+  color: var(--text);
+  caret-color: var(--akzent);
+  font-family: var(--schrift);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+::selection { background: var(--akzent); color: var(--auf-akzent); }
+h1, h2, p, dl, dd, ul, ol, address { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+address { font-style: normal; }
+img, svg { display: block; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+
+/* Alles in der Service-Farbe (Band oben, Angebot unten) kommt von uns, der Rest ist die Seite des Betriebs. */
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.5rem var(--rand);
+  background: var(--service);
+  color: var(--auf-service);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.band a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.85rem;
+  background: var(--auf-service);
+  color: var(--service);
+  border-radius: var(--ecke);
+  font-weight: 700;
+  text-decoration: none;
+}
+.band a:hover, .knopf--ja:hover { text-decoration: underline; }
+
+/* Name, Status, Knöpfe */
+h1 span { display: block; }
+.unterzeile { font-size: 1.125rem; line-height: 1.35; }
+.status { font-size: 1.125rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.status strong { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.status i { display: none; }
+.knoepfe { display: grid; max-width: 32rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.knopf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: var(--ecke);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.knopf span { font-size: 0.9375rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.knopf--rand { padding-inline: 0.25rem; }
+.knopf--rand span { white-space: normal; }
+.knopf:active { transform: translateY(1px); }
+
+/* Unterer Teil der Betriebsseite */
+.innen {
+  display: grid;
+  gap: 2.75rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3rem var(--rand) 3.5rem;
+}
+.stichworte h2, .weg h2, .platzhalter h2 { color: var(--ueberschrift); }
+.stichworte ul { display: flex; flex-wrap: wrap; column-gap: 0.25em; margin-top: 0.35rem; font-size: 2.625rem; line-height: 1.1; font-weight: 700; }
+.stichworte li:not(:last-child)::after { content: ","; }
+.weg address { margin-top: 0.5rem; font-size: 1.25rem; }
+.textlink { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 700; }
+.textlink:hover { text-decoration-thickness: 2px; }
+.platzhalter { padding-top: 1.25rem; border-top: 2px dashed var(--linie); }
+.platzhalter p { margin-top: 0.5rem; max-width: 45ch; }
+
+/* Angebot */
+.angebot { background: var(--service); color: var(--auf-service); }
+.angebot__innen { display: grid; gap: 2rem; max-width: 76rem; margin: 0 auto; padding: 3rem var(--rand); }
+.angebot h2 { font-size: 1.875rem; }
+.preis { margin: 0.75rem 0 0.5rem; font-size: 5rem; line-height: 1; font-weight: 700; font-variant-numeric: lining-nums; }
+.angebot__preis p { max-width: 45ch; }
+.angebot ol { counter-reset: schritt; display: grid; gap: 0.85rem; margin-bottom: 1.5rem; }
+.angebot ol li { counter-increment: schritt; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); font-size: 1.1875rem; line-height: 1.4; }
+.angebot ol li::before { content: counter(schritt); font-weight: 700; color: var(--service-akzent); }
+.knopf--ja { min-height: 3.75rem; background: var(--auf-service); border-color: var(--auf-service); color: var(--service); }
+.angebot__klein { font-size: 1rem; max-width: 62ch; }
+.fuss { padding: 1.25rem var(--rand) 1.75rem; background: var(--service); color: var(--auf-service); font-size: 0.9375rem; }
+.fuss a { display: inline-flex; align-items: center; min-height: 3rem; }
+
+@media (max-width: 22.4rem) {
+  .band a { flex: 0 0 8rem; text-align: center; }
+}
+@media (min-width: 75rem) {
+  .band { justify-content: flex-end; gap: 1.5rem; }
+  .status strong { display: inline; font-size: inherit; }
+  .status { font-size: 1.625rem; }
+  .status i { display: inline; font-style: normal; }
+  .knoepfe { grid-template-columns: repeat(2, 14.5rem); }
+  .innen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 5rem; }
+  .stichworte ul { font-size: 4rem; }
+  .innen:not(:has(.stichworte)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
+  .innen:not(:has(.stichworte)) .weg { padding-top: calc(1.25rem + 2px); }
+  .angebot__innen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 3rem; }
+  .fuss { padding-inline: max(4rem, calc((100% - 76rem) / 2)); }
+  .angebot__klein { grid-column: 1 / -1; }
+  .preis { font-size: 7rem; }
+  .knopf--ja { max-width: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knopf { transition: none; }
+  .knopf:active { transform: none; }
+}
+
+/* --- Eigener Teil --- */
+.kopf { background: var(--flaeche); overflow: hidden; }
+.kopf__text { padding: 1.75rem var(--rand) 0; }
+h1 { color: var(--akzent); font-weight: 600; font-size: clamp(3.75rem, 20.5vw, 6rem); line-height: 0.88; letter-spacing: -0.035em; margin-left: -0.03em; }
+.unterzeile { margin-top: 1rem; }
+.status { margin-top: 1rem; }
+.status strong { color: var(--zweit); }
+.knoepfe { margin-top: 1.1rem; }
+.knopf--voll { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+.knopf--voll:hover { background: var(--text); border-color: var(--text); }
+.knopf--rand { border-color: var(--akzent); color: var(--akzent); }
+.knopf--rand:hover { background: var(--akzent); color: var(--auf-akzent); }
+.haus { width: 100%; max-width: 32rem; margin: 2rem auto 0; padding: 0 0.5rem; }
+.giebel { width: 100%; height: auto; }
+.wand, .i2 { fill: var(--akzent); }
+.i1 { fill: var(--grund); }
+.fries, .w { fill: var(--zweit); }
+.feld { fill: var(--grund); }
+.lilie { fill: var(--akzent); }
+/* Die Mauer setzt die Zeichnung nach unten fort, damit das Tor mit dem Text wachsen kann */
+.mauer { position: relative; margin-top: -1px; padding: 0 14.2857%; background: var(--akzent); }
+.mauer::before, .mauer::after { content: ""; position: absolute; top: 0; bottom: 1.25rem; width: 3.6%; background: var(--zweit); border: 2px solid var(--grund); }
+.mauer::before { left: 3.6%; }
+.mauer::after { right: 3.6%; }
+.tor { position: relative; padding: 0.25rem 0 1.25rem; background: var(--grund); text-align: center; box-shadow: -0.35rem 0 0 var(--zweit), 0.35rem 0 0 var(--zweit), -0.6rem 0 0 var(--grund), 0.6rem 0 0 var(--grund); }
+.tor dl { display: grid; gap: 0.35rem; }
+.tor dt { font-size: 1rem; line-height: 1.2; color: var(--zweit); font-weight: 600; }
+.tor dd { font-size: 1.375rem; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+.tor .heute dd { color: var(--akzent); }
+.tor .heute dt { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.tor p { max-width: 14rem; margin: 0.9rem auto 0; padding: 0 0.5rem; font-size: 1rem; line-height: 1.3; }
+.stichworte ul { font-weight: 600; letter-spacing: -0.02em; color: var(--zweit); }
+
+@media (min-width: 75rem) {
+  .kopf { display: grid; grid-template-columns: minmax(0, 1fr) 35rem; column-gap: 3rem; align-items: end; min-height: 52.25rem; padding: 2rem max(4rem, calc((100% - 76rem) / 2)) 0; }
+  .kopf__text { align-self: center; padding: 0 0 2rem; }
+  h1 { font-size: 8.5rem; }
+  .unterzeile { margin-top: 1.75rem; font-size: 1.375rem; }
+  .status { margin-top: 1.5rem; }
+  .knoepfe { margin-top: 1.75rem; }
+  .haus { max-width: none; margin: 0; padding: 0; }
+  .tor { padding-bottom: 1.75rem; }
+  .tor dl { gap: 0.5rem; }
+  .tor dl > div { display: grid; grid-template-columns: 1fr 1.6fr; align-items: baseline; padding: 0 1.5rem; text-align: left; }
+  .tor dt { font-size: 1.1875rem; }
+  .tor dd { font-size: 1.5rem; text-align: right; }
+  .tor p { max-width: none; font-size: 1.0625rem; }
+}

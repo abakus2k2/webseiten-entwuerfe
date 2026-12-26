@@ -2,6 +2,22 @@
 
 Öffentliche Vorschau zum Teilen und Vergleichen der Webseiten-Entwürfe (mit neutralisierten Musterdaten).
 
+## 🆕 Auswahltest Opus 5.6 (26.12.2026): 4 Betriebe, je 3 Entwürfe
+
+- **[➡️ Auswahl-Übersicht mit allen 12 Entwürfen](https://abakus2k2.github.io/webseiten-entwuerfe/Auswahl_Opus56/index.html)**
+- Gewählt für den Brief:
+  - Casa Florentina: [Marmorpapier mit Banderole](https://abakus2k2.github.io/webseiten-entwuerfe/Auswahl_Opus56/casa-florentina/v3_frei/index.html)
+  - Eiscafé Fontana: [Fünf Kugeln](https://abakus2k2.github.io/webseiten-entwuerfe/Auswahl_Opus56/eiscafe-fontana/v3_frei/index.html)
+  - Karim Imbiss: [Plakat mit Zeichnung](https://abakus2k2.github.io/webseiten-entwuerfe/Auswahl_Opus56/karim-imbiss/v1_pastell/index.html)
+  - Restaurant Sofram: [Runder Tisch in Gold](https://abakus2k2.github.io/webseiten-entwuerfe/Auswahl_Opus56/restaurant-sofram/v2_ohne_bild/index.html)
+
+![Casa Florentina](Auswahl_Opus56/screenshots/casa-florentina_v3_frei_desktop.png)
+![Eiscafé Fontana](Auswahl_Opus56/screenshots/eiscafe-fontana_v3_frei_desktop.png)
+![Karim Imbiss](Auswahl_Opus56/screenshots/karim-imbiss_v1_pastell_desktop.png)
+![Restaurant Sofram](Auswahl_Opus56/screenshots/restaurant-sofram_v2_ohne_bild_desktop.png)
+
+---
+
 ## 🌐 Direkt im Browser öffnen (Live-Vergleichsbühne über GitHub Pages)
 
 - **[➡️ Hier klicken: Interaktive Vergleichsbühne im Browser öffnen](https://abakus2k2.github.io/webseiten-entwuerfe/Gegenentwurf_Gemini/index.html)**

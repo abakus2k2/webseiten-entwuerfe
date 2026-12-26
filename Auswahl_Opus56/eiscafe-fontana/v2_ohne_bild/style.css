@@ -1,0 +1,194 @@
+/* Opus 5.6, Auswahltest: Schalenbrunnen: das Wasser fällt von Schale zu Schale, im untersten Becken steht die Woche */
+@font-face { font-family: "Fraunces"; src: url("../../../fonts/Fraunces.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+:root {
+  --grund: #F6F7F7;
+  --text: #14202B;
+  --akzent: #1F4E6B;
+  --auf-akzent: #FFFFFF;
+  --flaeche: #E4EBEF;
+  --aprikose: #FBD3BF;
+  --linie: #1F4E6B;
+  --ueberschrift: #1F4E6B;
+  --service: #14202B;
+  --auf-service: #F6F7F7;
+  --service-akzent: #FBD3BF;
+  --ecke: 2rem;
+  --rand: 1.25rem;
+  --schrift: "Fraunces", Georgia, serif;
+}
+/* --- Basis: für alle Archetypen gleich --- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  background: var(--grund);
+  scrollbar-color: var(--akzent) var(--flaeche);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--grund);
+  color: var(--text);
+  caret-color: var(--akzent);
+  font-family: var(--schrift);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+::selection { background: var(--akzent); color: var(--auf-akzent); }
+h1, h2, p, dl, dd, ul, ol, address { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+address { font-style: normal; }
+img, svg { display: block; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+
+/* Alles in der Service-Farbe (Band oben, Angebot unten) kommt von uns, der Rest ist die Seite des Betriebs. */
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.5rem var(--rand);
+  background: var(--service);
+  color: var(--auf-service);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.band a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.85rem;
+  background: var(--auf-service);
+  color: var(--service);
+  border-radius: var(--ecke);
+  font-weight: 700;
+  text-decoration: none;
+}
+.band a:hover, .knopf--ja:hover { text-decoration: underline; }
+
+/* Name, Status, Knöpfe */
+h1 span { display: block; }
+.unterzeile { font-size: 1.125rem; line-height: 1.35; }
+.status { font-size: 1.125rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.status strong { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.status i { display: none; }
+.knoepfe { display: grid; max-width: 32rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.knopf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: var(--ecke);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.knopf span { font-size: 0.9375rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.knopf--rand { padding-inline: 0.25rem; }
+.knopf--rand span { white-space: normal; }
+.knopf:active { transform: translateY(1px); }
+
+/* Unterer Teil der Betriebsseite */
+.innen {
+  display: grid;
+  gap: 2.75rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3rem var(--rand) 3.5rem;
+}
+.stichworte h2, .weg h2, .platzhalter h2 { color: var(--ueberschrift); }
+.stichworte ul { display: flex; flex-wrap: wrap; column-gap: 0.25em; margin-top: 0.35rem; font-size: 2.625rem; line-height: 1.1; font-weight: 700; }
+.stichworte li:not(:last-child)::after { content: ","; }
+.weg address { margin-top: 0.5rem; font-size: 1.25rem; }
+.textlink { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 700; }
+.textlink:hover { text-decoration-thickness: 2px; }
+.platzhalter { padding-top: 1.25rem; border-top: 2px dashed var(--linie); }
+.platzhalter p { margin-top: 0.5rem; max-width: 45ch; }
+
+/* Angebot */
+.angebot { background: var(--service); color: var(--auf-service); }
+.angebot__innen { display: grid; gap: 2rem; max-width: 76rem; margin: 0 auto; padding: 3rem var(--rand); }
+.angebot h2 { font-size: 1.875rem; }
+.preis { margin: 0.75rem 0 0.5rem; font-size: 5rem; line-height: 1; font-weight: 700; font-variant-numeric: lining-nums; }
+.angebot__preis p { max-width: 45ch; }
+.angebot ol { counter-reset: schritt; display: grid; gap: 0.85rem; margin-bottom: 1.5rem; }
+.angebot ol li { counter-increment: schritt; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); font-size: 1.1875rem; line-height: 1.4; }
+.angebot ol li::before { content: counter(schritt); font-weight: 700; color: var(--service-akzent); }
+.knopf--ja { min-height: 3.75rem; background: var(--auf-service); border-color: var(--auf-service); color: var(--service); }
+.angebot__klein { font-size: 1rem; max-width: 62ch; }
+.fuss { padding: 1.25rem var(--rand) 1.75rem; background: var(--service); color: var(--auf-service); font-size: 0.9375rem; }
+.fuss a { display: inline-flex; align-items: center; min-height: 3rem; }
+
+@media (max-width: 22.4rem) {
+  .band a { flex: 0 0 8rem; text-align: center; }
+}
+@media (min-width: 75rem) {
+  .band { justify-content: flex-end; gap: 1.5rem; }
+  .status strong { display: inline; font-size: inherit; }
+  .status { font-size: 1.625rem; }
+  .status i { display: inline; font-style: normal; }
+  .knoepfe { grid-template-columns: repeat(2, 14.5rem); }
+  .innen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 5rem; }
+  .stichworte ul { font-size: 4rem; }
+  .innen:not(:has(.stichworte)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
+  .innen:not(:has(.stichworte)) .weg { padding-top: calc(1.25rem + 2px); }
+  .angebot__innen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 3rem; }
+  .fuss { padding-inline: max(4rem, calc((100% - 76rem) / 2)); }
+  .angebot__klein { grid-column: 1 / -1; }
+  .preis { font-size: 7rem; }
+  .knopf--ja { max-width: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knopf { transition: none; }
+  .knopf:active { transform: none; }
+}
+
+/* --- Eigener Teil --- */
+.kopf { background: var(--flaeche); }
+.kopf__text { padding: 1.75rem var(--rand) 0; }
+h1 { color: var(--akzent); font-weight: 400; font-size: clamp(3.75rem, 21vw, 6rem); line-height: 0.92; letter-spacing: -0.045em; margin-left: -0.03em; }
+.unterzeile { margin-top: 1rem; }
+.status { margin-top: 1rem; }
+.status strong { color: var(--akzent); }
+.knoepfe { margin-top: 1.1rem; }
+.knopf--voll { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+.knopf--voll:hover { background: var(--text); border-color: var(--text); }
+.knopf--rand { border-color: var(--akzent); color: var(--akzent); }
+.knopf--rand:hover { background: var(--akzent); color: var(--auf-akzent); }
+.brunnen { width: calc(100% - 2.5rem); max-width: 27rem; height: auto; margin: 1.75rem auto 0; }
+.bogen { fill: var(--aprikose); }
+.schale { fill: var(--akzent); }
+.strahl { fill: none; stroke: var(--akzent); stroke-width: 2.5; }
+.becken { background: var(--akzent); color: var(--auf-akzent); border-radius: 0 0 50% 50% / 0 0 3.5rem 3.5rem; padding: 1.25rem var(--rand) 3.75rem; }
+.woche { max-width: 27rem; margin: 0 auto; font-variant-numeric: tabular-nums lining-nums; }
+.woche > div { display: flex; justify-content: space-between; padding: 0.5rem 1rem; border-radius: 1.5rem; }
+.woche dt { font-weight: 600; }
+.woche .heute { background: var(--aprikose); color: var(--text); }
+
+@media (min-width: 75rem) {
+  .kopf { display: grid; grid-template-columns: minmax(0, 1fr) 40rem; column-gap: 2rem; align-items: end; padding: 2.5rem max(4rem, calc((100% - 76rem) / 2)) 0; }
+  .kopf__text { align-self: center; padding: 0 0 2rem; }
+  h1 { font-size: 9rem; }
+  .unterzeile { margin-top: 1.5rem; font-size: 1.375rem; }
+  .status { margin-top: 1.25rem; }
+  .knoepfe { margin-top: 1.75rem; }
+  .brunnen { width: 100%; max-width: none; margin: 0; }
+  .becken { padding: 1.5rem 4rem 4.5rem; border-radius: 0 0 50% 50% / 0 0 6rem 6rem; }
+  .woche { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 72rem; }
+  .woche > div { display: block; padding: 0.75rem 0.25rem; text-align: center; font-size: 1.0625rem; }
+}

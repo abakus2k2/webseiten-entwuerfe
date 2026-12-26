@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- Herleitung (Auswahltest Opus 5.6, Daten aus Google Maps, Stand 2026-11-19): Der Imbiss hat an allen sieben Tagen gleich geöffnet, und Gäste schreiben über Döner. Daraus wird eine Reihe von sieben gleichen Zeichnungen, eine je Wochentag, der heutige Tag ist hervorgehoben. Das achte Feld nennt die Zeiten. Salatgrün als Grundfarbe statt Ziegelrot. Die Döner sind reine Vektorformen, kein Bild. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Entwurf einer Webseite für Karim Imbiss in Musterstadt-Süd: Öffnungszeiten, Telefon und Anfahrt.">
+<title>Karim Imbiss, Musterstadt-Süd (Entwurf)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="siebenmal">
+
+<div class="band" role="region" aria-label="Hinweis zum Entwurf">
+  <p>Entwurf für Sie, nur mit Ihrem Code sichtbar</p>
+  <a href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20%28Code%20K3WD9PLA%29">Ja, ich möchte diese Seite</a>
+</div>
+
+<main>
+  <header class="kopf">
+    <div class="kopf__text">
+      <h1><span>Karim</span> <span>Imbiss</span></h1>
+      <p class="unterzeile">Imbiss in Musterstadt-Süd</p>
+      <p class="status" id="status" role="status" hidden><strong></strong><i aria-hidden="true"> · </i><span></span></p>
+      <div class="knoepfe">
+        <a class="knopf knopf--voll" href="tel:+491234567890">Anrufen <span>01234 567890</span></a>
+        <a class="knopf knopf--rand" href="https://www.google.com/maps/search/?api=1&amp;query=Karim%20Imbiss%20Bahnhofstra%C3%9Fe%20135%20Musterstadt-S%C3%BCd">Anfahrt <span>Bahnhofstraße 135</span></a>
+      </div>
+    </div>
+    <section class="reihe" aria-labelledby="h-zeiten">
+      <h2 id="h-zeiten" class="nur-vorlesen">Öffnungszeiten</h2>
+      <svg class="vorrat" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="doener" viewBox="0 0 200 200"><g transform="rotate(-16 100 100)"><path class="d-hinten" d="M8 100A92 46 0 0 1 192 100Z"/><g class="d-fleisch"><rect x="40" y="50" width="13" height="70" rx="6.5" transform="rotate(-16 40 80)"/><rect x="56" y="38" width="13" height="70" rx="6.5" transform="rotate(5 56 80)"/><rect x="73" y="31" width="13" height="70" rx="6.5" transform="rotate(-7 73 80)"/><rect x="91" y="28" width="13" height="70" rx="6.5" transform="rotate(6 91 80)"/><rect x="109" y="31" width="13" height="70" rx="6.5" transform="rotate(-6 109 80)"/><rect x="126" y="37" width="13" height="70" rx="6.5" transform="rotate(8 126 80)"/><rect x="143" y="49" width="13" height="70" rx="6.5" transform="rotate(17 143 80)"/></g><g class="d-tomate"><circle cx="36" cy="76" r="20"/><circle cx="160" cy="76" r="20"/></g><g class="d-zwiebel"><path d="M66 100A33 36 0 0 1 132 100M82 100A17 20 0 0 1 116 100"/></g><path class="d-salat" d="M9 104a13 16 0 0 1 26 0a13 16 0 0 1 26 0a13 16 0 0 1 26 0a13 16 0 0 1 26 0a13 16 0 0 1 26 0a13 16 0 0 1 26 0a13 16 0 0 1 26 0Z"/><path class="d-brot" d="M4 102H196A96 82 0 0 1 4 102Z"/><path class="d-kerbe" d="M40 124l12 5M70 118l13 2M104 122l13-2M138 120l12-5M58 146l12 5M90 144l13 1M122 145l12-4M84 166l14 2"/></g></symbol></svg>
+      <ul aria-hidden="true">
+        <li class="kachel f1" data-tage="1"><span>Mo</span><svg><use href="#doener"/></svg></li>
+        <li class="kachel f2" data-tage="2"><span>Di</span><svg><use href="#doener"/></svg></li>
+        <li class="kachel f3" data-tage="3"><span>Mi</span><svg><use href="#doener"/></svg></li>
+        <li class="kachel f4" data-tage="4"><span>Do</span><svg><use href="#doener"/></svg></li>
+        <li class="kachel f5" data-tage="5"><span>Fr</span><svg><use href="#doener"/></svg></li>
+        <li class="kachel f6" data-tage="6"><span>Sa</span><svg><use href="#doener"/></svg></li>
+        <li class="kachel f7" data-tage="0"><span>So</span><svg><use href="#doener"/></svg></li>
+      </ul>
+      <p><span>Jeden Tag</span> <span>11:00 bis</span> <span>21:30 Uhr</span></p>
+    </section>
+  </header>
+  <div class="innen">
+    <section class="stichworte" aria-labelledby="h-stich">
+      <h2 id="h-stich">Darüber schreiben Gäste bei Google Maps</h2>
+      <ul><li>Döner</li><li>Salat</li><li>Tee</li></ul>
+    </section>
+    <section class="weg" aria-labelledby="h-weg">
+      <h2 id="h-weg">So finden Sie uns</h2>
+      <address>Bahnhofstraße 135<br>Musterstadt-Süd</address>
+      <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=Karim%20Imbiss%20Bahnhofstra%C3%9Fe%20135%20Musterstadt-S%C3%BCd">Auf der Karte zeigen</a>
+    </section>
+    <section class="platzhalter" aria-labelledby="h-karte">
+      <h2 id="h-karte">Speisekarte</h2>
+      <p>Hier kommt Ihre Karte hin. Ein Handyfoto genügt, wir schreiben sie für Sie ab.</p>
+    </section>
+    <section class="platzhalter" aria-labelledby="h-wir">
+      <h2 id="h-wir">Über uns</h2>
+      <p>Hier stellen Sie sich vor. Ein paar Stichworte genügen. Gern zeigen wir hier auch Ihre eigenen Fotos.</p>
+    </section>
+  </div>
+</main>
+
+<section class="angebot" aria-labelledby="h-ang">
+  <div class="angebot__innen">
+    <div class="angebot__preis">
+      <h2 id="h-ang">Gefällt Ihnen diese Seite?</h2>
+      <p class="preis">99 €</p>
+      <p>Das erste Jahr im Internet ist dabei. Ihre Karte, Texte und Fotos bauen wir ohne Aufpreis ein.</p>
+    </div>
+    <div class="angebot__weg">
+      <ol>
+        <li>Sie schreiben uns: Ja.</li>
+        <li>Wir machen die Seite fertig und zeigen sie Ihnen.</li>
+        <li>Erst wenn Sie „Passt so“ sagen, kommt die Rechnung.</li>
+      </ol>
+      <a class="knopf knopf--ja" href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20%28Code%20K3WD9PLA%29">Ja, ich möchte diese Seite</a>
+    </div>
+    <p class="angebot__klein">Ab dem zweiten Jahr 39 € im Jahr. Ohne Antwort löschen wir diesen Entwurf am 25. Januar 2027, es entstehen keine Kosten.</p>
+  </div>
+</section>
+
+<footer class="fuss">
+  <p>Diese Seite ist ein Entwurf des Webseiten-Service, nicht des Betriebs.</p>
+  <p><a href="#">Impressum</a> und <a href="#">Datenschutz</a> des Webseiten-Service</p>
+</footer>
+
+<script>
+(function () {
+  var zeiten = {"0": [["11:00", "21:30"]], "1": [["11:00", "21:30"]], "2": [["11:00", "21:30"]], "3": [["11:00", "21:30"]], "4": [["11:00", "21:30"]], "5": [["11:00", "21:30"]], "6": [["11:00", "21:30"]]};
+  var namen = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  var kurz = {Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6};
+  var sim = new URLSearchParams(location.search);
+  var uhr = new Intl.DateTimeFormat("en-US", {timeZone: "Europe/Berlin", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23"});
+  function min(s) { var p = s.split(":"); return +p[0] * 60 + +p[1]; }
+  function jetzt() {
+    if (/^[0-6]$/.test(sim.get("simTag")) && /^\d{1,2}:\d{2}$/.test(sim.get("simZeit"))) return {t: +sim.get("simTag"), m: min(sim.get("simZeit"))};
+    var w = {};
+    uhr.formatToParts(new Date()).forEach(function (p) { w[p.type] = p.value; });
+    return {t: kurz[w.weekday], m: +w.hour % 24 * 60 + +w.minute};
+  }
+  function stand(t, m) {
+    var heute = zeiten[t], i, n;
+    for (i = 0; i < heute.length; i++) {
+      if (m >= min(heute[i][0]) && m < min(heute[i][1])) return ["offen", "Jetzt geöffnet", "bis " + heute[i][1] + " Uhr"];
+      if (m < min(heute[i][0])) return ["zu", "Geschlossen", "öffnet heute " + heute[i][0] + " Uhr"];
+    }
+    for (n = 1; n < 8 && !zeiten[(t + n) % 7].length; n++);
+    var tag = (t + n) % 7;
+    return ["zu", heute.length ? "Geschlossen" : "Heute Ruhetag", "öffnet " + (n === 1 ? "morgen" : namen[tag]) + " " + zeiten[tag][0][0] + " Uhr"];
+  }
+  var zeile = document.getElementById("status"), alt = "";
+  function zeige() {
+    var j = jetzt(), s = stand(j.t, j.m), neu = s.join("|");
+    if (neu !== alt) {
+      alt = neu;
+      zeile.dataset.stand = s[0];
+      zeile.querySelector("strong").textContent = s[1];
+      zeile.querySelector("span").textContent = s[2];
+      zeile.hidden = false;
+    }
+    document.querySelectorAll("[data-tage]").forEach(function (e) {
+      var ja = e.dataset.tage.split(" ").indexOf(String(j.t)) > -1;
+      e.classList.toggle("heute", ja);
+      if (ja) e.setAttribute("aria-current", "date"); else e.removeAttribute("aria-current");
+    });
+  }
+  zeige();
+  setInterval(zeige, 30000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) zeige(); });
+})();
+</script>
+</body>
+</html>
