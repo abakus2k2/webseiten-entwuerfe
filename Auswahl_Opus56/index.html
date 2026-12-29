@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Auswahl-Werkzeug zum 4 x 3 Vergleich (Opus 5.6): je Betrieb genau ein Entwurf für den Brief. Alles läuft im Browser, nichts wird verschickt. -->
+
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -113,7 +113,7 @@ td.ja { color: var(--gut); font-weight: 600; }
 }
 @media (max-width: 48rem) {
   html { scroll-padding-top: 5rem; }
-  /* Auf dem Handy bleibt nur der Fortschritt stehen, die Schalter laufen mit */
+
   .leiste { display: contents; }
   .leiste > * { padding: 0.35rem 1rem; background: var(--leiste); color: var(--auf-leiste); }
   .leiste .stand { position: sticky; top: 0; z-index: 10; padding: 0.6rem 1rem; }
@@ -214,8 +214,8 @@ td.ja { color: var(--gut); font-weight: 600; }
     });
     if (/^(beide|handy|computer)$/.test(alt.ansicht)) zustand.ansicht = alt.ansicht;
     if (/^(live|[0-6]-\d\d:\d\d)$/.test(alt.zeit) && $("zeit").querySelector('option[value="' + alt.zeit + '"]')) zustand.zeit = alt.zeit;
-  } catch (e) { /* ohne Speicher geht es trotzdem */ }
-  function speichern() { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(zustand)); } catch (e) { /* siehe oben */ } }
+  } catch (e) {  }
+  function speichern() { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(zustand)); } catch (e) {  } }
 
   function el(name, klasse, text) {
     var e = document.createElement(name);
@@ -227,7 +227,7 @@ td.ja { color: var(--gut); font-weight: 600; }
     var z = zustand.zeit === "live" ? "" : "?simTag=" + zustand.zeit.slice(0, 1) + "&simZeit=" + zustand.zeit.slice(2);
     return slug + "/" + v + "/index.html" + z;
   }
-  // Die Vorschau bekommt die Breite der Bildlaufleiste dazu, damit die Seite wirklich 390 oder 1280 px breit ist
+
   var probe = el("div"); probe.style.cssText = "position:absolute;top:-99px;width:50px;height:50px;overflow:scroll";
   document.body.appendChild(probe);
   var roller = probe.offsetWidth - probe.clientWidth;
@@ -347,7 +347,7 @@ td.ja { color: var(--gut); font-weight: 600; }
       setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
       melde("Heruntergeladen. Die Datei heißt auswahl_entwuerfe.json.", k);
     },
-    // Zweiter Klick bestätigt, damit eine fertige Auswahl nicht aus Versehen verschwindet
+
     leeren: function (k) {
       if (!k.dataset.sicher) {
         k.dataset.sicher = "1"; k.textContent = "Wirklich alles löschen?";
@@ -378,7 +378,7 @@ td.ja { color: var(--gut); font-weight: 600; }
       b.v.forEach(function (v) {
         var k = document.querySelector('[data-slug="' + b.slug + '"] [data-variante="' + v[0] + '"]');
         k.querySelector(".oeffnen").href = adresse(b.slug, v[0]);
-        // neuer Rahmen statt neuer Adresse: sonst sammelt der Zurück-Knopf jede Vorschau
+
         k.querySelectorAll(".schirm").forEach(function (d) { d.replaceChildren(rahmen(b, v, d.dataset.art)); skaliere(d); });
       });
     });

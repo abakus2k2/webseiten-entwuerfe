@@ -1,13 +1,3 @@
-/* Hallmark · shape: Kalenderblatt (fixed by Konzept_Webseite § 3.1; Antialgorithm method, concept chosen from five kind-different variants) · genre: editorial · theme: custom (by request: Kombination) · job: visit · draw: none
- * hero: today's sheet (house imprint as head, day number, today line, today's hours as a bar) · nav: none (the preview band is the only chrome) · footer: one ruled block · imagery: none (WS-31 drawn pattern only) · signature: the top sheet of a tear-off calendar that tears away once on load
- * axes: light/sans/warm · posture: restrained · contrast: pass · fold: pass · surface: absolute · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a calendar sheet may read as a gimmick; carried the real week, the real date and the real state of the house instead of decoration */
-/* Hallmark · waive 7b · Grund und Knopftext weiß aus der Familie ziegel, Text auf Grund 16,5:1 · die Farbwerte der Seite sind durch WS-35 fest vorgegeben, weißer Grund wie ein Kalenderblatt */
-/* Hallmark · waive 59 · Abstand der Abschnitte 44px, Seite ist eine einspaltige Vorschau mit fester Abschnittsfolge (Konzept § 3.1) · Öffnungszeiten, Platzhalter und Angebot folgen auf dem Handy dicht, 120px wären auf 390px leerer Raum */
-/* Hallmark · waive 77 · Über uns und Speisekarte sind feste Platzhalter der Vorschau, Knöpfe und die Abrisskante sind schmal gewollt · der Betrieb füllt die Platzhalter nach dem Ja, eine Aussage dort wäre erfundener Inhalt */
-/* Hallmark · waive 78 · Überschriften der Abschnitte 28px unter Gasthaus Linde, Kalenderblatt trägt die Wirkung in der Tageszahl · die Seite ist für 390px gebaut, größere Überschriften brächen im Handy */
-/* Hallmark · waive 79 · Leerraum nach dem Kalenderblatt ist die einspaltige Desktop-Ansicht der Vorschau · das Blatt bleibt 30rem breit wie eine Karte, die Knöpfe folgen direkt darunter */
-
 @font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/BricolageGrotesque.ttf") format("truetype"); font-weight: 200 800; font-style: normal; font-display: swap; }
 
 :root {
@@ -32,7 +22,6 @@ p { margin: 0; }
 .band a { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1rem; background: var(--grund); color: var(--text); font-weight: 700; text-decoration: none; }
 .band a:focus-visible { outline-color: var(--grund); }
 
-/* Das Blatt: obenauf der Abreißkalender, darunter zwei Bogenkanten als Stapel */
 .blatt { position: relative; margin: 1.5rem auto 0; max-width: 30rem; background: var(--grund); border: 2px solid var(--text); border-top: 0; isolation: isolate; }
 .blatt::before, .blatt::after { content: ""; position: absolute; inset: auto 0.4rem -0.5rem; height: 0.5rem; border: 2px solid var(--text); border-top: 0; background: var(--flaeche); z-index: -1; }
 .blatt::after { inset: auto 0.9rem -0.95rem; height: 0.45rem; background: var(--grund); z-index: -2; }
@@ -45,14 +34,12 @@ h1 { margin: 0; font-size: clamp(2.25rem, 8.5vw + 0.25rem, 3rem); line-height: 1
 .tagzeile { margin-top: 0.5rem; font-size: 1.375rem; font-weight: 700; }
 .jetzt { margin-top: 0.75rem; padding: 0.6rem 0.5rem; border-block: 2px solid var(--akzent); font-size: 1.5rem; line-height: 1.25; font-weight: 700; color: var(--akzent); text-wrap: balance; }
 
-/* Balken der heutigen Zeiten, Strich für jetzt */
 .leiste { margin-top: 1rem; text-align: left; }
 .leiste__skala { display: flex; justify-content: space-between; font-size: 0.9375rem; }
 .leiste__bahn { position: relative; display: block; height: 1.25rem; margin-top: 0.25rem; background: var(--flaeche); border: 1px solid var(--text); }
 .leiste__bahn i { position: absolute; top: 0; bottom: 0; left: calc(var(--a) / 720 * 100%); width: calc((var(--b) - var(--a)) / 720 * 100%); background: var(--akzent); }
 .leiste__bahn b { position: absolute; top: -0.4rem; bottom: -0.4rem; left: calc(var(--a) / 720 * 100%); width: 3px; margin-left: -1px; background: var(--text); }
 
-/* Das gestrige Blatt fliegt einmal beim Laden ab: die eine Bewegung der Seite */
 .blatt__alt { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: var(--grund); border: 2px solid var(--text); font-size: 6rem; font-weight: 800; color: var(--akzent); transform-origin: 8% 0; pointer-events: none; animation: abreissen 0.6s cubic-bezier(0.4, 0, 0.7, 1) 0.1s both; }
 @keyframes abreissen { from { transform: none; opacity: 1; } to { transform: translate(-14%, -55%) rotate(-16deg); opacity: 0; } }
 
@@ -67,7 +54,6 @@ h1 { margin: 0; font-size: clamp(2.25rem, 8.5vw + 0.25rem, 3rem); line-height: 1
 section { padding-top: 2.75rem; }
 h2 { margin: 0 0 1rem; font-size: 1.75rem; line-height: 1.15; font-weight: 700; color: var(--akzent); text-wrap: balance; }
 
-/* Karte mit Punktlinie bis zur rechten Spalte */
 .karte { margin: 0 -0.75rem; }
 .karte > div { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.55rem 0.75rem; }
 .karte dt { display: flex; flex: 1; align-items: baseline; gap: 0.5rem; font-weight: 700; }

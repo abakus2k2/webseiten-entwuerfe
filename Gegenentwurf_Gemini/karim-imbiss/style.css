@@ -1,5 +1,3 @@
-/* Gegenentwurf Gemini · Karim Imbiss · 3 Varianten (v1 Holzschnitt, v2 Aquarell-Pastell, v3 Siebdruck-Pastell) mit Sekundärfarbe */
-
 @font-face {
   font-family: "Bricolage Grotesque";
   src: url("../../fonts/BricolageGrotesque.ttf") format("truetype");
@@ -23,7 +21,6 @@
   --schrift: "Bricolage Grotesque", "Segoe UI", sans-serif;
 }
 
-/* Variante 2: Aquarell & Pastell (Warmes Sand-Papier, Kräuter-Minz-Pastell & Safran-Pastell) */
 html[data-variante="v2"] {
   --grund: #FFFDF9;
   --papier: #F6EFE6;
@@ -36,7 +33,6 @@ html[data-variante="v2"] {
   --radius: 12px;
 }
 
-/* Variante 3: Retro-Siebdruck & Mid-Century-Pastell (Safran-Gold, Terrakotta & Minz-Oliv) */
 html[data-variante="v3"] {
   --grund: #FAF4EA;
   --papier: #EDE3D2;
@@ -193,7 +189,6 @@ h1 {
   font-weight: 700;
 }
 
-/* Selbsterklärender Öffnungszeiten-Block */
 .status-karte {
   padding: 0.95rem 1rem;
   background: var(--sekundaer-flaeche);

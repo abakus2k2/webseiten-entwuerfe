@@ -1,4 +1,3 @@
-/* Entwurf B, Impeccable: Speisekarte. Farbfamilie weinrot (WS-35), Schrift Fraunces (WS-34), keine Fotos (WS-31). */
 @font-face {
   font-family: "Fraunces";
   src: url("../fonts/Fraunces.ttf") format("truetype");
@@ -35,7 +34,6 @@ html { caret-color: var(--akzent); scrollbar-color: var(--akzent) var(--flaeche)
 a { color: var(--akzent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 :focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
 
-/* Band: feste Zeilen laut Konzept § 8, in Textfarbe */
 .band {
   position: sticky; top: 0; z-index: 10;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
@@ -53,7 +51,6 @@ a { color: var(--akzent); text-underline-offset: 0.2em; text-decoration-thicknes
 }
 .band a:focus-visible { outline-color: var(--grund); }
 
-/* Das Blatt: Doppelrahmen wie auf der Karte */
 .karte { max-width: 42rem; margin: 0 auto; padding: 1rem 0.75rem 0; }
 .blatt {
   padding: var(--abstand) 1rem var(--abstand-gross);
@@ -94,7 +91,6 @@ p { margin: 0; }
 
 section { padding-top: var(--abstand-gross); }
 
-/* Zeiten als Kartenzeilen mit Punktlinie */
 .woche { margin: 0 auto; max-width: 30rem; text-align: left; }
 .woche > div {
   display: flex; align-items: first baseline; gap: 0.5rem;
@@ -107,7 +103,6 @@ section { padding-top: var(--abstand-gross); }
 .woche .heute { background: var(--flaeche); box-shadow: inset 0 -3px 0 var(--akzent); }
 .woche .heute dt, .woche .heute dd { font-weight: 700; color: var(--akzent); }
 
-/* Muster: gezeichnete Zierleiste aus Lindenblättern (WS-31, keine Fotos) */
 .muster { color: var(--akzent); border-block: 1px solid var(--akzent); margin-top: var(--abstand-gross); }
 .muster svg { display: block; width: 100%; height: auto; max-width: 30rem; margin: 0 auto; padding: 0.25rem 0; }
 

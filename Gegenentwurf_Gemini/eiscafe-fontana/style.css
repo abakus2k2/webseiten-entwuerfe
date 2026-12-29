@@ -1,5 +1,3 @@
-/* Gegenentwurf Gemini · EISCAFÉ FONTANA · 3 Varianten (v1 Buchdruck, v2 Aquarell-Pastell, v3 Siebdruck-Pastell) mit Sekundärfarbe */
-
 @font-face {
   font-family: "Fraunces";
   src: url("../../fonts/Fraunces.ttf") format("truetype");
@@ -23,7 +21,6 @@
   --schrift: "Fraunces", Georgia, serif;
 }
 
-/* Variante 2: Aquarell & Pastell (Pastell-Himmelblau, Apricot-Eis & Pistazien-Pastell) */
 html[data-variante="v2"] {
   --grund: #FAFDFE;
   --papier: #EDF4F7;
@@ -36,7 +33,6 @@ html[data-variante="v2"] {
   --radius: 12px;
 }
 
-/* Variante 3: Retro-Siebdruck & Mid-Century-Pastell (Gelateria-Poster: Tinte, Koralle & Vanille-Creme) */
 html[data-variante="v3"] {
   --grund: #FBF8F1;
   --papier: #EFE9DC;
@@ -190,7 +186,6 @@ h1 {
   overflow-wrap: break-word;
 }
 
-/* Selbsterklärender Öffnungszeiten-Block */
 .status-karte {
   padding: 0.95rem 1rem;
   background: var(--pistazie-flaeche);

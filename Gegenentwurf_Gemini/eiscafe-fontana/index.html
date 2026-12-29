@@ -1,8 +1,5 @@
 <!doctype html>
-<!-- Herleitung (Gegenentwurf Gemini, 3 Varianten v1/v2/v3, echte Daten aus Google Maps, Stand 2026-11-22):
-     v1: Klassisch-Handwerklich (Duotone-Linolschnitt + Sekundärfarbe Waffel-Terrakotta)
-     v2: Aquarell & Pastell (Pastell-Aquarell-Illustration + Pastell-Apricot/Pistazie/Himmelblau)
-     v3: Retro-Siebdruck & Mid-Century-Pastell (Italienisches Gelateria-Poster + Pastell-Koralle & Pistazie) -->
+
 <html lang="de" data-variante="v2">
 <head>
 <meta charset="utf-8">
@@ -29,7 +26,6 @@
 <main class="piazza-rahmen">
   <div class="piazza-grid">
 
-    <!-- Linke Spalte: Piazza-Bogenkarte mit Namen, selbsterklärendem Live-Status, Knöpfen und Brunnen-Illustration -->
     <div class="spalte spalte--haupt">
       <article class="bogen-karte">
         <header class="kopf">
@@ -90,7 +86,6 @@
       </article>
     </div>
 
-    <!-- Rechte Spalte: Öffnungszeiten, Eiskarten-Ausbau-Block, 99-€-Angebot -->
     <div class="spalte spalte--neben">
       <section class="tafel" aria-labelledby="h-zeiten">
         <h2 id="h-zeiten">Feste Öffnungszeiten</h2>
@@ -149,7 +144,7 @@
   var namen = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
   var monate = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
   var kurz = {Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6};
-  var base = 480, span = 960; // 08:00 bis 24:00 Uhr
+  var base = 480, span = 960;
   var z = {"1": [], "2": [], "3": [["10:30", "20:00"]], "4": [["10:30", "20:00"]], "5": [["10:00", "20:00"]], "6": [["10:30", "20:00"]], "0": [["11:00", "20:00"]]};
   var marketingTexte = {
     v1: "Das Eiscafé Fontana wird geschätzt für:",

@@ -1,8 +1,5 @@
 <!doctype html>
-<!-- Herleitung (Gegenentwurf Gemini, 3 Varianten v1/v2/v3, echte Daten aus Google Maps, Stand 2026-11-22):
-     v1: Klassisch-Handwerklich (Duotone-Linolschnitt + Sekundärfarbe Toskana-Salbei)
-     v2: Aquarell & Pastell (Pastell-Aquarell-Illustration + weiche Creme-/Salbei-Pastelltöne)
-     v3: Retro-Siebdruck & Mid-Century-Pastell (Mehrfarbige Siebdruck-Grafik + Ocker/Salbei/Weinrot) -->
+
 <html lang="de" data-variante="v2">
 <head>
 <meta charset="utf-8">
@@ -29,7 +26,6 @@
 <main class="buch-rahmen">
   <article class="menubuch">
 
-    <!-- Linke Buchseite: Marke, Illustration, Live-Öffnungsstatus, Aktionen, Standort -->
     <div class="buchseite buchseite--links">
       <header class="kopf">
         <p class="untertitel-oben">Café &amp; Italienische Feinkost · Musterstadt</p>
@@ -39,7 +35,6 @@
         </div>
       </header>
 
-      <!-- Überarbeiteter, selbsterklärender Öffnungszeiten-Block -->
       <div class="status-karte" id="status-karte" aria-live="polite">
         <div class="status-kopf">
           <span class="status-badge" id="status-badge">Status</span>
@@ -94,7 +89,6 @@
       </section>
     </div>
 
-    <!-- Rechte Buchseite: Wochen-Öffnungszeiten, Ausbau-Einlage, 99-€-Angebot -->
     <div class="buchseite buchseite--rechts">
       <section class="zeiten-sektion" aria-labelledby="h-zeiten">
         <h2 id="h-zeiten">Feste Öffnungszeiten</h2>
@@ -163,7 +157,7 @@
   var namen = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
   var monate = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
   var kurz = {Sun:0, Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6};
-  var base = 480, span = 960; // 08:00 bis 24:00 Uhr
+  var base = 480, span = 960;
   var z = {"1": [], "2": [], "3": [], "4": [], "5": [["09:00", "19:00"]], "6": [["10:00", "19:00"]], "0": [["10:00", "18:00"]]};
   var marketingTexte = {
     v1: "Die Casa Fiorentina wird besonders geschätzt für:",
