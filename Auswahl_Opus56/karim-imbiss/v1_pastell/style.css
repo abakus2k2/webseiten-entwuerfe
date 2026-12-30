@@ -103,15 +103,14 @@ h1 span { display: block; }
 
 .innen {
   display: grid;
-  gap: 2.75rem;
+  gap: 2rem;
   max-width: 76rem;
   margin: 0 auto;
-  padding: 3rem var(--rand) 3.5rem;
+  padding: 2.25rem var(--rand) 2.75rem;
 }
-.stichworte h2, .weg h2, .platzhalter h2 { color: var(--ueberschrift); }
-.stichworte ul { display: flex; flex-wrap: wrap; column-gap: 0.25em; margin-top: 0.35rem; font-size: 2.625rem; line-height: 1.1; font-weight: 700; }
+.stichworte h2, .platzhalter h2 { color: var(--ueberschrift); }
+.stichworte ul { display: flex; flex-wrap: wrap; column-gap: 0.25em; margin-top: 0.35rem; font-size: 2rem; line-height: 1.1; font-weight: 700; }
 .stichworte li:not(:last-child)::after { content: ","; }
-.weg address { margin-top: 0.5rem; font-size: 1.25rem; }
 .textlink { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 700; }
 .textlink:hover { text-decoration-thickness: 2px; }
 .platzhalter { padding-top: 1.25rem; border-top: 2px dashed var(--linie); }
@@ -144,10 +143,9 @@ h1 span { display: block; }
   .status { font-size: 1.625rem; }
   .status i { display: inline; font-style: normal; }
   .knoepfe { grid-template-columns: repeat(2, 14.5rem); }
-  .innen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 5rem; }
-  .stichworte ul { font-size: 4rem; }
-  .innen:not(:has(.stichworte)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
-  .innen:not(:has(.stichworte)) .weg { padding-top: calc(1.25rem + 2px); }
+  .innen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 5rem; max-width: 84rem; padding: 3.5rem 4rem 4rem; }
+  .stichworte { grid-column: 1 / -1; }
+  .stichworte ul { font-size: 3rem; }
   .angebot__innen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 3rem; }
   .fuss { padding-inline: max(4rem, calc((100% - 76rem) / 2)); }
   .angebot__klein { grid-column: 1 / -1; }
@@ -170,9 +168,9 @@ h1 { font-size: clamp(6rem, 33vw, 9rem); line-height: 0.8; font-weight: 800; fon
 .knopf--rand:hover { background: var(--text); color: var(--senf); }
 .teller {
   position: relative;
-  width: 23.5rem;
+  width: 18.5rem;
   aspect-ratio: 1;
-  margin: 1.75rem 0 -4.5rem 2.75rem;
+  margin: 1.25rem 0 -3.5rem auto;
   overflow: hidden;
   border: 0.75rem solid var(--grund);
   background: var(--teller);
@@ -183,7 +181,7 @@ h1 { font-size: clamp(6rem, 33vw, 9rem); line-height: 0.8; font-weight: 800; fon
 .zeiten p { font-weight: 800; font-stretch: 75%; line-height: 0.95; letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
 .zeiten span { display: block; font-size: clamp(2.75rem, 13.2vw, 4rem); }
 .zeiten span:first-child { color: var(--senf); }
-.stichworte ul { font-size: clamp(3rem, 14.4vw, 4rem); line-height: 0.95; font-weight: 800; font-stretch: 75%; letter-spacing: -0.01em; }
+.stichworte ul { font-size: clamp(2.5rem, 11vw, 3rem); line-height: 0.95; font-weight: 800; font-stretch: 75%; letter-spacing: -0.01em; }
 
 @media (min-width: 45rem) and (max-width: 74.99rem) {
   .teller { width: 30rem; margin-left: auto; margin-right: -2rem; }
@@ -198,5 +196,5 @@ h1 { font-size: clamp(6rem, 33vw, 9rem); line-height: 0.8; font-weight: 800; fon
   .zeiten { padding: 2rem 4rem 2.25rem; }
   .zeiten p { display: flex; gap: 1.75rem; max-width: 76rem; margin: 0 auto; }
   .zeiten span { font-size: 6rem; white-space: nowrap; }
-  .stichworte ul { font-size: 6rem; }
+  .stichworte ul { font-size: 4.5rem; }
 }

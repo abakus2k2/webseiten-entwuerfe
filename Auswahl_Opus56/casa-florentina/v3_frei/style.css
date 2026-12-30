@@ -102,15 +102,14 @@ h1 span { display: block; }
 
 .innen {
   display: grid;
-  gap: 2.75rem;
+  gap: 2rem;
   max-width: 76rem;
   margin: 0 auto;
-  padding: 3rem var(--rand) 3.5rem;
+  padding: 2.25rem var(--rand) 2.75rem;
 }
-.stichworte h2, .weg h2, .platzhalter h2 { color: var(--ueberschrift); }
-.stichworte ul { display: flex; flex-wrap: wrap; column-gap: 0.25em; margin-top: 0.35rem; font-size: 2.625rem; line-height: 1.1; font-weight: 700; }
+.stichworte h2, .platzhalter h2 { color: var(--ueberschrift); }
+.stichworte ul { display: flex; flex-wrap: wrap; column-gap: 0.25em; margin-top: 0.35rem; font-size: 2rem; line-height: 1.1; font-weight: 700; }
 .stichworte li:not(:last-child)::after { content: ","; }
-.weg address { margin-top: 0.5rem; font-size: 1.25rem; }
 .textlink { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 700; }
 .textlink:hover { text-decoration-thickness: 2px; }
 .platzhalter { padding-top: 1.25rem; border-top: 2px dashed var(--linie); }
@@ -138,10 +137,9 @@ h1 span { display: block; }
   .status { font-size: 1.625rem; }
   .status i { display: inline; font-style: normal; }
   .knoepfe { grid-template-columns: repeat(2, 14.5rem); }
-  .innen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 5rem; }
-  .stichworte ul { font-size: 4rem; }
-  .innen:not(:has(.stichworte)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
-  .innen:not(:has(.stichworte)) .weg { padding-top: calc(1.25rem + 2px); }
+  .innen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 5rem; max-width: 84rem; padding: 3.5rem 4rem 4rem; }
+  .stichworte { grid-column: 1 / -1; }
+  .stichworte ul { font-size: 3rem; }
   .angebot__innen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 3rem; }
   .fuss { padding-inline: max(4rem, calc((100% - 76rem) / 2)); }
   .angebot__klein { grid-column: 1 / -1; }
@@ -153,7 +151,7 @@ h1 span { display: block; }
   .knopf:active { transform: none; }
 }
 
-.kopf { padding: 9.5rem 0 7rem; background: var(--akzent) url("marmor.svg") 40% 50% / auto 64rem; }
+.kopf { padding: 9.5rem 0 0; background: var(--akzent) url("marmor.svg") 40% 50% / auto 64rem; }
 .banderole { padding: 1.5rem var(--rand) 1.75rem; background: var(--gelb); color: var(--text); }
 h1 { font-weight: 700; font-size: clamp(3.25rem, 17.6vw, 6rem); line-height: 0.92; letter-spacing: -0.045em; margin-left: -0.04em; }
 .unterzeile { margin-top: 0.9rem; font-weight: 500; }
@@ -172,7 +170,7 @@ h1 { font-weight: 700; font-size: clamp(3.25rem, 17.6vw, 6rem); line-height: 0.9
 .stichworte ul { font-weight: 700; letter-spacing: -0.03em; }
 
 @media (min-width: 75rem) {
-  .kopf { padding: 15rem 0 13.5rem; background-size: max(100%, 1400px) auto; background-position: 50% 30%; }
+  .kopf { padding: 15rem 0 0; background-size: max(100%, 1400px) auto; background-position: 50% 30%; }
   .banderole { display: grid; grid-template-columns: minmax(0, 1fr) 25rem; column-gap: 5rem; padding: 2rem max(4rem, calc((100% - 76rem) / 2)) 2.25rem; }
   h1 { grid-column: 1 / -1; font-size: min(11.2vw, 10.5rem); line-height: 0.95; white-space: nowrap; }
   h1 span { display: inline; }
