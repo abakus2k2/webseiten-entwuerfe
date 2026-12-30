@@ -9,7 +9,7 @@
 <title>Restaurant Sofram, Musterstadt (Entwurf)</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="tafelrund">
+<body class="tafel-seite">
 
 <div class="band" role="region" aria-label="Hinweis zum Entwurf">
   <p>Entwurf für Sie, nur mit Ihrem Code sichtbar</p>
@@ -28,13 +28,11 @@
       </div>
 
     </div>
-    <section class="tisch" aria-labelledby="h-zeiten">
-      <svg viewBox="-320 -320 640 640" aria-hidden="true" focusable="false">
-        <circle class="platte" r="312"/>
-        <path class="netz" d="M0.0 -306.0L282.7 -117.1M59.7 -300.1L300.1 -59.7M117.1 -282.7L306.0 -0.0M170.0 -254.4L300.1 59.7M216.4 -216.4L282.7 117.1M254.4 -170.0L254.4 170.0M282.7 -117.1L216.4 216.4M300.1 -59.7L170.0 254.4M306.0 -0.0L117.1 282.7M300.1 59.7L59.7 300.1M282.7 117.1L0.0 306.0M254.4 170.0L-59.7 300.1M216.4 216.4L-117.1 282.7M170.0 254.4L-170.0 254.4M117.1 282.7L-216.4 216.4M59.7 300.1L-254.4 170.0M0.0 306.0L-282.7 117.1M-59.7 300.1L-300.1 59.7M-117.1 282.7L-306.0 0.0M-170.0 254.4L-300.1 -59.7M-216.4 216.4L-282.7 -117.1M-254.4 170.0L-254.4 -170.0M-282.7 117.1L-216.4 -216.4M-300.1 59.7L-170.0 -254.4M-306.0 0.0L-117.1 -282.7M-300.1 -59.7L-59.7 -300.1M-282.7 -117.1L0.0 -306.0M-254.4 -170.0L59.7 -300.1M-216.4 -216.4L117.1 -282.7M-170.0 -254.4L170.0 -254.4M-117.1 -282.7L216.4 -216.4M-59.7 -300.1L254.4 -170.0"/>
-        <circle class="linie" r="312"/><circle class="linie" r="306"/><circle class="linie" r="253.4"/>
-      </svg>
-      <div class="tisch__text">
+    <section class="tafel" aria-labelledby="h-zeiten">
+      <svg class="vorrat" aria-hidden="true" focusable="false"><symbol id="gedeck" viewBox="0 0 120 120"><circle class="teller" cx="60" cy="70" r="31"/><circle class="spiegel" cx="60" cy="70" r="21"/><path class="besteck" d="M18 104V62M12 40v14q0 8 6 8q6 0 6-8V40M18 40v14"/><path class="besteck" d="M102 104V40q-8 6-8 20v8h8"/><circle class="glas" cx="99" cy="22" r="10"/><circle class="glas glas--innen" cx="99" cy="22" r="6"/></symbol></svg>
+      <div class="tafel__seite tafel__seite--links"><svg class="gedeck" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#gedeck"/></svg><svg class="gedeck" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#gedeck"/></svg><svg class="gedeck" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#gedeck"/></svg><svg class="gedeck" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#gedeck"/></svg></div>
+      <div class="tafel__laeufer">
+        <svg class="gedeck gedeck--kopf" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#gedeck"/></svg>
         <h2 id="h-zeiten">Öffnungszeiten</h2>
         <dl>
           <div data-tage="1 2"><dt>Montag und Dienstag</dt><dd>11:00 bis 23:00 Uhr</dd></div>
@@ -42,12 +40,14 @@
           <div data-tage="4 5 6"><dt>Donnerstag bis Samstag</dt><dd>11:00 bis 23:00 Uhr</dd></div>
           <div data-tage="0"><dt>Sonntag</dt><dd>16:00 bis 23:00 Uhr</dd></div>
         </dl>
+        <svg class="gedeck gedeck--fuss" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#gedeck"/></svg>
       </div>
+      <div class="tafel__seite tafel__seite--rechts"><svg class="gedeck" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#gedeck"/></svg><svg class="gedeck" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#gedeck"/></svg><svg class="gedeck" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#gedeck"/></svg><svg class="gedeck" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#gedeck"/></svg></div>
     </section>
   </header>
   <div class="innen">
     <section class="stichworte" aria-labelledby="h-stich">
-      <h2 id="h-stich">Darüber schreiben Gäste bei Google Maps</h2>
+      <h2 id="h-stich">Oft erwähnt bei Google Maps</h2>
       <ul><li>Döner</li><li>Pizza</li></ul>
     </section>
     <section class="weg" aria-labelledby="h-weg">

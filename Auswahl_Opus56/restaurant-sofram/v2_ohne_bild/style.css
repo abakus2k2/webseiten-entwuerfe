@@ -170,27 +170,51 @@ h1 span:last-child { margin-left: -0.04em; font-size: clamp(5rem, 26vw, 7rem); l
 .knopf--voll:hover { background: var(--text); border-color: var(--text); }
 .knopf--rand { border-color: var(--akzent); }
 .knopf--rand:hover { background: var(--akzent); color: var(--auf-akzent); }
-.tisch { position: relative; display: grid; place-items: center; width: 27.5rem; max-width: none; aspect-ratio: 1; margin: 2rem 0 0 50%; transform: translateX(-50%); }
-.tisch svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.platte { fill: var(--flaeche); }
-.netz, .linie { fill: none; stroke: var(--akzent); stroke-width: 1; }
-.tisch__text { position: relative; text-align: center; }
-.tisch h2 { font-size: 1.25rem; font-weight: 500; }
-.tisch dl { display: grid; gap: 0.6rem; margin-top: 0.6rem; }
-.tisch dl > div { line-height: 1.3; }
-.tisch dt { font-size: 1rem; }
-.tisch dd { font-size: 1.1875rem; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
-.tisch .heute { color: var(--akzent); }
-.tisch .heute dt { font-weight: 700; }
+.vorrat { position: absolute; width: 0; height: 0; overflow: hidden; }
+.tafel {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) 4rem;
+  max-width: 30rem;
+  margin: 2.25rem var(--rand) 0;
+  padding: 0 0.25rem;
+  background: var(--flaeche);
+  border: 1px solid var(--akzent);
+}
+.tafel__seite { display: flex; flex-direction: column; justify-content: space-around; gap: 0.5rem; }
+.gedeck { width: 100%; height: auto; }
+.tafel__seite--links .gedeck { transform: rotate(90deg); }
+.tafel__seite--rechts .gedeck { transform: rotate(-90deg); }
+.gedeck--kopf, .gedeck--fuss { width: 4rem; margin: 0 auto; }
+.gedeck--kopf { transform: rotate(180deg); margin-bottom: 0.5rem; }
+.gedeck--fuss { margin-top: 0.5rem; }
+.teller { fill: var(--grund); stroke: var(--akzent); stroke-width: 2.5; }
+.spiegel { fill: none; stroke: var(--akzent); stroke-width: 1.25; }
+.besteck { fill: none; stroke: var(--akzent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.glas { fill: none; stroke: var(--akzent); stroke-width: 2; }
+.glas--innen { stroke-width: 1; opacity: 0.6; }
+.tafel__laeufer {
+  padding: 0 0.5rem;
+  background: var(--grund);
+  border-inline: 1px solid var(--akzent);
+  text-align: center;
+}
+.tafel h2 { font-size: 1.25rem; font-weight: 500; }
+.tafel dl { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
+.tafel dl > div { line-height: 1.3; }
+.tafel dt { font-size: 1rem; }
+.tafel dd { font-size: 1.1875rem; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+.tafel .heute { color: var(--akzent); }
+.tafel .heute dt { font-weight: 700; }
 .stichworte ul { font-weight: 500; letter-spacing: -0.02em; }
 .angebot ol li::before { font-weight: 800; }
 
 @media (min-width: 75rem) {
   .kopf {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 41rem;
+    grid-template-columns: minmax(0, 1fr) 34rem;
+    gap: 3rem;
     align-items: center;
-    min-height: 46rem;
+    min-height: 44rem;
     padding: 0 max(4rem, calc((100% - 76rem) / 2));
     padding-right: max(1.5rem, calc((100% - 80rem) / 2));
   }
@@ -200,9 +224,11 @@ h1 span:last-child { margin-left: -0.04em; font-size: clamp(5rem, 26vw, 7rem); l
   .unterzeile { margin-top: 1.25rem; font-size: 1.375rem; }
   .status { margin-top: 1.75rem; }
   .knoepfe { margin-top: 1.75rem; }
-  .tisch { width: 41rem; margin: 0; transform: none; }
-  .tisch h2 { font-size: 1.75rem; }
-  .tisch dl { gap: 1.1rem; margin-top: 1.1rem; }
-  .tisch dt { font-size: 1.1875rem; }
-  .tisch dd { font-size: 1.625rem; }
+  .tafel { max-width: none; margin: 0; grid-template-columns: 6rem minmax(0, 1fr) 6rem; padding: 0 0.5rem; }
+  .tafel__laeufer { padding: 0 1.25rem; }
+  .gedeck--kopf, .gedeck--fuss { width: 6rem; }
+  .tafel h2 { font-size: 1.625rem; }
+  .tafel dl { gap: 1.1rem; margin-top: 1.1rem; }
+  .tafel dt { font-size: 1.1875rem; }
+  .tafel dd { font-size: 1.5rem; }
 }
