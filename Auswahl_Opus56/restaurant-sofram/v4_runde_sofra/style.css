@@ -1,0 +1,240 @@
+@font-face { font-family: "Literata"; src: url("../../../fonts/Literata.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+:root {
+  --grund: #1C1F1A;
+  --text: #ECEAE3;
+  --akzent: #D4B25A;
+  --auf-akzent: #1C1F1A;
+  --flaeche: #272B24;
+  --linie: #D4B25A;
+  --ueberschrift: #D4B25A;
+  --service: #ECEAE3;
+  --auf-service: #1C1F1A;
+  --service-akzent: #6B5416;
+  --ecke: 0;
+  --rand: 1.25rem;
+  --schrift: "Literata", Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  overflow-x: clip;
+  background: var(--grund);
+  scrollbar-color: var(--akzent) var(--flaeche);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--grund);
+  color: var(--text);
+  caret-color: var(--akzent);
+  font-family: var(--schrift);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+::selection { background: var(--akzent); color: var(--auf-akzent); }
+h1, h2, p, dl, dd, ul, ol, address { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+address { font-style: normal; }
+img, svg { display: block; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+h2 { font-size: 1.5rem; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+
+.band {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 4rem;
+  padding: 0.5rem var(--rand);
+  background: var(--service);
+  color: var(--auf-service);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+.band a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 0.85rem;
+  background: var(--auf-service);
+  color: var(--service);
+  border-radius: var(--ecke);
+  font-weight: 700;
+  text-decoration: none;
+}
+.band a:hover, .knopf--ja:hover { text-decoration: underline; }
+
+h1 span { display: block; }
+.unterzeile { font-size: 1.125rem; line-height: 1.35; }
+.status { font-size: 1.125rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.status strong { display: block; font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.status i { display: none; }
+.knoepfe { display: grid; max-width: 32rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.knopf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 4rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: var(--ecke);
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+.knopf span { font-size: 0.9375rem; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.knopf--rand { padding-inline: 0.25rem; }
+.knopf--rand span { white-space: normal; }
+.knopf:active { transform: translateY(1px); }
+
+.innen {
+  display: grid;
+  gap: 2.75rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 3rem var(--rand) 3.5rem;
+}
+.stichworte h2, .weg h2, .platzhalter h2 { color: var(--ueberschrift); }
+.stichworte ul { display: flex; flex-wrap: wrap; column-gap: 0.25em; margin-top: 0.35rem; font-size: 2.625rem; line-height: 1.1; font-weight: 700; }
+.stichworte li:not(:last-child)::after { content: ","; }
+.weg address { margin-top: 0.5rem; font-size: 1.25rem; }
+.textlink { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 700; }
+.textlink:hover { text-decoration-thickness: 2px; }
+.platzhalter { padding-top: 1.25rem; border-top: 2px dashed var(--linie); }
+.platzhalter p { margin-top: 0.5rem; max-width: 45ch; }
+
+.angebot { background: var(--service); color: var(--auf-service); }
+.angebot__innen { display: grid; gap: 2rem; max-width: 76rem; margin: 0 auto; padding: 3rem var(--rand); }
+.angebot h2 { font-size: 1.875rem; }
+.preis { margin: 0.75rem 0 0.5rem; font-size: 5rem; line-height: 1; font-weight: 700; font-variant-numeric: lining-nums; }
+.angebot__preis p { max-width: 45ch; }
+.angebot ol { counter-reset: schritt; display: grid; gap: 0.85rem; margin-bottom: 1.5rem; }
+.angebot ol li { counter-increment: schritt; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); font-size: 1.1875rem; line-height: 1.4; }
+.angebot ol li::before { content: counter(schritt); font-weight: 700; color: var(--service-akzent); }
+.knopf--ja { min-height: 3.75rem; background: var(--auf-service); border-color: var(--auf-service); color: var(--service); }
+.angebot__klein { font-size: 1rem; max-width: 62ch; }
+.farbwahl { margin-top: 1.75rem; }
+.farbwahl ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.5rem; }
+.muster { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; text-decoration: none; font-weight: 600; }
+.muster:hover { text-decoration: underline; }
+.muster::before { content: ""; width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--auf-service); }
+.fuss { padding: 1.25rem var(--rand) 1.75rem; background: var(--service); color: var(--auf-service); font-size: 0.9375rem; }
+.fuss a { display: inline-flex; align-items: center; min-height: 3rem; }
+
+@media (max-width: 22.4rem) {
+  .band a { flex: 0 0 8rem; text-align: center; }
+}
+@media (min-width: 75rem) {
+  .band { justify-content: flex-end; gap: 1.5rem; }
+  .status strong { display: inline; font-size: inherit; }
+  .status { font-size: 1.625rem; }
+  .status i { display: inline; font-style: normal; }
+  .knoepfe { grid-template-columns: repeat(2, 14.5rem); }
+  .innen { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 4rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 5rem; }
+  .stichworte ul { font-size: 4rem; }
+  .innen:not(:has(.stichworte)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.5rem; }
+  .innen:not(:has(.stichworte)) .weg { padding-top: calc(1.25rem + 2px); }
+  .angebot__innen { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem 5rem; max-width: 84rem; padding: 4.5rem 4rem 3rem; }
+  .fuss { padding-inline: max(4rem, calc((100% - 76rem) / 2)); }
+  .angebot__klein { grid-column: 1 / -1; }
+  .preis { font-size: 7rem; }
+  .knopf--ja { max-width: 24rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .knopf { transition: none; }
+  .knopf:active { transform: none; }
+}
+
+.kopf { overflow: hidden; }
+.kopf__text { padding: 1.75rem var(--rand) 0; }
+h1 { font-weight: 500; line-height: 1; letter-spacing: -0.03em; }
+h1 span:first-child { font-size: 1.75rem; letter-spacing: -0.01em; }
+h1 span:last-child { margin-left: -0.04em; font-size: clamp(5rem, 26vw, 7rem); line-height: 0.95; }
+.unterzeile { margin-top: 0.75rem; }
+.status { margin-top: 1.1rem; }
+.status strong { color: var(--akzent); }
+.knoepfe { margin-top: 1.1rem; }
+.knopf--voll { background: var(--akzent); border-color: var(--akzent); color: var(--auf-akzent); }
+.knopf--voll:hover { background: var(--text); border-color: var(--text); }
+.knopf--rand { border-color: var(--akzent); }
+.knopf--rand:hover { background: var(--akzent); color: var(--auf-akzent); }
+.vorrat { position: absolute; width: 0; height: 0; overflow: hidden; }
+.sofra {
+  --d: min(24rem, calc(100vw - 1rem));
+  --g: calc(var(--d) * 0.135);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--d);
+  aspect-ratio: 1;
+  margin: 2.25rem auto 0;
+}
+.sofra__platte {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--flaeche);
+  border: 1px solid var(--akzent);
+  box-shadow: inset 0 0 0 calc(var(--d) * 0.012) var(--flaeche), inset 0 0 0 calc(var(--d) * 0.012 + 1px) color-mix(in srgb, var(--akzent) 45%, transparent);
+}
+.gedeck {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--g);
+  height: var(--g);
+  margin: calc(var(--g) / -2) 0 0 calc(var(--g) / -2);
+  transform: rotate(var(--w)) translateY(calc(var(--d) / -2 + var(--g) / 2 + var(--d) * 0.03)) rotate(180deg);
+}
+.teller { fill: var(--teller, var(--grund)); stroke: var(--akzent); stroke-width: 2.5; }
+.spiegel { fill: none; stroke: var(--spiegel, var(--akzent)); stroke-width: 1.25; }
+.besteck { fill: none; stroke: var(--akzent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.glas { fill: none; stroke: var(--akzent); stroke-width: 2; }
+.glas--innen { stroke-width: 1; opacity: 0.6; }
+.gedeck.heute { --teller: var(--akzent); --spiegel: var(--grund); }
+.sofra__mitte { position: relative; text-align: center; margin-top: -0.5rem; }
+.sofra h2 { font-size: 1.0625rem; font-weight: 500; }
+.sofra dl { display: grid; gap: 0.3rem; margin-top: 0.4rem; }
+.sofra dl > div { line-height: 1.25; }
+.sofra dt { font-size: 0.9375rem; }
+.sofra dd { font-size: 1.0625rem; font-weight: 600; font-variant-numeric: tabular-nums lining-nums; }
+.sofra__mitte .heute { color: var(--akzent); }
+.sofra__mitte .heute dt { font-weight: 700; }
+.stichworte ul { font-weight: 500; letter-spacing: -0.02em; }
+.angebot ol li::before { font-weight: 800; }
+
+@media (min-width: 75rem) {
+  .kopf {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36rem;
+    gap: 3rem;
+    align-items: center;
+    min-height: 44rem;
+    padding: 0 max(4rem, calc((100% - 76rem) / 2));
+    padding-right: max(1.5rem, calc((100% - 80rem) / 2));
+  }
+  .kopf__text { padding: 0; }
+  h1 span:first-child { font-size: 2.75rem; }
+  h1 span:last-child { font-size: 9rem; }
+  .unterzeile { margin-top: 1.25rem; font-size: 1.375rem; }
+  .status { margin-top: 1.75rem; }
+  .knoepfe { margin-top: 1.75rem; }
+  .sofra { --d: 36rem; --g: calc(var(--d) * 0.14); margin: 0; }
+  .sofra__mitte { margin-top: 0; }
+  .sofra h2 { font-size: 1.5rem; }
+  .sofra dl { gap: 1rem; margin-top: 1rem; }
+  .sofra dt { font-size: 1.125rem; }
+  .sofra dd { font-size: 1.4375rem; }
+}
