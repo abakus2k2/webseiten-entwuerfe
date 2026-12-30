@@ -6,6 +6,6 @@
     {"slug": "casa-florentina", "name": "Casa Florentina", "variante": "v3_frei", "variante_titel": "Marmorpapier mit Banderole", "pfad": "Auswahl_Opus56/casa-florentina/v3_frei/index.html", "notiz": ""},
     {"slug": "eiscafe-fontana", "name": "Eiscafé Fontana", "variante": "v3_frei", "variante_titel": "Fünf Kugeln", "pfad": "Auswahl_Opus56/eiscafe-fontana/v3_frei/index.html", "notiz": ""},
     {"slug": "karim-imbiss", "name": "Karim Imbiss", "variante": "v1_pastell", "variante_titel": "Plakat mit Zeichnung", "pfad": "Auswahl_Opus56/karim-imbiss/v1_pastell/index.html", "notiz": ""},
-    {"slug": "restaurant-sofram", "name": "Restaurant Sofram", "variante": "v2_ohne_bild", "variante_titel": "Runder Tisch in Gold", "pfad": "Auswahl_Opus56/restaurant-sofram/v2_ohne_bild/index.html", "notiz": ""}
+    {"slug": "restaurant-sofram", "name": "Restaurant Sofram", "variante": "v4_runde_sofra", "variante_titel": "Runde Sofra", "pfad": "Auswahl_Opus56/restaurant-sofram/v4_runde_sofra/index.html", "notiz": "2026-12-30 von Andreas gewählt statt v2 (WS-56)"}
   ]
 }
