@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eiscafé Fontana, Musterstadt (Entwurf)</title>
+<meta name="description" content="Öffnungszeiten, Telefon und Anfahrt zum Eiscafé Fontana am Brunnenplatz 13 in Musterstadt.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="band">
+  <span>Entwurf für Sie, nur mit Ihrem Code sichtbar</span>
+  <a href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20(Code%20F8RM2KTD)">Ja, ich möchte diese Seite</a>
+</aside>
+<main>
+<div class="brunnen">
+  <header>
+    <h1>Eiscafé Fontana</h1>
+    <p>Italienische Eisdiele in Musterstadt</p>
+    <p role="status"></p>
+    <nav>
+      <a class="knopf" href="tel:+491234567890">Anrufen <span>01234 567890</span></a>
+      <a class="knopf" href="https://www.google.com/maps/search/?api=1&amp;query=Eiscaf%C3%A9%20Fontana%2C%20Brunnenplatz%2013%2C%2012345%20Musterstadt">Anfahrt</a>
+    </nav>
+  </header>
+  <section class="woche">
+    <h2>Öffnungszeiten</h2>
+    <dl>
+      <div><dt>Montag</dt><dd>Ruhetag</dd></div>
+      <div><dt>Dienstag</dt><dd>Ruhetag</dd></div>
+      <div><dt>Mittwoch</dt><dd>10:30–20:00</dd></div>
+      <div><dt>Donnerstag</dt><dd>10:30–20:00</dd></div>
+      <div><dt>Freitag</dt><dd>10:00–20:00</dd></div>
+      <div><dt>Samstag</dt><dd>10:30–20:00</dd></div>
+      <div><dt>Sonntag</dt><dd>11:00–20:00</dd></div>
+    </dl>
+  </section>
+  <svg aria-hidden="true" focusable="false"><defs><clipPath id="oben"><rect width="100%"/></clipPath></defs><g></g><g clip-path="url(#oben)"></g></svg>
+</div>
+<div class="details">
+  <section>
+    <h2>So finden Sie uns</h2>
+    <address>Brunnenplatz 13<br>12345 Musterstadt</address>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Eiscaf%C3%A9%20Fontana%2C%20Brunnenplatz%2013%2C%2012345%20Musterstadt">Auf der Karte zeigen</a>
+  </section>
+  <div>
+    <section>
+      <h2>Speisekarte</h2>
+      <p>Hier kommt Ihre Karte hin. Ein Handyfoto genügt, wir schreiben sie für Sie ab.</p>
+    </section>
+    <section>
+      <h2>Über uns</h2>
+      <p>Hier stellen Sie sich vor. Ein paar Stichworte genügen. Gern zeigen wir hier auch Ihre eigenen Fotos.</p>
+    </section>
+  </div>
+</div>
+</main>
+<aside class="angebot">
+  <div>
+    <h2>Gefällt Ihnen diese Seite?</h2>
+    <strong>99 €</strong>
+    <p>Das erste Jahr im Internet ist dabei. Ihre Karte, Texte und Fotos bauen wir ohne Aufpreis ein.</p>
+    <ol>
+      <li>Sie schreiben uns: Ja.</li>
+      <li>Wir machen die Seite fertig und zeigen sie Ihnen.</li>
+      <li>Erst wenn Sie „Passt so“ sagen, kommt die Rechnung.</li>
+    </ol>
+    <a class="knopf" href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20(Code%20F8RM2KTD)">Ja, ich möchte diese Seite</a>
+    <p>Ab dem zweiten Jahr 39 € im Jahr. Ohne Antwort löschen wir diesen Entwurf am 25. Januar 2027, es entstehen keine Kosten.</p>
+  </div>
+</aside>
+<footer>
+  <p>Diese Seite ist ein Entwurf des Webseiten-Service, nicht des Betriebs.</p>
+  <a href="#">Impressum</a> und <a href="#">Datenschutz des Webseiten-Service</a>
+</footer>
+<script>
+const tage = [...document.querySelectorAll('dl div')]
+const zeiten = tage.map(tag => {
+  const zeit = tag.lastElementChild.textContent
+  return zeit === 'Ruhetag' ? [] : zeit.split('–')
+})
+const parameter = new URLSearchParams(location.search)
+const uhr = new Intl.DateTimeFormat('de-DE', {
+  timeZone:'Europe/Berlin', weekday:'long', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+})
+function stand(tag, zeit) {
+  const [von, bis] = zeiten[tag]
+  if (von && zeit >= von && zeit < bis) return 'Jetzt geöffnet · bis ' + bis + ' Uhr'
+  let nach = 0
+  if (!von || zeit >= bis) {
+    do { nach++ } while (!zeiten[(tag + nach) % 7].length)
+  }
+  const ziel = (tag + nach) % 7
+  const wann = nach === 0 ? 'heute' : nach === 1 ? 'morgen' : 'am ' + tage[ziel].firstElementChild.textContent
+  return (von ? 'Geschlossen' : 'Heute Ruhetag') + ' · öffnet ' + wann + ' um ' + zeiten[ziel][0] + ' Uhr'
+}
+function aktualisieren() {
+  const jetzt = Object.fromEntries(uhr.formatToParts(new Date()).map(t => [t.type,t.value]))
+  const t = parameter.get('simTag'), z = parameter.get('simZeit')
+  const tag = /^[0-6]$/.test(t) ? (+t + 6) % 7 : tage.findIndex(el => el.firstElementChild.textContent === jetzt.weekday)
+  const zeit = /^([01]\d|2[0-3]):[0-5]\d$/.test(z) ? z : jetzt.hour + ':' + jetzt.minute
+  const status = document.querySelector('[role=status]')
+  const text = stand(tag,zeit)
+  if (status.textContent === text && tage[tag].hasAttribute('aria-current')) return
+  status.textContent = text
+  tage.forEach((el,i) => {
+    if (i === tag) el.setAttribute('aria-current','date')
+    else el.removeAttribute('aria-current')
+  })
+  document.querySelectorAll('path').forEach((el,i) => el.classList.toggle('heute',i % 7 === tag))
+}
+const feld = document.querySelector('.brunnen')
+const kopf = document.querySelector('header')
+const liste = document.querySelector('dl')
+function boegen() {
+  const w = feld.clientWidth, h = feld.clientHeight, k = kopf.offsetHeight
+  const rand = (w - liste.offsetWidth) / 2
+  const innen = Math.min(rand - 10, (w - document.querySelector('nav').offsetWidth) / 2 - 10, w * .29)
+  const abstand = Math.min(19, innen / 7, w * .009)
+  const tief = h - liste.offsetTop - liste.offsetHeight
+  let linien = ''
+  for (let i = 0; i < 7; i++) {
+    const x = innen - i * abstand
+    const y = k * .65 - i * abstand
+    const a = k + 12
+    const b = h - tief
+    const c = b + tief * (.34 + i * .085)
+    const d = 'M0 ' + y + ' C' + x + ' ' + y + ' ' + x + ' ' + (a-65) + ' ' + x + ' ' + a +
+      ' V' + b + ' C' + x + ' ' + c + ' ' + (w-x) + ' ' + c + ' ' + (w-x) + ' ' + b +
+      ' V' + a + ' C' + (w-x) + ' ' + (a-65) + ' ' + (w-x) + ' ' + y + ' ' + w + ' ' + y
+    linien += '<path class="' + (tage[i].hasAttribute('aria-current') ? 'heute' : '') + '" d="' + d + '"/>'
+  }
+  feld.querySelector('rect').setAttribute('height',k)
+  feld.querySelectorAll('g').forEach(g => g.innerHTML = linien)
+}
+aktualisieren()
+setInterval(aktualisieren, 10000)
+document.addEventListener('visibilitychange',aktualisieren)
+const beobachter = new ResizeObserver(boegen)
+;[feld,kopf,liste].forEach(el => beobachter.observe(el))
+</script>
+</body>
+</html>

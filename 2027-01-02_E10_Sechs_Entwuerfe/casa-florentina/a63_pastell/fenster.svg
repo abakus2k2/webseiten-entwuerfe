@@ -1,0 +1,65 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300">
+<defs>
+<clipPath id="view">
+<path d="M31 288L33 154C36 78 90 35 159 34C237 32 288 87 287 162L289 289Z M347 289L348 159C349 85 406 31 477 32C559 32 611 91 610 160L612 288Z M671 289L670 162C669 90 720 36 799 34C878 33 926 95 927 154L930 289Z"/>
+</clipPath>
+<g id="tree">
+<path fill="#749b89" d="M-2 2Q-22 -13 -14 -65Q-10 -119 0 -134Q14 -106 14 -46Q19 -4 -2 2"/>
+<path fill="#608679" d="M-2 12L0 -92Q3 -66 5 -54L9 -67Q12 -14 2 -4L2 12"/>
+</g>
+<g id="leaf">
+<path fill="#92ad88" d="M0 0Q-16 -21 -34 -14L-28 -7L-46 -5L-39 9L-51 12Q-44 27 -21 27L-30 37L-17 36L-16 46L-6 44L4 61L14 44L25 46L22 35L33 35L25 23Q44 22 49 6L38 4L43 -9L27 -8L32 -17Q13 -21 0 0"/>
+<path fill="#759b81" d="M0 1L4 60L-7 43L-16 46L-17 36L-29 37L-21 27L-7 20L-37 3L-2 15Z"/>
+</g>
+<g id="fruit" fill="#b18799">
+<path d="M-3 -18Q-1 -7 -12 9L-8 12Q3 -1 1 -18" fill="#758e71"/>
+<circle cx="-16" cy="8" r="13"/><circle cx="4" cy="7" r="14"/><circle cx="20" cy="15" r="12"/>
+<circle cx="-10" cy="28" r="14"/><circle cx="11" cy="32" r="13"/><circle cx="0" cy="50" r="11"/>
+<path fill="#996e86" d="M-28 17Q-24 6 -13 8Q0 11 -3 23Q-6 33 -18 31Q-30 30 -28 17M3 32Q1 20 14 19Q28 21 24 33Q17 47 3 32M-9 49Q0 56 10 47Q11 61 0 62Q-10 61 -9 49"/>
+<circle cx="4" cy="10" r="10" fill="#cca1aa"/>
+</g>
+</defs>
+<path fill="#edb7a5" d="M13 294L14 152C17 73 77 17 157 16Q285 14 305 146L306 293ZM330 295L331 153C335 69 393 12 478 14C563 12 626 76 628 155L630 295ZM652 295L653 156C655 74 714 17 800 16C886 14 946 82 945 157L948 293Z"/>
+<g clip-path="url(#view)">
+<path fill="#c4deda" d="M0 26H960V300H0Z"/>
+<path fill="#fff0bd" d="M549 104C548 156 472 157 469 107C465 55 548 50 549 104"/>
+<path fill="#f8efe2" d="M39 130Q50 114 87 115Q127 78 173 119Q205 118 218 128ZM690 112Q706 101 737 99Q775 66 805 101Q841 103 849 110Z"/>
+<path fill="#adb9b3" d="M0 163Q120 129 226 179Q365 210 470 157Q539 121 657 157Q782 201 960 127V307H0"/>
+<path fill="#edc199" d="M0 209Q140 147 350 194T659 191Q825 136 960 166V300H0"/>
+<path fill="#afbf8e" d="M0 187Q96 156 266 212T573 215Q758 151 960 221V307H0"/>
+<path fill="#89aa8e" d="M0 260Q188 202 333 233Q576 283 733 210Q890 159 960 195V308H0"/>
+<use href="#tree" transform="translate(385 206) scale(.8)"/>
+<use href="#tree" transform="translate(412 201) scale(.54)"/>
+<use href="#tree" transform="translate(540 203) scale(.42)"/>
+<path fill="#fff0cd" d="M420 205L420 169L460 153L495 170L497 204ZM475 204L476 181L526 179L526 208"/>
+<path fill="#efb49c" d="M420 205L420 169L444 159L446 205M476 204V181L490 174L492 205"/>
+<path fill="#cf8271" d="M411 171L443 149L485 150L505 171L467 172L443 156L422 172ZM467 182L485 168L524 169L535 182Z"/>
+<path fill="#996967" d="M453 190V178H460L461 190M477 202V189Q482 180 486 189V202M507 196V186H513V196M430 184V175H436V184"/>
+<path fill="#e9ce8e" d="M270 246Q417 167 585 210T960 258V302H285"/>
+<path fill="#fff0cd" d="M494 201Q363 232 513 252Q560 259 560 296H494Q545 264 465 253Q342 231 487 201"/>
+<use href="#tree" transform="translate(191 255) scale(1.13)"/>
+<use href="#tree" transform="translate(231 266) scale(.86)"/>
+<use href="#tree" transform="translate(733 237) scale(.92)"/>
+<use href="#tree" transform="translate(764 234) scale(.58)"/>
+<path fill="#729884" d="M0 230Q192 198 411 298H0M535 301Q757 213 960 219V303"/>
+<path fill="#aabe8d" d="M30 245Q143 241 276 290L232 290Q108 248 30 245M36 263Q92 262 179 289H130ZM695 290Q818 234 931 231Q815 244 733 292M796 290Q871 253 935 248L839 289"/>
+</g>
+<path fill="#db998b" d="M17 290L32 289L33 155Q35 59 136 36Q21 50 22 162ZM335 290L348 290L348 155Q352 65 444 37Q338 56 338 151ZM658 291L671 290L670 160Q673 58 772 36Q660 51 660 165Z"/>
+<path fill="#ecb39f" d="M1 284L314 285L313 299L4 297ZM324 285L636 283L633 298L326 300ZM645 284L959 286L956 299L646 297Z"/>
+<path fill="none" stroke="#859975" stroke-width="6" d="M4 237Q22 57 112 56T292 42Q338 24 385 56M953 208Q935 41 866 51T733 33Q664 3 603 69"/>
+<use href="#leaf" transform="translate(77 65) rotate(-35) scale(.9)"/>
+<use href="#fruit" transform="translate(126 68) rotate(8) scale(1.09)"/>
+<use href="#leaf" transform="translate(166 54) rotate(-53) scale(.8)"/>
+<use href="#leaf" transform="translate(46 101) rotate(-12) scale(.8)"/>
+<use href="#leaf" transform="translate(21 160) rotate(-50) scale(.69)"/>
+<use href="#leaf" transform="translate(252 51) rotate(22) scale(.72)"/>
+<use href="#fruit" transform="translate(303 54) rotate(-9) scale(.8)"/>
+<use href="#leaf" transform="translate(331 41) rotate(-38) scale(.87)"/>
+<use href="#leaf" transform="translate(639 41) rotate(28) scale(.82)"/>
+<use href="#leaf" transform="translate(695 28) rotate(-40) scale(.7)"/>
+<use href="#fruit" transform="translate(832 66) rotate(10)"/>
+<use href="#leaf" transform="translate(797 49) rotate(49) scale(.91)"/>
+<use href="#leaf" transform="translate(899 62) rotate(19)"/>
+<use href="#fruit" transform="translate(912 127) rotate(14) scale(.9)"/>
+<use href="#leaf" transform="translate(933 120) rotate(5) scale(.64)"/>
+</svg>

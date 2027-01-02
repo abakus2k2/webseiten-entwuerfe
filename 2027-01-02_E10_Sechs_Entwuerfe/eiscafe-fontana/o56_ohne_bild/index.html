@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eiscafé Fontana, Musterstadt (Entwurf)</title>
+<meta name="description" content="Eiscafé Fontana, Brunnenplatz 13 in 12345 Musterstadt: Öffnungszeiten, Telefon und Anfahrt.">
+<meta name="theme-color" content="#F6F7F7">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="band" aria-label="Hinweis zum Entwurf">
+<p>Entwurf für Sie, nur mit Ihrem Code sichtbar</p>
+<a href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20%28Code%20F8RM2KTD%29">Ja, ich möchte diese Seite</a>
+</aside>
+
+<main>
+<div class="brunnen">
+<h1><span>Eiscafé</span> <span>Fontana</span></h1>
+<p class="unterzeile">Italienische Eisdiele in Musterstadt</p>
+<p class="status" role="status" id="status">Montag und Dienstag Ruhetag</p>
+<div class="knoepfe">
+<a href="tel:+491234567890"><strong>Anrufen</strong> <span>01234 567890</span></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Eiscaf%C3%A9%20Fontana%2C%20Brunnenplatz%2013%2C%2012345%20Musterstadt"><strong>Anfahrt</strong> <span>Brunnenplatz 13</span></a>
+</div>
+<h2 class="nur-vorlesen">Öffnungszeiten</h2>
+<ul class="woche" role="list">
+<li class="ruhe mo" data-tag="1"><span class="lang">Montag</span><span class="kurz">Mo</span> <span>Ruhetag</span></li>
+<li class="ruhe di" data-tag="2"><span class="lang">Dienstag</span><span class="kurz">Di</span> <span>Ruhetag</span></li>
+<li class="offen" data-tag="3" style="--i:0"><div class="schale"><b><span class="lang">Mittwoch</span><span class="kurz">Mi</span></b> <span>10:30–20:00 Uhr</span></div></li>
+<li class="offen" data-tag="4" style="--i:1"><div class="schale"><b><span class="lang">Donnerstag</span><span class="kurz">Do</span></b> <span>10:30–20:00 Uhr</span></div></li>
+<li class="offen" data-tag="5" style="--i:2"><div class="schale"><b><span class="lang">Freitag</span><span class="kurz">Fr</span></b> <span>10:00–20:00 Uhr</span></div></li>
+<li class="offen" data-tag="6" style="--i:3"><div class="schale"><b><span class="lang">Samstag</span><span class="kurz">Sa</span></b> <span>10:30–20:00 Uhr</span></div></li>
+<li class="offen" data-tag="0" style="--i:4"><div class="schale"><b><span class="lang">Sonntag</span><span class="kurz">So</span></b> <span>11:00–20:00 Uhr</span></div></li>
+</ul>
+</div>
+
+<div class="becken">
+<div class="becken-innen">
+<section class="weg">
+<h2>So finden Sie uns</h2>
+<address>Brunnenplatz 13<br>12345 Musterstadt</address>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Eiscaf%C3%A9%20Fontana%2C%20Brunnenplatz%2013%2C%2012345%20Musterstadt">Auf der Karte zeigen</a>
+</section>
+<section class="karte">
+<h2>Speisekarte</h2>
+<p>Hier kommt Ihre Karte hin. Ein Handyfoto genügt, wir schreiben sie für Sie ab.</p>
+</section>
+<section class="ueber">
+<h2>Über uns</h2>
+<p>Hier stellen Sie sich vor. Ein paar Stichworte genügen. Gern zeigen wir hier auch Ihre eigenen Fotos.</p>
+</section>
+</div>
+</div>
+</main>
+
+<section class="angebot" aria-labelledby="angebot-titel">
+<div class="angebot-preis">
+<h2 id="angebot-titel">Gefällt Ihnen diese Seite?</h2>
+<p><strong>99 €</strong></p>
+<p>Das erste Jahr im Internet ist dabei. Ihre Karte, Texte und Fotos bauen wir ohne Aufpreis ein.</p>
+</div>
+<div class="angebot-weg">
+<ol>
+<li>Sie schreiben uns: Ja.</li>
+<li>Wir machen die Seite fertig und zeigen sie Ihnen.</li>
+<li>Erst wenn Sie „Passt so“ sagen, kommt die Rechnung.</li>
+</ol>
+<a class="ja" href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20%28Code%20F8RM2KTD%29">Ja, ich möchte diese Seite</a>
+<p class="klein">Ab dem zweiten Jahr 39 € im Jahr. Ohne Antwort löschen wir diesen Entwurf am 25. Januar 2027, es entstehen keine Kosten.</p>
+</div>
+</section>
+
+<footer>
+<p>Diese Seite ist ein Entwurf des Webseiten-Service, nicht des Betriebs.</p>
+<p><a href="#">Impressum</a> und <a href="#">Datenschutz</a> des Webseiten-Service</p>
+</footer>
+
+<script>
+(function () {
+  var zeiten = {
+    0: [["11:00", "20:00"]],
+    1: [],
+    2: [],
+    3: [["10:30", "20:00"]],
+    4: [["10:30", "20:00"]],
+    5: [["10:00", "20:00"]],
+    6: [["10:30", "20:00"]]
+  };
+  var namen = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  var kuerzel = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  var feld = document.getElementById("status");
+  var suche = new URLSearchParams(location.search);
+
+  function minuten(text) {
+    var t = text.split(":");
+    return Number(t[0]) * 60 + Number(t[1]);
+  }
+
+  function jetzt() {
+    var teile = {};
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    }).formatToParts(new Date()).forEach(function (t) { teile[t.type] = t.value; });
+    var tag = kuerzel[teile.weekday];
+    var zeit = Number(teile.hour) * 60 + Number(teile.minute);
+    var simTag = suche.get("simTag");
+    var simZeit = suche.get("simZeit");
+    if (/^[0-6]$/.test(simTag || "")) tag = Number(simTag);
+    if (/^([01]\d|2[0-3]):[0-5]\d$/.test(simZeit || "")) zeit = minuten(simZeit);
+    return { tag: tag, zeit: zeit };
+  }
+
+  function naechste(tag, zeit) {
+    for (var i = 0; i <= 7; i++) {
+      var d = (tag + i) % 7;
+      for (var k = 0; k < zeiten[d].length; k++) {
+        var beginn = zeiten[d][k][0];
+        if (i > 0 || minuten(beginn) > zeit) {
+          var wann = i === 0 ? "heute" : i === 1 ? "morgen" : "am " + namen[d];
+          return wann + " um " + beginn + " Uhr";
+        }
+      }
+    }
+    return "";
+  }
+
+  function zeigen() {
+    var n = jetzt();
+    var text = "";
+    zeiten[n.tag].forEach(function (z) {
+      if (n.zeit >= minuten(z[0]) && n.zeit < minuten(z[1])) text = "Jetzt geöffnet · bis " + z[1] + " Uhr";
+    });
+    if (!text) text = (zeiten[n.tag].length ? "Geschlossen" : "Heute Ruhetag") + " · öffnet " + naechste(n.tag, n.zeit);
+    if (feld.textContent !== text) feld.textContent = text;
+    document.querySelectorAll("[data-tag]").forEach(function (li) {
+      var heute = Number(li.dataset.tag) === n.tag;
+      li.classList.toggle("heute", heute);
+      if (heute) li.setAttribute("aria-current", "date");
+      else li.removeAttribute("aria-current");
+    });
+  }
+
+  zeigen();
+  setInterval(zeigen, 30000);
+})();
+</script>
+</body>
+</html>

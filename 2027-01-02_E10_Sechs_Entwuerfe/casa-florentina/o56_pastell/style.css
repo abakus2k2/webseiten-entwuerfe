@@ -1,0 +1,194 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../../../fonts/BricolageGrotesque.ttf") format("truetype");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+:root {
+  --putz: #f4d0c8;
+  --putz-hell: #fae6e0;
+  --salbei: #b4cab6;
+  --wein: #8c2f39;
+  --wein-tief: #6b1f2a;
+  --text: #3a1720;
+  --dienst: #eaecf0;
+  --dienst-text: #262b35;
+  --rand: clamp(1rem, 3.2vw, 2.6rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scrollbar-color: var(--wein) var(--putz-hell); }
+
+body {
+  margin: 0;
+  font-family: "Bricolage Grotesque", serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--dienst);
+}
+
+h1, h2, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2 { text-wrap: balance; }
+
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--wein-tief); outline-offset: 3px; }
+::selection { background: var(--wein); color: #fff; }
+
+.band, .angebot, .fuss { background: var(--dienst); color: var(--dienst-text); }
+.band :focus-visible, .angebot :focus-visible, .fuss :focus-visible { outline-color: var(--dienst-text); }
+.band ::selection, .angebot ::selection, .fuss ::selection { background: var(--dienst-text); color: #fff; }
+
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 1.5rem;
+  padding: .3rem var(--rand);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.band a { display: inline-flex; align-items: center; min-height: 2.6rem; font-weight: 650; }
+
+.haus { position: relative; background: var(--putz); overflow: hidden; overflow: clip; }
+.fassade { position: relative; max-width: 33rem; margin: 0 auto; }
+.zeichnung { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.zeichnung .breit { display: none; }
+
+.kopf { position: relative; padding: 5.1rem var(--rand) .9rem; }
+h1 {
+  font-size: clamp(3.25rem, 17.4vw, 5.4rem);
+  line-height: .88;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  color: var(--wein);
+}
+.unterzeile { margin-top: .75rem; font-size: 1.125rem; line-height: 1.3; }
+.status { text-wrap: balance; margin-top: .8rem; font-size: 1.1875rem; line-height: 1.3; font-weight: 700; }
+
+.knoepfe { display: grid; grid-template-columns: 1.55fr 1fr; gap: 3px; margin-top: .8rem; }
+.knopf {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.75rem;
+  padding: .45rem .95rem;
+  line-height: 1.22;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background-color .2s cubic-bezier(.16, 1, .3, 1);
+}
+.knopf span { font-size: 1.0625rem; font-weight: 450; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.anrufen { background: var(--wein); color: #fff; }
+.anrufen:hover { background: var(--wein-tief); }
+.anfahrt { background: var(--salbei); color: var(--text); }
+.anfahrt:hover { background: #c6d8c7; }
+
+.zeiten { position: relative; aspect-ratio: 390 / 500; }
+.tag {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  border-radius: 2px;
+}
+.tag b { font-weight: 700; }
+.tag.zu { top: 28.8%; height: 12%; width: 23.6%; font-stretch: 84%; }
+.tag.auf { top: 87.3%; height: 11.4%; width: 31%; }
+.t1 { left: .8%; }
+.t2 { left: 25.7%; }
+.t3 { left: 50.7%; }
+.t4 { left: 75.6%; }
+.t5 { left: 1.2%; }
+.t6 { left: 34.5%; }
+.t0 { left: 67.8%; }
+.tag.heute { background: var(--wein); color: #fff; }
+
+.laden { transform: scaleX(.2); }
+.ist-heute .rahmen { fill: #d5969a; }
+
+.legende { background: var(--putz-hell); }
+.legende p { max-width: 86rem; margin: 0 auto; padding: .8rem var(--rand) 0; font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
+
+.innen { background: var(--putz-hell); overflow: hidden; overflow: clip; }
+.raum { max-width: 86rem; margin: 0 auto; padding: 2.2rem var(--rand) 3.4rem; display: grid; gap: 3rem; }
+.raum > * { min-width: 0; }
+.raum h2 { font-size: 1.375rem; line-height: 1.2; font-weight: 700; margin-bottom: .6rem; }
+.raum p { max-width: 34rem; }
+.ort { font-size: clamp(1.7rem, 7.6vw, 2.6rem); line-height: 1.12; font-weight: 600; letter-spacing: -.02em; font-style: normal; color: var(--wein); overflow-wrap: break-word; }
+.karte { display: inline-flex; align-items: center; min-height: 3rem; margin-top: .6rem; font-size: 1.125rem; font-weight: 650; }
+
+.bekannt { background: var(--salbei); margin: 0 calc(var(--rand) * -1); padding: 2rem var(--rand) 2.3rem; }
+.bekannt li { font-size: clamp(3.3rem, 18vw, 6rem); line-height: .98; font-weight: 750; letter-spacing: -.035em; }
+
+.angebot { padding: 3.6rem var(--rand) 3rem; }
+.angebot > div { max-width: 66rem; margin: 0 auto; display: grid; gap: 1.9rem; }
+.angebot h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; }
+.preis { font-size: 3.4rem; line-height: 1; font-weight: 700; letter-spacing: -.03em; margin: 1.1rem 0 .6rem; }
+.angebot p { max-width: 34rem; }
+.schritte { counter-reset: s; display: grid; gap: .8rem; max-width: 34rem; }
+.schritte li { counter-increment: s; display: grid; grid-template-columns: 1.6rem 1fr; }
+.schritte li::before { content: counter(s) "."; font-weight: 700; }
+.ja { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; margin-top: 1.6rem; padding: .7rem 1.4rem; background: var(--dienst-text); color: #fff; font-weight: 700; font-size: 1.125rem; line-height: 1.2; text-decoration: none; border-radius: 2px; }
+.ja:hover { background: #3d4554; }
+.angebot .klein { margin-top: 1rem; font-size: 1rem; }
+
+.fuss { padding: 0 var(--rand) 2.4rem; font-size: 1rem; }
+.fuss div { max-width: 66rem; margin: 0 auto; padding-top: 1.3rem; border-top: 1px solid #b3b9c5; }
+.fuss a { display: inline-block; padding: .7rem 0; }
+
+@media (max-width: 359px) {
+  .tag.zu { font-stretch: 75%; letter-spacing: -.02em; }
+  .tag.auf { font-stretch: 88%; }
+  .knopf { padding-inline: .75rem; }
+}
+
+@media (min-width: 760px) {
+  .fassade { max-width: 86rem; }
+  .zeichnung .schmal { display: none; }
+  .zeichnung .breit { display: block; }
+  .kopf { display: grid; grid-template-columns: 1fr auto; column-gap: 2rem; align-items: end; padding: 6rem var(--rand) 1.9rem; }
+  h1 { font-size: clamp(3.4rem, 7.5vw, 6rem); white-space: nowrap; }
+  .unterzeile { grid-column: 1; margin-top: .9rem; font-size: 1.25rem; }
+  .taten { grid-column: 2; grid-row: 1 / span 2; width: clamp(18.5rem, 31vw, 25.5rem); }
+  .status { margin-top: 0; }
+  .zeiten { aspect-ratio: 1280 / 400; }
+  .tag.zu, .tag.auf { top: 80.5%; height: 15.5%; width: 12.6%; font-size: clamp(1rem, 1.5vw, 1.25rem); font-stretch: 100%; }
+  .t1 { left: 3.52%; }
+  .t2 { left: 16.92%; }
+  .t3 { left: 30.31%; }
+  .t4 { left: 43.7%; }
+  .t5 { left: 57.1%; }
+  .t6 { left: 70.49%; }
+  .t0 { left: 83.88%; }
+  .raum { grid-template-columns: 5fr 7fr; column-gap: 0; row-gap: 2.8rem; padding-top: 0; padding-bottom: 0; }
+  .raum > section:nth-child(2) { padding-top: 2.6rem; }
+  .raum > section:nth-child(2) { padding-bottom: 2.6rem; }
+  .raum > section:nth-child(3) { padding-right: clamp(2rem, 5vw, 5rem); }
+  .raum > section:nth-child(n + 3) { padding-bottom: 4rem; }
+  .legende p { padding-bottom: .8rem; }
+  .bekannt { margin: 0 clamp(2rem, 5vw, 5rem) 0 0; padding: 2.6rem 1.5rem 3rem 0; position: relative; }
+  .bekannt::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 100vw; background: var(--salbei); }
+  .bekannt li { font-size: clamp(3.3rem, 7vw, 6rem); }
+  .angebot > div { grid-template-columns: 1fr 1fr; column-gap: 4rem; align-items: start; }
+}
+
+@media (min-width: 760px) and (max-width: 959px) {
+  .tag.zu, .tag.auf { font-stretch: 88%; line-height: 1.12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knopf { transition: none; }
+}

@@ -2,7 +2,12 @@
 
 Öffentliche Vorschau zum Teilen und Vergleichen der Webseiten-Entwürfe (mit neutralisierten Musterdaten).
 
-## 🆕 Auswahltest Opus 5.6 (26.12.2026): 4 Betriebe, je 3 Entwürfe
+## 🆕 E10 Sechs Entwürfe (02.01.2027): 4 Betriebe, je 6 Entwürfe
+
+- **[➡️ Auswahl-Übersicht mit allen 24 Entwürfen](https://abakus2k2.github.io/webseiten-entwuerfe/2027-01-02_E10_Sechs_Entwuerfe/index.html)**
+- Je Betrieb drei Arten (mit Pastell-Zeichnung, ohne Bild, frei), je einmal von Claude Opus 5.6 und von Astra 6.3.
+
+## Auswahltest Opus 5.6 (26.12.2026): 4 Betriebe, je 3 Entwürfe
 
 - **[➡️ Auswahl-Übersicht mit allen 12 Entwürfen](https://abakus2k2.github.io/webseiten-entwuerfe/Auswahl_Opus56/index.html)**
 - Gewählt für den Brief:

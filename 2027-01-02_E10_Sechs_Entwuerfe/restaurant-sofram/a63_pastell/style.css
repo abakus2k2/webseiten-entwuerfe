@@ -1,0 +1,80 @@
+﻿@font-face {
+  font-family: Fraunces;
+  src: url("../../../fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {box-sizing:border-box}
+:root {
+  --ink:#492920;
+  --brick:#8b3525;
+  --paper:#fff6ef;
+  --blush:#fae3d8;
+  --service:#e7eee9;
+  scrollbar-color:var(--brick) var(--paper);
+  caret-color:var(--brick);
+}
+body {margin:0;background:var(--service);color:var(--ink);font:400 18px/1.5 Fraunces}
+::selection {background:var(--brick);color:white}
+a {color:var(--brick);text-underline-offset:.19em;text-decoration-thickness:1px;font-weight:600}
+a:hover {text-decoration-thickness:2px}
+a:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+.band {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 2rem;text-align:center;padding:12px 14px;font-size:16px}
+main {background:var(--paper)}
+header {background:var(--blush);text-align:center;padding:clamp(28px,4vw,60px) 14px 36px}
+h1,h2,p,figure,dl,dd,ul {margin:0}
+h1,h2 {line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+h1 {font-size:clamp(48px,9vw,96px);font-weight:600;line-height:1;color:var(--brick);font-variation-settings:"SOFT" 85,"WONK" 1}
+header p {font-size:clamp(17px,2vw,24px);margin-top:10px}
+[role=status] {font-size:clamp(17px,1.7vw,21px);margin:26px auto 15px;font-weight:600;text-wrap:balance;line-height:1.32}
+.actions {display:flex;gap:10px;justify-content:center}
+.actions a,.offer>a {display:inline-flex;align-items:center;justify-content:center;background:var(--brick);color:white;text-decoration:none;padding:12px 24px;min-height:54px;border-radius:4px}
+.actions a {gap:12px}
+.actions span {font-weight:400;font-variant-numeric:tabular-nums}
+.actions a:last-child {min-width:154px}
+.actions a:hover,.offer>a:hover {background:var(--ink)}
+.week,.details {width:min(92%,1110px);margin:auto;display:grid;grid-template-columns:55% 37%;gap:8%;align-items:center;padding:48px 0}
+svg {display:block;width:100%}
+.places {color:#ebc589}
+.places .today {color:var(--brick)}
+figcaption {text-align:center;font-size:16px;margin:12px auto 0;max-width:38ch;text-wrap:balance}
+h2 {font-size:clamp(30px,3vw,42px);font-weight:600;margin-bottom:18px}
+dl {font-variant-numeric:tabular-nums;font-size:clamp(17px,1.6vw,21px)}
+dl div {display:flex;justify-content:space-between;padding:7px 12px;margin:0 -12px}
+dl .today {background:var(--brick);color:white;font-weight:600}
+.details {border-top:1px solid #dcbcae;align-items:start;row-gap:52px;padding-bottom:72px}
+.details h2 {font-size:clamp(26px,2.4vw,34px);margin-bottom:12px}
+.details p {max-width:44ch}
+.details a {display:inline-block;padding:10px 0;min-height:48px}
+ul {list-style:none;padding:0;display:flex;gap:1em;font-size:clamp(30px,4vw,54px);color:var(--brick)}
+.offer,footer {width:min(90%,650px);margin:auto}
+.offer {padding:56px 0 36px}
+.offer strong {font-size:36px;color:var(--brick)}
+ol {padding-left:1.4em;margin:24px 0}
+li::marker {font-weight:600;color:var(--brick)}
+ol li {margin-bottom:6px}
+small,footer {font-size:16px}
+small {display:block;margin-top:22px}
+footer {padding:24px 0 42px;border-top:1px solid #acbdb4}
+@media (max-width:800px) {
+  .week,.details {width:min(87%,520px);grid-template-columns:100%;gap:36px;padding:32px 0 42px}
+  figure {margin-inline:-4%}
+  dl div {padding-block:8px}
+  .band {flex-direction:column;padding:9px 10px}
+  .offer {padding-top:38px}
+}
+@media (max-width:560px) {
+  h1 {font-size:15.5vw;max-width:10ch;margin:auto;line-height:.96}
+  header {padding-bottom:26px}
+  [role=status] {margin-top:22px}
+  .actions a {flex-direction:column;gap:0;padding:8px 4px;line-height:1.35;flex:1.35}
+  .actions a:last-child {min-width:0;flex:1}
+  .actions span {font-size:16px}
+  body {font-size:17px}
+  figcaption {line-height:1.35}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .actions a,.offer>a {transition:background-color .2s cubic-bezier(.16,1,.3,1)}
+  .places .today {animation:fold .65s cubic-bezier(.16,1,.3,1)}
+  @keyframes fold {from {color:#bc6350} to {color:var(--brick)}}
+}

@@ -1,0 +1,158 @@
+﻿@font-face {
+  font-family: Fraunces;
+  src: url("../../../fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #163a89;
+  --paper: #fff7cd;
+  --pool: #d3f4ed;
+  --deep: #172941;
+  --service: #eef0f4;
+  scrollbar-color: var(--ink) var(--pool);
+  caret-color: var(--ink);
+}
+* {box-sizing:border-box}
+body,h1,h2,p,figure,dl,dd {margin:0}
+body {
+  font: 400 1.125rem/1.5 Fraunces;
+  color:var(--ink);
+  background:var(--paper);
+  overflow-wrap:anywhere;
+}
+::selection {color:var(--deep);background:#83efcc}
+a {
+  color:inherit;
+  font-weight:600;
+  text-underline-offset:.2em;
+  text-decoration-thickness:1px;
+}
+a:hover {text-decoration-thickness:2px}
+a:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+.band,footer,.angebot {
+  background:var(--service);
+  color:var(--deep);
+  font-size:1rem;
+}
+.band,footer {text-align:center;padding:12px 4%;text-wrap:balance}
+.band a {display:inline-block;margin-inline:1em}
+header {text-align:center;padding:clamp(20px,3vw,40px) 3% clamp(28px,4vw,56px)}
+figure {max-width:62rem;margin:auto;container-type:inline-size}
+.platz {position:relative}
+img {width:86%;display:block;margin:auto}
+h1 {
+  position:absolute;
+  inset:16% 0 auto;
+  display:grid;
+  grid-template-columns:46% 46%;
+  justify-content:space-between;
+  line-height:1;
+  font-size:min(10.2cqw,6rem);
+  font-weight:600;
+  letter-spacing:-.04em;
+  font-variation-settings:"SOFT" 65,"opsz" 90;
+}
+h1 span:first-child {text-align:right}
+h1 span:last-child {text-align:left}
+[role=status] {
+  background:var(--ink);
+  color:var(--paper);
+  width:82.56%;
+  margin:-1px auto 0;
+  padding:12px 6% 23px;
+  border-radius:0 0 50% 50% / 0 0 35% 35%;
+  font-size:clamp(1rem,3cqw,1.55rem);
+  font-weight:600;
+  line-height:1.35;
+  text-wrap:balance;
+}
+.art {margin:20px auto;font-size:clamp(1rem,3cqw,1.4rem);text-wrap:balance}
+nav {
+  display:grid;
+  grid-template-columns:1.55fr 1fr;
+  max-width:32rem;
+  margin:auto;
+  gap:10px;
+}
+nav a,.angebot a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:0 .45em;
+  min-height:54px;
+  padding:10px;
+  line-height:1.35;
+  text-decoration:none;
+  color:var(--paper);
+  background:var(--ink);
+  border:2px solid var(--ink);
+}
+nav span {font-size:1rem;font-weight:400}
+nav a:last-child {color:var(--ink);background:transparent}
+nav a:hover,.angebot a:hover {background:var(--deep);color:white;border-color:var(--deep)}
+figcaption {font-size:1rem;margin:18px auto 0;text-wrap:balance}
+.wasser {background:var(--pool)}
+.paar {
+  width:88%;
+  max-width:60rem;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:clamp(40px,9vw,116px);
+  padding-block:clamp(38px,6vw,84px);
+}
+h2 {
+  font-size:clamp(1.75rem,4vw,2.65rem);
+  font-weight:600;
+  line-height:1.13;
+  letter-spacing:-.035em;
+  margin-bottom:20px;
+  text-wrap:balance;
+}
+dl {font-variant-numeric:tabular-nums}
+dl div {
+  padding:9px 0;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:0 6px;
+}
+dd {margin-left:auto}
+[aria-current] {
+  color:white;
+  background:var(--ink);
+  font-weight:600;
+  padding-inline:12px;
+  margin-inline:-12px;
+}
+address {font-size:clamp(1.5rem,3vw,2rem);font-style:normal;line-height:1.32}
+.karte {display:inline-flex;align-items:center;min-height:48px;margin-top:12px}
+.angebot {padding:56px max(6%,calc(50% - 19rem));font-size:1.125rem}
+.angebot strong {display:block;font-size:2rem;margin-bottom:8px}
+ol {padding-left:1.4em;margin:24px 0}
+li {padding:4px}
+li::marker {font-weight:600}
+.angebot a {width:fit-content;padding-inline:20px;color:white;text-align:center}
+.angebot p:last-child {font-size:1rem;margin-top:22px}
+footer {padding-block:26px;background:#dce1ea;line-height:1.8}
+@media(max-width:50rem) {
+  .paar {grid-template-columns:100%;max-width:31rem;gap:40px}
+  img {width:100%}
+  [role=status] {width:96%;padding:10px 4% 18px}
+  h1 {top:18%}
+}
+@media(max-width:34rem) {
+  .band a {display:block;margin:2px auto 0;width:fit-content}
+  .band {padding:9px 2%;line-height:1.3}
+  .art {margin:16px auto}
+  nav {width:94%}
+  nav span {width:100%}
+  dl {font-size:clamp(1rem,4.6vw,1.125rem)}
+  figcaption {margin-top:14px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .platz img {animation:druck .65s cubic-bezier(.16,1,.3,1)}
+  @keyframes druck {from {clip-path:inset(5% 0 0);opacity:.72}to {clip-path:inset(0);opacity:1}}
+}

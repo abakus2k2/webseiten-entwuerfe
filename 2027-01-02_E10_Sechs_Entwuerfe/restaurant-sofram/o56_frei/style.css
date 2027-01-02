@@ -1,0 +1,288 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../../../fonts/BricolageGrotesque.ttf") format("truetype");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+@property --dreh {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --aubergine: #34142f;
+  --aubergine-tief: #260d22;
+  --mais: #efb43f;
+  --mais-kante: #c98a1d;
+  --porzellan: #fffaf0;
+  --porzellan-rand: #e5d8c4;
+  --hell: #f3e3ee;
+  --ruhig: #ebe7ea;
+  --seite: clamp(1rem, 5vw, 4rem);
+  scrollbar-color: var(--mais-kante) var(--aubergine-tief);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--ruhig); }
+
+body {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--aubergine);
+  overflow-wrap: break-word;
+}
+
+::selection { background: var(--mais); color: var(--aubergine-tief); }
+.tisch ::selection, .tafel ::selection { background: var(--aubergine); color: var(--mais); }
+
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: .08em; }
+
+:focus-visible { outline: 3px solid var(--aubergine); outline-offset: 3px; }
+main :focus-visible { outline-color: var(--porzellan); }
+
+h1, h2 { text-wrap: balance; }
+h2 { font-size: 1.75rem; line-height: 1.1; font-weight: 700; font-stretch: 85%; letter-spacing: -.01em; }
+ol, ul { list-style: none; }
+.vorrat { position: absolute; }
+
+.lese {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.25rem;
+  padding: .25rem var(--seite);
+  background: var(--ruhig);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.band p { text-wrap: balance; }
+.band a { display: flex; align-items: center; min-height: 3rem; font-weight: 700; text-align: right; }
+
+.kopf {
+  --d: min(100vw - 1rem, 25rem);
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: .75rem 0 2.5rem;
+  background: var(--aubergine);
+  color: var(--hell);
+  overflow: hidden;
+}
+
+.tisch {
+  position: relative;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: var(--mais);
+  color: var(--aubergine-tief);
+  box-shadow: inset 0 0 0 calc(var(--d) * .009) var(--mais-kante), 0 calc(var(--d) * .03) calc(var(--d) * .07) #14040f;
+}
+.tisch.bereit { transition: --dreh 1.1s cubic-bezier(.16, 1, .3, 1); }
+
+.mitte {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  padding-bottom: calc(var(--d) * .035);
+}
+h1 {
+  width: min-content;
+  font-size: calc(var(--d) * .108);
+  line-height: .9;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -.02em;
+}
+.mitte p {
+  width: min-content;
+  min-width: 8.2em;
+  margin-top: .5em;
+  font-size: max(1rem, calc(var(--d) * .034));
+  line-height: 1.15;
+  font-weight: 500;
+  font-stretch: 80%;
+}
+
+.woche li {
+  --p: calc(var(--d) * .232);
+  --winkel: calc((var(--i) + var(--dreh)) * 51.42857deg);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--p);
+  height: var(--p);
+  margin: calc(var(--p) / -2);
+  display: grid;
+  place-items: center;
+  transform: rotate(var(--winkel)) translateY(calc(var(--d) * .368)) rotate(calc(var(--winkel) * -1));
+}
+.teller {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 .12em .18em #7a4a0a88);
+}
+.rand { fill: var(--rand, var(--porzellan)); }
+.spiegel { fill: none; stroke: var(--spiegel, var(--porzellan-rand)); stroke-width: 1.4; }
+.besteck {
+  position: absolute;
+  left: -25%;
+  top: 0;
+  width: 150%;
+  height: 100%;
+  fill: #83490a;
+  transform: rotate(var(--winkel));
+}
+.platz {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  font-size: max(1rem, calc(var(--d) * .031));
+  line-height: 1.1;
+  font-weight: 500;
+  font-stretch: 75%;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.platz b { font-size: 1.3em; font-weight: 800; line-height: 1; }
+
+.woche [aria-current] { color: var(--mais); --rand: var(--aubergine); --spiegel: #8a5a7f; }
+.woche [aria-current] .besteck { fill: var(--aubergine); }
+.woche .frei[aria-current] { color: var(--aubergine-tief); border: 3px solid var(--aubergine); border-radius: 50%; }
+
+.jetzt { width: 100%; padding: 0 var(--seite); display: grid; gap: .9rem; max-width: 32rem; }
+.status {
+  font-size: clamp(1.25rem, 5.6vw, 1.5rem);
+  line-height: 1.2;
+  font-weight: 700;
+  font-stretch: 80%;
+  text-align: center;
+  color: var(--porzellan);
+  text-wrap: balance;
+}
+.knoepfe { display: flex; gap: .625rem; }
+.knopf {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 .5em;
+  min-height: 3.5rem;
+  padding: .4rem 1.1rem;
+  border: 2px solid var(--mais);
+  border-radius: .375rem;
+  color: var(--mais);
+  font-weight: 700;
+  font-stretch: 85%;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.knoepfe .knopf { flex: 1 1 auto; }
+.knopf.voll { background: var(--mais); color: var(--aubergine-tief); }
+.knopf:hover { background: var(--porzellan); border-color: var(--porzellan); color: var(--aubergine-tief); }
+.knopf:active { background: var(--mais-kante); border-color: var(--mais-kante); color: var(--aubergine-tief); }
+.nummer { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bildtext { font-size: 1rem; line-height: 1.35; font-stretch: 85%; }
+.kopf .bildtext { text-align: center; text-wrap: balance; }
+
+.tafel {
+  display: grid;
+  gap: 3rem;
+  padding: 3rem var(--seite) 3.5rem;
+  background: var(--mais);
+  color: var(--aubergine-tief);
+}
+.bekannt ul { display: flex; gap: 1rem; margin: 1.5rem 0 1rem; max-width: 34rem; }
+.bekannt li { position: relative; flex: 1; aspect-ratio: 1; display: grid; place-items: center; }
+.bekannt li span {
+  position: relative;
+  font-size: clamp(2rem, 11vw, 3.5rem);
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+
+.faltkarte { background: var(--porzellan); box-shadow: 0 .6rem 1.5rem #7a4a0a66; max-width: 34rem; }
+.faltkarte section { padding: 2rem 1.5rem 2.25rem; }
+.faltkarte section + section { background: #f6ecda; }
+.faltkarte p { margin-top: .75rem; max-width: 34ch; }
+
+.weg {
+  display: grid;
+  justify-items: start;
+  padding: 3rem var(--seite) 3.5rem;
+  background: var(--aubergine);
+  color: var(--hell);
+}
+.weg address {
+  margin: 1rem 0 1.75rem;
+  font-style: normal;
+  font-size: clamp(2.4rem, 12vw, 5rem);
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: 0;
+  color: var(--mais);
+}
+
+.service { background: var(--ruhig); padding: 3.5rem var(--seite) 2rem; }
+.angebot { display: grid; gap: 2rem; }
+.angebot p { max-width: 36ch; }
+.angebot .preis { margin: .75rem 0 .5rem; font-size: 2.5rem; line-height: 1.1; font-weight: 700; font-stretch: 85%; }
+.angebot ol { counter-reset: schritt; display: grid; gap: .75rem; margin-bottom: 1.75rem; }
+.angebot li { counter-increment: schritt; display: grid; grid-template-columns: 1.75rem 1fr; }
+.angebot li::before { content: counter(schritt) "."; font-weight: 700; }
+.knopf.dunkel { background: var(--aubergine); border-color: var(--aubergine); color: #fff; }
+.knopf.dunkel:hover { background: #55264d; border-color: #55264d; }
+.angebot .klein { margin-top: 1.25rem; max-width: 52ch; font-size: 1rem; }
+footer { margin-top: 3rem; font-size: 1rem; }
+footer a { display: inline-block; padding: .7rem 0; }
+
+@media (min-width: 62rem) {
+  :root { --seite: max(4rem, (100vw - 74rem) / 2); }
+  h2 { font-size: 2.25rem; }
+  .kopf {
+    --d: clamp(33rem, 100vh - 7.5rem, 46rem);
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(3rem, 6vw, 6rem);
+    padding: 1.75rem var(--seite) 2.5rem;
+  }
+  .jetzt { padding: 0; max-width: 30rem; gap: 1.5rem; }
+  .status { font-size: 2.75rem; line-height: 1.05; text-align: left; font-stretch: 75%; }
+  .kopf .bildtext { text-align: left; max-width: 26rem; }
+  .knopf { min-height: 4rem; padding-inline: 1.5rem; font-size: 1.25rem; }
+  .tafel { grid-template-columns: 5fr 6fr; gap: 5rem; align-items: center; padding-block: 5rem; }
+  .faltkarte { display: grid; grid-template-columns: 1fr 1fr; max-width: none; }
+  .faltkarte section { padding: 3rem 2rem 4.5rem; }
+  .weg { padding-block: 5rem; }
+  .service { padding-top: 5rem; }
+  .angebot { grid-template-columns: 5fr 6fr; gap: 5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tisch.bereit, .knopf { transition: none; }
+}

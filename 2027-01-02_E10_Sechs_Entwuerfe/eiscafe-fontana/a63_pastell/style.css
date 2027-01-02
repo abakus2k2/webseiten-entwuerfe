@@ -1,0 +1,86 @@
+@font-face {
+  font-family: Fraunces;
+  src: url("../../../fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {box-sizing:border-box}
+:root {
+  --ink:#183f37;
+  --deep:#24574b;
+  --sky:#e0f2ed;
+  --paper:#f8fbf7;
+  --service:#edece8;
+  color:var(--ink);
+  background:var(--paper);
+  font:400 100%/1.5 Fraunces;
+  scrollbar-color:var(--deep) var(--sky);
+  caret-color:var(--deep)
+}
+::selection {background:var(--ink);color:var(--sky)}
+body,h1,h2,p,figure,dl,dd {margin:0}
+a {color:var(--deep);font-weight:600;text-underline-offset:.2em}
+a:hover {text-decoration-thickness:2px;color:var(--ink)}
+a:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+.band,footer,.angebot {background:var(--service)}
+.band {display:flex;flex-wrap:wrap;justify-content:center;gap:2px 2rem;text-align:center;padding:11px 12px}
+header {text-align:center;background:var(--sky);padding-top:clamp(24px,3vw,44px)}
+h1,h2 {font-weight:600;text-wrap:balance;line-height:1.08;letter-spacing:-.035em}
+h1 {font-size:clamp(2.25rem,11.9vw,6rem);font-variation-settings:"SOFT" 80,"opsz" 110}
+header>p {font-size:clamp(1rem,3.8vw,1.42rem);margin:7px 10px 0}
+figure {overflow:hidden;margin-top:8px}
+img {display:block;width:max(100%,min(220vw,830px));position:relative;left:50%;transform:translateX(-50%)}
+figcaption {font-size:1rem;padding:10px 12px 0;color:var(--deep);text-wrap:balance}
+.kontakt,.aktionen,.knopf {display:flex;align-items:center;justify-content:center}
+.kontakt {padding:24px 4vw 36px;gap:4vw}
+[role=status] {font-size:clamp(1.17rem,2vw,1.6rem);font-weight:600;line-height:1.27;text-wrap:balance}
+.aktionen {gap:10px}
+.knopf {background:var(--deep);color:white;text-decoration:none;padding:12px 24px;min-height:56px;gap:12px;font-size:1.125rem;border:2px solid var(--deep);line-height:1.25}
+.knopf span {font-weight:400;font-size:1rem}
+.weg {background:transparent;color:var(--ink);min-width:132px}
+.knopf:hover {background:var(--ink);color:white;border-color:var(--ink)}
+.inhalt {width:min(90%,1020px);margin:clamp(38px,6vw,84px) auto;display:grid;grid-template-columns:1fr 1fr;gap:10%;font-size:1.125rem}
+h2 {font-size:clamp(1.8rem,3.2vw,2.5rem);margin-bottom:18px}
+dl {font-variant-numeric:tabular-nums}
+dl div {display:flex;justify-content:space-between;padding:11px 12px;margin:0 -12px}
+dl div[aria-current] {background:#d4e9de;font-weight:700}
+.karte {display:inline-flex;align-items:center;min-height:48px}
+.details section+section {margin-top:36px}
+.angebot {padding:50px 6%;font-size:1.125rem}
+.angebot>div {max-width:62ch;margin:auto}
+.angebot strong {display:block;font-size:2rem;margin-bottom:8px}
+ol {padding-left:1.4em;margin:24px 0}
+li {padding:3px 0}
+li::marker {font-weight:600}
+.angebot .knopf {width:fit-content}
+.klein {font-size:1rem;margin-top:18px}
+footer {padding:24px 6%;border-top:1px solid #bac8c0;text-align:center}
+footer a {display:inline-block;padding:12px 0}
+@media(max-width:1050px){
+  .kontakt {flex-direction:column;gap:18px}
+}
+@media(max-width:760px){
+  .inhalt {display:block;max-width:480px;width:87%}
+  .details {margin-top:36px}
+  .band {flex-direction:column;padding:8px 6px;line-height:1.35;text-wrap:balance}
+  h2 {margin-bottom:12px}
+}
+@media(max-width:500px){
+  .aktionen {width:100%}
+  .knopf {padding:9px 5px}
+  .aktionen .knopf {flex:1.45;flex-direction:column;gap:2px;min-height:68px}
+  .aktionen .weg {flex:1;min-width:0}
+  .kontakt {padding:16px 5% 25px;gap:15px}
+  .angebot .knopf {width:100%;font-size:1rem}
+  .inhalt {font-size:1rem}
+  figcaption {line-height:1.22}
+}
+@media(max-height:650px) and (max-width:1050px){
+  header {padding-top:14px}
+  img {width:max(100%,580px)}
+  .kontakt {padding-block:12px;gap:10px}
+  h1 {font-size:min(11.9vw,3rem)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .knopf {transition:background-color .22s cubic-bezier(.16,1,.3,1),color .22s ease-out}
+}

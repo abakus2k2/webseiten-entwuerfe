@@ -1,0 +1,230 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../../../fonts/BricolageGrotesque.ttf") format("truetype");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+:root {
+  --tee: #EFA63C;
+  --tee-hell: #F8CE8B;
+  --schnitt: #DC8F26;
+  --kruste: #34110D;
+  --braten: #8C2F14;
+  --braten-2: #9C3A17;
+  --braten-3: #7B2610;
+  --hell: #FFF4E2;
+  --service: #E9ECEE;
+  --service-text: #23292E;
+  --rand: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--braten) var(--tee-hell);
+}
+
+body {
+  font-family: "Bricolage Grotesque";
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--kruste);
+  background: var(--service);
+}
+
+::selection { background: var(--kruste); color: var(--tee); }
+
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2 { text-wrap: balance; }
+h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; letter-spacing: -.01em; }
+
+.band, .angebot, footer { background: var(--service); color: var(--service-text); }
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 2rem;
+  padding: .5rem var(--rand);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.band p { padding: .25rem 0; }
+.band a { display: inline-block; padding: .25rem 0; font-weight: 600; }
+
+main { background: var(--tee); }
+
+.theke { padding: 1.25rem var(--rand) 3.5rem; }
+
+h1 {
+  font-size: 31vw;
+  font-weight: 800;
+  line-height: .84;
+  letter-spacing: -.035em;
+  margin-left: -.04em;
+}
+h1 span { display: block; }
+
+.unterzeile { margin-top: 1rem; }
+.status { font-size: clamp(1.1rem, 5.6vw, 1.3rem); font-weight: 700; line-height: 1.25; margin-top: .15rem; }
+
+.knoepfe { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: 1.1rem; }
+.knopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: .5rem;
+  min-height: 3.5rem;
+  padding: .5rem 1rem;
+  border-radius: 5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .2s;
+}
+.knopf span { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.anrufen { flex: 3 1 auto; background: var(--kruste); color: var(--hell); }
+.anfahrt { flex: 1 1 auto; background: var(--braten); color: var(--hell); }
+.knopf:hover { background: var(--braten-3); }
+.knopf:focus-visible { outline-color: var(--kruste); }
+
+.spiess { max-width: 26rem; margin: 1.75rem auto 0; }
+.bild { position: relative; }
+.bild svg { display: block; width: 100%; height: auto; }
+.stange, .teller { fill: var(--kruste); }
+.rest { fill: var(--schnitt); }
+.fleisch {
+  fill: var(--braten);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .8s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 45ms);
+}
+.ton2 .fleisch { fill: var(--braten-2); }
+.ton3 .fleisch { fill: var(--braten-3); }
+.ab .fleisch { transform: scaleX(var(--k)); }
+.dran .fleisch { fill: var(--kruste); }
+.marke, .jetzt {
+  position: absolute;
+  font-size: 1rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  font-variant-numeric: tabular-nums;
+}
+.marke { left: 0; }
+.jetzt { right: 0; font-weight: 800; }
+figcaption { margin-top: .9rem; font-size: 1rem; line-height: 1.4; }
+
+.zeiten { margin-top: 3rem; }
+.uhr {
+  margin-top: .35rem;
+  font-size: clamp(1.9rem, 9.4vw, 2.5rem);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.zeiten ul { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 1rem; }
+.zeiten li { padding: .55rem 0; text-align: center; border-radius: 5px; }
+.zeiten .heute { background: var(--kruste); color: var(--tee); font-weight: 700; }
+.lang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.bekannt { padding: 3rem var(--rand) 3.25rem; background: var(--kruste); color: var(--tee); }
+.bekannt h2 { color: var(--hell); }
+.bekannt ul { margin-top: 1rem; }
+.bekannt li {
+  font-size: clamp(4rem, 21vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.035em;
+}
+
+.weg-zu-uns { padding: 3.25rem var(--rand); }
+address { margin-top: .75rem; font-style: normal; font-size: 1.3rem; }
+address strong {
+  display: block;
+  font-size: clamp(1.9rem, 10.2vw, 8rem);
+  font-weight: 800;
+  font-stretch: 80%;
+  line-height: 1.05;
+  letter-spacing: -.005em;
+}
+.karte { display: inline-flex; align-items: center; min-height: 3rem; margin-top: .5rem; font-weight: 700; }
+
+.offen { display: grid; gap: 2.5rem; padding: 3rem var(--rand) 3.5rem; background: var(--tee-hell); }
+.offen p { max-width: 34rem; margin-top: .5rem; }
+
+.angebot { padding: 4rem var(--rand) 3rem; }
+.angebot .innen { display: grid; gap: 2rem; }
+.angebot h2 { font-size: 1.75rem; }
+.preis { margin-top: .5rem; font-size: 2.25rem; font-weight: 700; line-height: 1.2; }
+.angebot p { max-width: 34rem; }
+.angebot ol { padding-left: 1.4rem; list-style: decimal; }
+.angebot li { padding-left: .35rem; margin-bottom: .6rem; }
+.angebot li::marker { font-weight: 700; }
+.ja { width: fit-content; margin-top: 1.5rem; padding-inline: 1.5rem; background: var(--service-text); color: #FFFFFF; }
+.ja:hover { background: #3C464E; }
+.ja:focus-visible { outline-color: var(--service-text); }
+.angebot .klein { margin-top: 1.25rem; font-size: 1rem; }
+
+footer { padding: 0 var(--rand) 2.5rem; font-size: 1rem; }
+footer .innen { padding-top: 1.5rem; border-top: 1px solid #A9B2B8; }
+footer a { display: inline-block; padding: .75rem 0; }
+
+.band ::selection, .angebot ::selection, footer ::selection { background: var(--service-text); color: #FFFFFF; }
+.bekannt ::selection { background: var(--tee); color: var(--kruste); }
+
+@media (min-width: 40rem) {
+  h1 { font-size: 14.5vw; }
+  h1 span { display: inline-block; }
+  .knoepfe { max-width: 30rem; }
+  .bekannt ul { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 2rem; }
+  .bekannt li { font-size: min(12vw, 8rem); }
+  .offen { grid-template-columns: 1fr 1fr; }
+  .angebot .innen { grid-template-columns: 1fr 1fr; gap: 3rem; }
+}
+
+@media (min-width: 64rem) {
+  .theke {
+    --mitte: clamp(23rem, 31vw, 27rem);
+    display: grid;
+    grid-template-columns: 1fr var(--mitte) 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(1rem, 2.5vw, 3rem);
+    max-width: 96rem;
+    margin: 0 auto;
+    padding-top: 0;
+  }
+  h1 {
+    grid-area: 1 / 1 / 2 / 4;
+    display: grid;
+    grid-template-columns: 1fr var(--mitte) 1fr;
+    column-gap: inherit;
+    padding-top: 4.5rem;
+    margin-left: 0;
+    font-size: clamp(5.75rem, 9.3vw, 9rem);
+  }
+  h1 span:last-child { grid-column: 3; }
+  .kontakt { grid-area: 2 / 1; }
+  .spiess { grid-area: 1 / 2 / 3 / 3; width: 100%; max-width: none; margin: 0; }
+  .zeiten { grid-area: 2 / 3; margin-top: 1.6rem; }
+  .unterzeile { margin-top: 1.5rem; }
+  .status { font-size: 1.5rem; }
+  .knoepfe { flex-direction: column; max-width: 20rem; margin-top: 1.75rem; }
+  .knoepfe .knopf { flex: none; }
+  .zeiten ul { display: block; max-width: 15rem; margin-left: -.75rem; }
+  .zeiten li { padding: .2rem .75rem; text-align: left; }
+  .kurz { display: none; }
+  .lang { position: static; width: auto; height: auto; clip-path: none; }
+  .bekannt, .weg-zu-uns, .offen, .angebot, footer { padding-inline: max(var(--rand), calc((100vw - 96rem) / 2 + var(--rand))); }
+  .bekannt, .weg-zu-uns { padding-block: 4.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

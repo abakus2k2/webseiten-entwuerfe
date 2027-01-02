@@ -1,0 +1,202 @@
+﻿@font-face {
+  font-family: Fraunces;
+  src: url("../../../fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --night: #1C1F1A;
+  --paper: #ECEAE3;
+  --gold: #D4B25A;
+  --shade: #272B24;
+  scrollbar-color: var(--gold) var(--shade);
+  caret-color: var(--gold);
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  font: 400 1.125rem/1.5 Fraunces;
+  font-optical-sizing: auto;
+  overflow-wrap: anywhere;
+}
+::selection { color: var(--night); background: var(--paper) }
+h1,h2,p,dl,dd,ul { margin: 0 }
+h1,h2,[role=status] { text-wrap: balance }
+h2 {
+  font-size: clamp(1.7rem,3vw,2.4rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  margin-bottom: .55em;
+}
+a {
+  color: var(--gold);
+  text-underline-offset: .21em;
+  text-decoration-thickness: 1px;
+}
+a:hover { text-decoration-thickness: 2px }
+a:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px }
+.band,.offer,footer {
+  color: var(--night);
+  background: var(--paper);
+  caret-color: var(--night);
+}
+:is(.band,.offer,footer,.oval) ::selection { color: var(--paper); background: var(--night) }
+:is(.band,footer) a { color: inherit; font-weight: 600 }
+:is(.band,.offer,footer) a:focus-visible { outline-color: var(--night) }
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .18rem 2rem;
+  padding: .75rem 1rem;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.wrap {
+  width: min(91%, 74rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+  column-gap: 5vw;
+}
+.top { padding-block: clamp(3rem,6vw,6rem); align-items: center }
+header { text-align: center; container-type: inline-size }
+.oval {
+  position: relative;
+  margin: 0 auto;
+  width: 92%;
+  min-height: 51cqi;
+  border-radius: 50%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 8% 5%;
+  color: var(--night);
+  background: var(--gold);
+}
+.oval::before,.oval::after {
+  content: "";
+  position: absolute;
+  inset: -2.7%;
+  border-radius: inherit;
+  border: 1px solid var(--gold);
+  pointer-events: none;
+}
+.oval::after { inset: -5.7% -4.4%; border-style: dotted; border-width: 2px }
+h1 {
+  font-size: clamp(1.65rem,7.6cqi,3rem);
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+h1 span {
+  display: block;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  font-size: min(18.5cqi,6rem);
+  margin: .015em 0 .11em;
+  font-variation-settings: "SOFT" 80, "WONK" 1;
+}
+.oval p { font-size: clamp(1rem,4.6cqi,1.45rem); line-height: 1.2 }
+[role=status] {
+  margin: clamp(2.1rem,9cqi,3.3rem) auto 1.2rem;
+  font-size: clamp(1.15rem,5.25cqi,1.55rem);
+  line-height: 1.25;
+  font-weight: 600;
+}
+.actions { display: flex; justify-content: center; gap: .6rem }
+.button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: .7rem 1rem;
+  color: var(--night);
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.actions a { width: 55%; max-width: 15rem; padding-inline: .35rem; font-size: 1.25rem }
+.actions span { font-size: 1rem; font-weight: 400; font-variant-numeric: tabular-nums }
+.actions .route { width: 36%; max-width: 10rem; color: var(--gold); background: transparent }
+.actions a:hover { color: var(--night); background: var(--paper); border-color: var(--paper) }
+.week { background: var(--shade); padding: clamp(1rem,2.5vw,2.25rem); container-type: inline-size }
+.week h2 { margin-bottom: .7em }
+dl { font-size: clamp(1rem,4.5cqi,1.25rem) }
+dl div {
+  padding: .85rem 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: .85rem;
+  align-items: center;
+}
+dd { grid-area: 1/3; font-variant-numeric: tabular-nums }
+dl span {
+  grid-area: 1/2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+i { width: 1.55cqi; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--gold) }
+.open { background: var(--gold) }
+[aria-current] {
+  background: var(--gold);
+  color: var(--night);
+  margin-inline: -.75rem;
+  padding-inline: .75rem;
+  font-weight: 700;
+}
+[aria-current] i { border-color: var(--night) }
+[aria-current] .open { background: var(--night) }
+@container (max-width: 26rem) {
+  dl div { grid-template-columns: 1fr auto; gap: .45rem; padding-block: .7rem }
+  dd { grid-column: 2 }
+  dl span { grid-area: 2/1/3/3 }
+  i { width: 2.2cqi }
+}
+.details {
+  border-top: 1px solid var(--gold);
+  row-gap: 3.8rem;
+  padding-block: 4rem 5rem;
+}
+.details section { max-width: 43ch }
+address { font-style: normal; margin-bottom: .6rem }
+.keywords h2 { font-size: 1.25rem; letter-spacing: normal; line-height: 1.3 }
+ul { list-style: none; padding: 0; color: var(--gold); font-size: clamp(2.8rem,5.5vw,4.5rem); line-height: 1.06; letter-spacing: -.04em }
+ul li:last-child { padding-left: 1.65em }
+.copy { width: min(89%,65ch); margin: auto }
+.offer { padding-block: clamp(2.5rem,6vw,5rem) }
+.offer h2 { margin-bottom: .25em }
+strong { font-size: 2rem }
+ol { padding-left: 1.4em; margin-block: 1.6rem }
+li::marker { font-weight: 700 }
+.offer a { background: var(--night); border-color: var(--night); color: var(--paper) }
+.offer a:hover { background: var(--gold); color: var(--night) }
+small, footer { font-size: 1rem }
+small { display: block; margin-top: 1.4rem }
+footer { border-top: 1px solid var(--night); padding-block: 2rem }
+footer .copy { max-width: 73ch }
+footer p { margin-bottom: .6rem }
+@media (max-width: 59rem) {
+  .wrap { width: min(90%,35rem); grid-template-columns: minmax(0,1fr); row-gap: 2.5rem }
+  .top { padding-block: 2.7rem 2rem }
+  .week { padding: 1.45rem max(1rem,5%); margin-inline: -5.55% }
+  .details { border: 0; padding-block: .7rem 3.5rem }
+}
+@container (max-width: 24rem) {
+  .oval { min-height: 61cqi }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oval::after { animation: settle .7s cubic-bezier(.16,1,.3,1) }
+  @keyframes settle { from { transform: scale(.96); opacity: .45 } }
+}

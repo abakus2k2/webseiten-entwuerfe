@@ -1,0 +1,99 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Casa Florentina, Musterstadt (Entwurf)</title>
+<meta name="description" content="Casa Florentina in Musterstadt – Öffnungszeiten, Telefon und Anfahrt zum italienischen Café.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="band">Entwurf für Sie, nur mit Ihrem Code sichtbar <a href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20%28Code%20C2NJ8YRQ%29">Ja, ich möchte diese Seite</a></aside>
+<main>
+<header>
+<h1>Casa Florentina</h1>
+<p>Italienisches Café in Musterstadt</p>
+<p role="status"></p>
+<div class="links">
+<a class="button" href="tel:+491234567890">Anrufen <span>01234 567890</span></a>
+<a class="button route" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20Florentina%2C%20Marktstra%C3%9Fe%208%2C%2012345%20Musterstadt">Anfahrt</a>
+</div>
+</header>
+<section class="hours">
+<h2>Öffnungszeiten</h2>
+<figure>
+<img src="fenster.svg" alt="Zeichnung: Drei Bogenfenster mit Weinreben und Blick auf Hügel." width="960" height="300">
+<figcaption>Zeichnung: Drei Bogenfenster mit Weinreben und Blick auf Hügel.</figcaption>
+</figure>
+<dl>
+<div data-day="5"><dt>Freitag</dt><dd>9–19 Uhr</dd></div>
+<div data-day="6"><dt>Samstag</dt><dd>10–19 Uhr</dd></div>
+<div data-day="0"><dt>Sonntag</dt><dd>10–18 Uhr</dd></div>
+<div class="rest"><dt><span data-day="1">Montag</span>, <span data-day="2">Dienstag</span>, <span data-day="3">Mittwoch</span>, <span data-day="4">Donnerstag</span></dt><dd>Ruhetag</dd></div>
+</dl>
+</section>
+<div class="details">
+<section class="known">
+<h2>Bei Google sind wir bekannt für</h2>
+<ul><li>Weine</li><li>Panini</li><li>Feinkost</li></ul>
+</section>
+<section class="address">
+<h2>So finden Sie uns</h2>
+<p>Marktstraße&nbsp;8<br>12345 Musterstadt</p>
+<a class="karte" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20Florentina%2C%20Marktstra%C3%9Fe%208%2C%2012345%20Musterstadt">Auf der Karte zeigen</a>
+</section>
+<section><h2>Speisekarte</h2><p>Hier kommt Ihre Karte hin. Ein Handyfoto genügt, wir schreiben sie für Sie ab.</p></section>
+<section><h2>Über uns</h2><p>Hier stellen Sie sich vor. Ein paar Stichworte genügen. Gern zeigen wir hier auch Ihre eigenen Fotos.</p></section>
+</div>
+</main>
+<aside class="offer">
+<div>
+<h2>Gefällt Ihnen diese Seite?</h2>
+<strong>99 €</strong>
+<p>Das erste Jahr im Internet ist dabei. Ihre Karte, Texte und Fotos bauen wir ohne Aufpreis ein.</p>
+<ol>
+<li>Sie schreiben uns: Ja.</li>
+<li>Wir machen die Seite fertig und zeigen sie Ihnen.</li>
+<li>Erst wenn Sie „Passt so“ sagen, kommt die Rechnung.</li>
+</ol>
+<a class="button" href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20%28Code%20C2NJ8YRQ%29">Ja, ich möchte diese Seite</a>
+<p>Ab dem zweiten Jahr 39 € im Jahr. Ohne Antwort löschen wir diesen Entwurf am 25. Januar 2027, es entstehen keine Kosten.</p>
+</div>
+</aside>
+<footer>Diese Seite ist ein Entwurf des Webseiten-Service, nicht des Betriebs.<br><a href="#">Impressum</a> und <a href="#">Datenschutz des Webseiten-Service</a></footer>
+<script>
+const days = ['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag']
+const hours = [[10,18],null,null,null,null,[9,19],[10,19]]
+const clock = new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',weekday:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})
+const params = new URLSearchParams(location.search)
+function update(){
+  const berlin = Object.fromEntries(clock.formatToParts(new Date()).map(p=>[p.type,p.value]))
+  const day = /^[0-6]$/.test(params.get('simTag')) ? Number(params.get('simTag')) : days.indexOf(berlin.weekday)
+  const time = params.get('simZeit')
+  const [h,m] = /^([01]\d|2[0-3]):[0-5]\d$/.test(time) ? time.split(':').map(Number) : [+berlin.hour,+berlin.minute]
+  const now = h*60+m
+  const today = hours[day]
+  const stamp = n => String(n).padStart(2,'0')+':00 Uhr'
+  let message
+  if(today && now>=today[0]*60 && now<today[1]*60){
+    message = 'Jetzt geöffnet · bis '+stamp(today[1])
+  } else {
+    let offset = today && now<today[0]*60 ? 0 : 1
+    while(!hours[(day+offset)%7]) offset++
+    const next = (day+offset)%7
+    const when = offset===0 ? 'heute' : offset===1 ? 'morgen' : 'am '+days[next]
+    message = (today ? 'Geschlossen' : 'Heute Ruhetag')+' · öffnet '+when+' um '+stamp(hours[next][0])
+  }
+  const status = document.querySelector('[role=status]')
+  if(status.textContent!==message) status.textContent=message
+  document.querySelectorAll('[data-day]').forEach(el=>{
+    if(+el.dataset.day===day) el.setAttribute('aria-current','date')
+    else el.removeAttribute('aria-current')
+  })
+}
+update()
+setInterval(update,1000)
+</script>
+</body>
+</html>

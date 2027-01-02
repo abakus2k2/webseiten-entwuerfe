@@ -1,0 +1,166 @@
+﻿@font-face {
+  font-family: Fraunces;
+  src: url("../../../fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --wein: #70152f;
+  --rose: #fff1e9;
+  --tinte: #381723;
+  --service: #efeeeb;
+  --grau: #343032;
+  scrollbar-color: var(--wein) var(--rose);
+  caret-color: var(--wein);
+}
+* { box-sizing: border-box }
+body,h1,h2,p,dl,dd,ul { margin: 0 }
+body {
+  font: 400 1rem/1.5 Fraunces;
+  color: var(--grau);
+  background: var(--service);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+::selection { color: #381723; background: #ffb18a }
+a { color: inherit; text-underline-offset: .21em; text-decoration-thickness: 1px }
+a:hover { text-decoration-thickness: 2px }
+a:focus-visible { outline: 3px solid var(--wein); outline-offset: 4px }
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 2rem;
+  padding: 12px 10px;
+  text-wrap: balance;
+}
+a,.band a { font-weight: 600 }
+main { background: var(--rose); color: var(--tinte); font-size: clamp(1rem,1.55vw,1.25rem) }
+.papier {
+  background: #bd4944 url("muster.svg") center top / clamp(42px,5.5vw,86px) auto repeat;
+  padding-top: clamp(22px,3vw,44px);
+}
+.bogen {
+  --rise: clamp(86px,14vw,175px);
+  width: min(94%, 1080px);
+  margin: auto;
+  position: relative;
+  background: var(--rose);
+  border-radius: 50% 50% 0 0 / var(--rise) var(--rise) 0 0;
+  padding: clamp(50px,8.5vw,112px) 5% clamp(34px,4.4vw,70px);
+}
+.bogen:before {
+  content: "";
+  position: absolute;
+  inset: 7px 7px 0;
+  pointer-events: none;
+  border: 1px solid #bd6e66;
+  border-bottom: none;
+  border-radius: inherit;
+}
+h1,h2,.google ul,.preis {
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+h1 {
+  font-size: min(8.4vw,6rem);
+  line-height: .96;
+  color: var(--wein);
+  font-variation-settings: "SOFT" 55, "WONK" 1;
+}
+header p { margin-top: 16px; text-wrap: balance; font-size: 1.12em }
+#status {
+  margin: clamp(24px,3vw,40px) auto 15px;
+  color: var(--wein);
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.32;
+  text-wrap: balance;
+  font-variant-numeric: tabular-nums;
+}
+.kontakt { display: flex; justify-content: center; gap: 10px }
+.kontakt a,.angebot a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  min-height: 58px;
+  line-height: 1.3;
+  color: var(--rose);
+  background: var(--wein);
+  border: 1px solid var(--wein);
+  padding: 10px 24px;
+}
+.kontakt a:first-child { flex-wrap: wrap; column-gap: .7em }
+.kontakt span { font-size: 1rem; font-weight: 400; white-space: nowrap }
+.kontakt a:last-child { background: transparent; color: var(--wein); min-width: 9em }
+.kontakt a:hover,.angebot a:hover { background: var(--tinte); color: white }
+.zeiten { max-width: 550px; margin: clamp(34px,4.4vw,64px) auto 0 }
+h2 { font-size: clamp(1.7rem,3vw,2.4rem); color: var(--wein) }
+.zeiten h2 { font-size: 1.48em; margin-bottom: 16px }
+dl { font-variant-numeric: tabular-nums }
+dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 8px;
+  padding: .5em .75em;
+}
+dd { white-space: nowrap }
+[aria-current] { color: var(--rose); background: var(--wein); font-weight: 600 }
+.google { padding: clamp(36px,5vw,76px) 16px; background: var(--wein); color: var(--rose) }
+.google h2 { color: inherit; font-size: 1.1em; letter-spacing: 0; line-height: 1.3 }
+.google ul {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 0 .85em;
+  padding: 0;
+  list-style: none;
+  font-size: min(6.7vw,5.5rem);
+  color: #ffbd9d;
+}
+.details { width: min(86%,920px); margin: auto; padding: 3vw 0; text-align: left }
+.details section { display: grid; grid-template-columns: 44% 1fr; padding: 2em 0; gap: 14px }
+.details section + section { border-top: 1px solid #d5a19b }
+address { font-style: normal; margin-bottom: .6em }
+.details a { color: var(--wein) }
+.angebot,footer { padding: 48px 20px; text-wrap: pretty }
+.angebot { max-width: 610px; margin: auto; font-size: 1.125rem }
+.angebot h2 { color: inherit }
+.preis { margin: 16px auto; font-size: 3rem }
+ol { text-align: left; padding-left: 1.45em; margin: 24px auto }
+li + li { margin-top: .5em }
+.google li { margin: 0 }
+.angebot a { background: var(--grau); border-color: var(--grau); color: white; margin-bottom: 22px }
+.angebot p:last-child,footer { font-size: 1rem }
+footer { border-top: 1px solid #c9c4c2; padding-block: 26px }
+footer p { margin-bottom: 8px }
+@media (min-width: 950px) {
+  .bogen { width: min(79%,1080px) }
+}
+@media (max-width: 740px) {
+  h1 { font-size: min(14.7vw,5rem); max-width: 5.55em; margin: auto }
+  header p { max-width: 17em; margin-inline: auto }
+  .details section { display: block }
+  .details h2 { margin-bottom: 12px }
+  .google ul { display: block; font-size: 3.25rem }
+}
+@media (max-width: 560px) {
+  .bogen { width: 92%; padding-inline: 5.2% }
+  .bogen:before { inset: 5px 5px 0 }
+  .kontakt a { padding: 9px 2px; font-size: 1.125rem }
+  .kontakt a:first-child { flex-direction: column; width: 58% }
+  .kontakt a:last-child { min-width: 0; width: 38% }
+  dl div { padding: 10px 6px }
+  .zeiten h2 { margin-bottom: 9px }
+  #status { max-width: 16em }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kontakt a,.angebot a { transition: background-color .22s ease-out,color .22s ease-out }
+}
+

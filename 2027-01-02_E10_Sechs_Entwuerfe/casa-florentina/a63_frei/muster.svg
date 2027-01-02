@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="80" height="96" viewBox="0 0 80 96">
+<defs>
+<g id="blatt">
+<path fill="#792038" d="M0 94C3 23 37 85 40 0C44 86 77 19 80 94V194H0Z"/>
+<path fill="#de6953" d="M0 99C4 27 36 94 40 10C46 92 76 25 80 99V196H0Z"/>
+<path fill="#ffb38d" d="M0 116C6 23 33 115 40 21C48 109 74 34 80 116V200H0Z"/>
+<path fill="#fff0d6" d="M0 119C7 29 34 117 40 34C48 116 73 37 80 119V204H0Z"/>
+<path fill="#a43342" d="M0 127C9 26 33 131 40 43C49 125 71 38 80 127V212H0Z"/>
+<path fill="#63142d" d="M0 132C10 30 34 129 40 54C50 128 70 41 80 132V216H0Z"/>
+<path fill="#ee9468" d="M0 155C9 27 36 147 40 63C48 146 70 34 80 155V220H0Z"/>
+<path fill="#ffe1c1" d="M0 163C10 30 36 152 40 73C47 154 71 39 80 163V224H0Z"/>
+<path fill="#bf4244" d="M0 178C8 39 35 159 40 81C47 162 73 45 80 178V230H0Z"/>
+</g>
+</defs>
+<use xlink:href="#blatt" y="-192"/>
+<use xlink:href="#blatt" y="-96"/>
+<use xlink:href="#blatt"/>
+</svg>

@@ -1,0 +1,408 @@
+<!doctype html>
+<!-- Auswahl-Werkzeug zum Lauf E10, 4 x 6 Entwürfe (Claude Opus 5.6 und Astra 6.3): je Betrieb genau ein Entwurf für den Brief. Alles läuft im Browser, nichts wird verschickt. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Internes Werkzeug: je Betrieb einen von drei Entwürfen für den Brief auswählen.">
+<title>Auswahl der Entwürfe E10</title>
+<style>
+:root {
+  --grund: #EDF0F3;
+  --karte: #FFFFFF;
+  --text: #18222D;
+  --leise: #4A5866;
+  --linie: #BCC6D0;
+  --leiste: #18222D;
+  --auf-leiste: #F7F9FB;
+  --feld: #2C3947;
+  --gut: #17703C;
+  --gut-hell: #E0F2E6;
+  --gut-leiste: #8FE0AC;
+  --blau: #1B5FA8;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--grund); scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--grund); color: var(--text); font: 1rem/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+h1, h2, h3, p, ul, fieldset, legend { margin: 0; padding: 0; border: 0; }
+a { color: var(--blau); }
+button, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; }
+.leiste :focus-visible { outline-color: var(--gut-leiste); }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.leiste { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.5rem; padding: 0.7rem 1.5rem; background: var(--leiste); color: var(--auf-leiste); }
+.stand { min-width: 12.5rem; }
+.stand strong { display: block; font-size: 1.125rem; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.balken { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 0.3rem; }
+.balken i { height: 6px; background: var(--feld); }
+.balken i.voll { background: var(--auf-leiste); }
+.fertig .stand strong { color: var(--gut-leiste); }
+.fertig .balken i { background: var(--gut-leiste); }
+.umschalter { display: flex; }
+.umschalter label { position: relative; display: flex; }
+.umschalter input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.umschalter span { display: flex; align-items: center; min-height: 3rem; padding: 0 0.9rem; border: 1px solid var(--linie); border-left-width: 0; font-weight: 600; white-space: nowrap; }
+.umschalter label:first-of-type span { border-left-width: 1px; }
+.umschalter input:checked + span { background: var(--auf-leiste); color: var(--leiste); }
+.umschalter input:focus-visible + span { outline: 3px solid var(--gut-leiste); outline-offset: 2px; }
+.zeit { display: flex; align-items: center; gap: 0.6rem; }
+.zeit select { min-height: 3rem; max-width: 100%; padding: 0 0.6rem; background: var(--feld); color: var(--auf-leiste); border: 1px solid var(--linie); border-radius: 0; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.leiste .knoepfe { margin-left: auto; }
+.knopf { min-height: 3rem; padding: 0 1rem; background: transparent; border: 1px solid currentColor; font-weight: 600; cursor: pointer; }
+.knopf:hover { text-decoration: underline; }
+.knopf--voll { background: var(--auf-leiste); color: var(--leiste); border-color: var(--auf-leiste); }
+.unten .knopf--voll { background: var(--leiste); color: var(--auf-leiste); border-color: var(--leiste); }
+
+main { max-width: 118rem; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
+.einleitung { max-width: 65ch; }
+h1 { font-size: 1.75rem; line-height: 1.2; }
+.einleitung p { margin-top: 0.4rem; color: var(--leise); }
+
+.betrieb { margin-top: 2.75rem; }
+.betrieb__kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 1.25rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--text); }
+h2 { font-size: 1.625rem; line-height: 1.2; }
+.betrieb__kopf p { color: var(--leise); }
+.marke { margin-left: auto; padding: 0.2rem 0.7rem; background: var(--karte); border: 1px solid var(--linie); color: var(--text); font-weight: 600; }
+.marke.gewaehlt { background: var(--gut); border-color: var(--gut); color: var(--karte); }
+.karten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+.karte { display: flex; flex-direction: column; background: var(--karte); outline: 1px solid var(--linie); }
+.karte.gewaehlt { outline: 4px solid var(--gut); }
+.wahl { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0 0.75rem; padding: 0.9rem 1rem; cursor: pointer; }
+.wahl:hover { background: var(--grund); }
+.karte.gewaehlt .wahl { background: var(--gut-hell); }
+.wahl input { width: 1.75rem; height: 1.75rem; margin: 0; accent-color: var(--gut); cursor: pointer; }
+.wahl b { font-size: 1.1875rem; line-height: 1.45; }
+.modell { display: inline-block; margin-left: 0.25rem; padding: 0.05rem 0.45rem; border: 1px solid var(--linie); color: var(--leise); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; vertical-align: 0.15em; max-width: 100%; }
+.wahl small { grid-column: 2; font-size: 0.9375rem; line-height: 1.4; color: var(--leise); }
+@media (min-width: 70rem) { .wahl small { min-height: 4.2em; } }
+.schau { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 0.75rem; align-items: start; padding: 0 1rem 1rem; }
+.schirm { position: relative; overflow: hidden; background: var(--grund); outline: 1px solid var(--linie); }
+.schirm--computer { grid-column: 1 / -1; aspect-ratio: 1280 / 900; }
+.schirm--handy { aspect-ratio: 390 / 844; }
+.schirm iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.angaben { font-size: 0.9375rem; line-height: 1.4; }
+.angaben p + p { margin-top: 0.75rem; }
+.angaben span { display: block; color: var(--leise); }
+.angaben .farben { display: flex; margin-top: 0.25rem; }
+.farben i { width: 2rem; height: 2rem; border: 1px solid var(--linie); margin-right: -1px; }
+.oeffnen { display: inline-flex; align-items: center; min-height: 3rem; font-weight: 600; }
+[data-ansicht="handy"] .schirm--computer, [data-ansicht="computer"] .schirm--handy { display: none; }
+[data-ansicht="handy"] .schau, [data-ansicht="computer"] .schau { grid-template-columns: minmax(0, 1fr); }
+[data-ansicht="handy"] .schirm--handy { width: 100%; max-width: 24.375rem; justify-self: center; }
+[data-ansicht="handy"] .angaben, [data-ansicht="computer"] .angaben { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; }
+[data-ansicht="handy"] .angaben p, [data-ansicht="computer"] .angaben p { margin: 0; }
+.notiz { display: block; margin-top: 1rem; font-weight: 600; }
+.notiz textarea { display: block; width: 100%; max-width: 60rem; min-height: 4.5rem; margin-top: 0.3rem; padding: 0.6rem 0.75rem; background: var(--karte); border: 1px solid var(--leise); border-radius: 0; font-weight: 400; resize: vertical; }
+
+.unten { margin-top: 3.25rem; padding: 1.5rem; background: var(--karte); outline: 1px solid var(--linie); }
+table { width: 100%; margin: 0.75rem 0 1.25rem; border-collapse: collapse; text-align: left; }
+th, td { padding: 0.6rem 1rem 0.6rem 0; border-top: 1px solid var(--linie); vertical-align: top; overflow-wrap: anywhere; }
+thead th { border-top: 0; color: var(--leise); font-weight: 600; }
+td.offen { color: var(--leise); }
+td.ja { color: var(--gut); font-weight: 600; }
+.meldung { min-height: 1.5rem; margin-top: 0.75rem; font-weight: 600; color: var(--gut); }
+
+@media (max-width: 92rem) {
+  .leiste .knoepfe { margin-left: 0; }
+}
+@media (max-width: 62rem) {
+  .karten { grid-template-columns: minmax(0, 1fr); }
+  .karte { max-width: 40rem; }
+}
+@media (max-width: 48rem) {
+  html { scroll-padding-top: 5rem; }
+  /* Auf dem Handy bleibt nur der Fortschritt stehen, die Schalter laufen mit */
+  .leiste { display: contents; }
+  .leiste > * { padding: 0.35rem 1rem; background: var(--leiste); color: var(--auf-leiste); }
+  .leiste .stand { position: sticky; top: 0; z-index: 10; padding: 0.6rem 1rem; }
+  .leiste .knoepfe { padding-bottom: 0.9rem; }
+  .umschalter { flex-wrap: wrap; }
+  .umschalter label { flex: 1 1 auto; }
+  .umschalter span { width: 100%; justify-content: center; padding: 0 0.5rem; border-left-width: 1px; margin-right: -1px; }
+  .zeit { flex-wrap: wrap; }
+  main { padding-inline: 1rem; }
+  .marke { margin-left: 0; }
+  .unten { padding: 1rem; }
+  thead { display: none; }
+  tbody tr { display: block; padding: 0.6rem 0; border-top: 1px solid var(--linie); }
+  tbody th, tbody td { display: block; padding: 0.1rem 0; border: 0; }
+}
+</style>
+</head>
+<body data-ansicht="beide">
+
+<div class="leiste" role="region" aria-label="Fortschritt und Ansicht">
+  <div class="stand">
+    <strong id="stand" role="status">0 von 4 entschieden</strong>
+    <div class="balken" id="balken" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <fieldset class="umschalter" id="ansicht">
+    <legend class="nur-vorlesen">Ansicht</legend>
+    <label><input type="radio" name="ansicht" value="beide" checked><span>Handy + Computer</span></label>
+    <label><input type="radio" name="ansicht" value="handy"><span>Nur Handy (390 px)</span></label>
+    <label><input type="radio" name="ansicht" value="computer"><span>Nur Computer (1280 px)</span></label>
+  </fieldset>
+  <label class="zeit">Uhrzeit
+    <select id="zeit">
+      <option value="5-14:30">Freitag 14:30 (Geöffnet)</option>
+      <option value="live">Live</option>
+      <option value="0-20:15">Sonntag 20:15 (Feierabend)</option>
+      <option value="1-12:00">Montag 12:00 (Ruhetag)</option>
+      <option value="3-12:00">Mittwoch 12:00 (Sofram Ruhetag)</option>
+    </select>
+  </label>
+  <div class="knoepfe">
+    <button class="knopf knopf--voll" type="button" data-tun="kopieren">Auswahl kopieren</button>
+    <button class="knopf" type="button" data-tun="laden">Als JSON herunterladen</button>
+    <button class="knopf" type="button" data-tun="leeren">Zurücksetzen</button>
+  </div>
+</div>
+
+<main>
+  <div class="einleitung">
+    <h1>Welcher Entwurf geht in den Brief?</h1>
+    <p>Je Betrieb einen Entwurf anklicken. Die Vorschauen sind echte Seiten, du kannst darin scrollen. Deine Auswahl bleibt in diesem Browser gespeichert.</p>
+  </div>
+  <div id="betriebe"></div>
+
+  <section class="unten" aria-labelledby="h-zus">
+    <h2 id="h-zus">Deine Auswahl</h2>
+    <table>
+      <thead><tr><th scope="col">Betrieb</th><th scope="col">Entwurf</th><th scope="col">Notiz</th></tr></thead>
+      <tbody id="tabelle"></tbody>
+    </table>
+    <div class="knoepfe">
+      <button class="knopf knopf--voll" type="button" data-tun="kopieren">Auswahl kopieren</button>
+      <button class="knopf" type="button" data-tun="laden">Als JSON herunterladen</button>
+    </div>
+    <p class="meldung" id="meldung" role="status"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var SCHLUESSEL = "ws_auswahl_e10_v1";
+  var BETRIEBE = [
+    {slug: "casa-florentina", name: "Casa Florentina", ort: "Musterstadt", zeiten: "Fr bis So geöffnet, Mo bis Do geschlossen", v: [
+      ["o56_pastell", "Haus mit sieben Fenstern", "Rosa Hausfassade mit sieben Fenstern, eins je Wochentag; an den drei Öffnungstagen stehen die Bögen offen und zeigen Wein, Feinkost und Panini.", "Bricolage Grotesque", ["#F4D0C8", "#FAE6E0", "#B4CAB6", "#8C2F39"]],
+      ["o56_ohne_bild", "Drei offene Bögen", "Grüne Bogenwand: vier schmale Bögen für die Ruhetage, drei weite helle Bögen für Freitag bis Sonntag, darin die Uhrzeiten.", "Literata", ["#FFFFFF", "#1B2420", "#3F6150", "#E8EFEB"]],
+      ["o56_frei", "Sieben Fenster, drei offen", "Ockergelbe Wand mit sieben weinroten Fenstern; vier bleiben zu, drei stehen offen mit Wein und Gläsern.", "Literata", ["#E2AC47", "#C48D2C", "#24120F", "#6E1528"]],
+      ["a63_pastell", "Drei Florentiner Fenster", "Zartrosa Seite mit drei Bogenfenstern unter Weinreben, darin Hügel, Zypressen und ein Landhaus; unter jedem Fenster ein Öffnungstag.", "Fraunces", ["#762E40", "#42232C", "#FAE3DC", "#FFF9F6"]],
+      ["a63_ohne_bild", "Florentiner Wochenbögen", "Weinroter Kopf mit Blüten neben dem Namen, darunter drei Bögen für Freitag bis Sonntag.", "Fraunces", ["#8C2F39", "#FFFFFF", "#F4ECE9", "#1F1A17"]],
+      ["a63_frei", "Florentiner Wochenendbogen", "Florentiner Marmorpapier als Rahmen, in der Mitte ein heller Bogen mit Name, Knöpfen und Wochenplan.", "Fraunces", ["#70152F", "#FFF1E9", "#381723", "#EFEEEB"]]]},
+    {slug: "eiscafe-fontana", name: "Eiscafé Fontana", ort: "Musterstadt", zeiten: "Mi bis So geöffnet, Mo und Di Ruhetag", v: [
+      ["o56_pastell", "Der Wochenbrunnen", "Rosa Platz mit bunten Giebelhäusern und hoher Brunnensäule; unten laufen fünf von sieben Rohren, eins je Öffnungstag.", "Bricolage Grotesque", ["#F7D8D0", "#BADDD3", "#E1F0EA", "#1F473C"]],
+      ["o56_ohne_bild", "Die Woche als Brunnen", "Gestufter Brunnen aus fünf Schalen, eine je Öffnungstag; die Säule in der Mitte trägt die beiden Ruhetage.", "Bricolage Grotesque", ["#F6F7F7", "#14202B", "#1F4E6B", "#E4EBEF"]],
+      ["o56_frei", "Sieben Buchstaben, sieben Tage", "Der Name in riesigen Buchstaben auf Himmelblau, über jedem ein Wasserstrahl; je länger geöffnet, desto höher der Strahl.", "Bricolage Grotesque", ["#5BB0E6", "#0B427F", "#08203D", "#B4DCF6"]],
+      ["a63_pastell", "Brunnen auf dem Platz", "Mintgrüne Seite mit gezeichnetem Platz: Brunnen mit hoher Säule vor Giebelhäusern und Bäumen.", "Fraunces", ["#183F37", "#24574B", "#E0F2ED", "#F8FBF7"]],
+      ["a63_ohne_bild", "Fontanas sieben Bögen", "Dunkelblauer Kopf, aus dem feine Wasserlinien fallen und die Öffnungszeiten wie ein Becken einrahmen.", "Fraunces", ["#F6F7F7", "#14202B", "#1F4E6B", "#E4EBEF"]],
+      ["a63_frei", "Brunnen zwischen den Namen", "Ein Brunnen mit Säule steht mitten zwischen „Eiscafé“ und „Fontana“, Strahlen in Blau und Türkis auf Vanillegelb.", "Fraunces", ["#163A89", "#FFF7CD", "#D3F4ED", "#172941"]]]},
+    {slug: "karim-imbiss", name: "Karim Imbiss", ort: "Musterstadt-S%C3%BCd", zeiten: "Jeden Tag 11:00 bis 21:30 Uhr", v: [
+      ["o56_pastell", "Sieben Gläser Tee", "Hellblaue Seite mit sieben Teegläsern auf einem Tisch, das heutige ist gefüllt; dahinter Döner, Salat und Teekanne.", "Bricolage Grotesque", ["#CBDCE2", "#F4D6CA", "#FDF9F8", "#2A1C16"]],
+      ["o56_ohne_bild", "Sieben Balken, ein Name", "Weinroter Kopf mit großem Namen und sieben Balken, einer je Tag; der gelbe Balken ist heute und leert sich bis Feierabend.", "Bricolage Grotesque", ["#FFFFFF", "#1F1A17", "#8C2F39", "#F4ECE9"]],
+      ["o56_frei", "Der Spieß als Uhr", "Orange Seite mit einem Dönerspieß aus 21 Schichten, eine je halbe Stunde; was vorbei ist, ist abgeschnitten.", "Bricolage Grotesque", ["#EFA63C", "#F8CE8B", "#DC8F26", "#34110D"]],
+      ["a63_pastell", "Teetablett mit sieben Gläsern", "Rosa Seite mit zwei Händen, die ein Tablett mit sieben Teegläsern tragen; das heutige Glas ist dunkler.", "Fraunces", ["#49202B", "#832B3C", "#FAE0DC", "#FFF8F4"]],
+      ["a63_ohne_bild", "Sieben Linien, 135 Grad", "Rostroter Kopf, daneben sieben Linien, eine je Tag, die heutige kräftig; die Linien knicken wie eine Straßenecke.", "Fraunces", ["#FFFFFF", "#2A1C16", "#A3402A", "#F6EAE3"]],
+      ["a63_frei", "Straßenband der Woche", "Gelber Kopf, darunter ein schräges dunkles Band wie eine Straße, darauf die Wochentage und die Zeiten.", "Bricolage Grotesque", ["#321734", "#FFDF63", "#F4EDFA", "#FAF9F6"]]]},
+    {slug: "restaurant-sofram", name: "Restaurant Sofram", ort: "Musterstadt", zeiten: "bis 23 Uhr geöffnet, Mi Ruhetag", v: [
+      ["o56_pastell", "Der gedeckte Wochentisch", "Langer Tisch von oben mit einem Gedeck je Wochentag; am Mittwoch ist nicht gedeckt, heute ist der Stuhl blau.", "Bricolage Grotesque", ["#14202B", "#1F4E6B", "#F6DE97", "#D3E3E9"]],
+      ["o56_ohne_bild", "Die gedeckte Woche", "Runder Tisch als Uhr mit sieben Tellern für sieben Tage; der Ruhetag ist dunkel, am heutigen Teller zeigt ein Ring die Zeit.", "Bricolage Grotesque", ["#FFFFFF", "#2A1C16", "#A3402A", "#F6EAE3"]],
+      ["o56_frei", "Sieben Plätze am Tisch", "Dunkle Seite mit goldenem runden Tisch, sechs Teller mit Besteck und ein freier Platz am Mittwoch.", "Bricolage Grotesque", ["#34142F", "#260D22", "#EFB43F", "#C98A1D"]],
+      ["a63_pastell", "Sieben Plätze für Sofram", "Helle Seite mit ovalem Tisch, sieben Gedecke und Blumen in der Mitte; die rote Serviette zeigt den heutigen Tag.", "Fraunces", ["#492920", "#8B3525", "#FFF6EF", "#FAE3D8"]],
+      ["a63_ohne_bild", "Soframs Wochentisch", "Dunkle Seite mit goldenem Teller, darauf der Name; die Öffnungszeiten stehen in Punktreihen wie gedeckte Plätze.", "Fraunces", ["#1C1F1A", "#ECEAE3", "#D4B25A", "#272B24"]],
+      ["a63_frei", "Soframs gedeckter Tisch", "Weinrote Seite mit einem großen Teller zwischen Gabel und Messer, darin Name und Status.", "Fraunces", ["#491528", "#55162A", "#FFF0D6", "#F3BF78"]]]}
+  ];
+  var MASSE = {computer: [1280, 900], handy: [390, 844]};
+  var $ = function (id) { return document.getElementById(id); };
+  var zustand = {wahl: {}, notiz: {}, ansicht: "beide", zeit: "5-14:30"};
+  try {
+    var alt = JSON.parse(localStorage.getItem(SCHLUESSEL) || "{}");
+    BETRIEBE.forEach(function (b) {
+      if (alt.wahl && b.v.some(function (v) { return v[0] === alt.wahl[b.slug]; })) zustand.wahl[b.slug] = alt.wahl[b.slug];
+      if (alt.notiz && typeof alt.notiz[b.slug] === "string") zustand.notiz[b.slug] = alt.notiz[b.slug];
+    });
+    if (/^(beide|handy|computer)$/.test(alt.ansicht)) zustand.ansicht = alt.ansicht;
+    if (/^(live|[0-6]-\d\d:\d\d)$/.test(alt.zeit) && $("zeit").querySelector('option[value="' + alt.zeit + '"]')) zustand.zeit = alt.zeit;
+  } catch (e) { /* ohne Speicher geht es trotzdem */ }
+  function speichern() { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(zustand)); } catch (e) { /* siehe oben */ } }
+
+  function el(name, klasse, text) {
+    var e = document.createElement(name);
+    if (klasse) e.className = klasse;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function adresse(slug, v) {
+    var z = zustand.zeit === "live" ? "" : "?simTag=" + zustand.zeit.slice(0, 1) + "&simZeit=" + zustand.zeit.slice(2);
+    return slug + "/" + v + "/index.html" + z;
+  }
+  // Die Vorschau bekommt die Breite der Bildlaufleiste dazu, damit die Seite wirklich 390 oder 1280 px breit ist
+  var probe = el("div"); probe.style.cssText = "position:absolute;top:-99px;width:50px;height:50px;overflow:scroll";
+  document.body.appendChild(probe);
+  var roller = probe.offsetWidth - probe.clientWidth;
+  probe.remove();
+
+  function rahmen(b, v, art) {
+    var f = el("iframe");
+    f.title = b.name + ", " + v[1] + ", " + (art === "handy" ? "Handy" : "Computer");
+    f.loading = "lazy";
+    f.width = MASSE[art][0] + roller;
+    f.height = MASSE[art][1];
+    f.src = adresse(b.slug, v[0]);
+    return f;
+  }
+  function skaliere(schirm) {
+    var b = schirm.clientWidth;
+    if (b) schirm.firstElementChild.style.transform = "scale(" + b / MASSE[schirm.dataset.art][0] + ")";
+  }
+  var MODELLE = {"casa-florentina/o56_pastell": "Claude Opus 5.6", "casa-florentina/o56_ohne_bild": "Claude Opus 5.6", "casa-florentina/o56_frei": "Claude Opus 5.6", "casa-florentina/a63_pastell": "Astra 6.3", "casa-florentina/a63_ohne_bild": "Astra 6.3", "casa-florentina/a63_frei": "Astra 6.3", "eiscafe-fontana/o56_pastell": "Claude Opus 5.6", "eiscafe-fontana/o56_ohne_bild": "Claude Opus 5.6", "eiscafe-fontana/o56_frei": "Claude Opus 5.6", "eiscafe-fontana/a63_pastell": "Astra 6.3", "eiscafe-fontana/a63_ohne_bild": "Astra 6.3", "eiscafe-fontana/a63_frei": "Astra 6.3", "karim-imbiss/o56_pastell": "Claude Opus 5.6", "karim-imbiss/o56_ohne_bild": "Claude Opus 5.6", "karim-imbiss/o56_frei": "Claude Opus 5.6", "karim-imbiss/a63_pastell": "Astra 6.3", "karim-imbiss/a63_ohne_bild": "Astra 6.3", "karim-imbiss/a63_frei": "Astra 6.3", "restaurant-sofram/o56_pastell": "Claude Opus 5.6", "restaurant-sofram/o56_ohne_bild": "Claude Opus 5.6", "restaurant-sofram/o56_frei": "Claude Opus 5.6", "restaurant-sofram/a63_pastell": "Astra 6.3", "restaurant-sofram/a63_ohne_bild": "Astra 6.3", "restaurant-sofram/a63_frei": "Astra 6.3"};
+  var beobachter = new ResizeObserver(function (alle) { alle.forEach(function (a) { skaliere(a.target); }); });
+
+  BETRIEBE.forEach(function (b) {
+    var s = el("section", "betrieb"), kopf = el("div", "betrieb__kopf"), h = el("h2", "", b.name), karten = el("div", "karten");
+    s.dataset.slug = b.slug;
+    h.id = "h-" + b.slug;
+    s.setAttribute("aria-labelledby", h.id);
+    kopf.append(h, el("p", "", b.ort + ", " + b.zeiten), el("span", "marke", "Noch offen"));
+    karten.setAttribute("role", "radiogroup");
+    karten.setAttribute("aria-label", "Entwurf für " + b.name);
+    b.v.forEach(function (v) {
+      var k = el("div", "karte"), l = el("label", "wahl"), r = el("input"), schau = el("div", "schau"), a = el("div", "angaben"), p, f, o;
+      k.dataset.variante = v[0];
+      r.type = "radio"; r.name = "wahl_" + b.slug; r.value = v[0];
+      r.checked = zustand.wahl[b.slug] === v[0];
+      r.addEventListener("change", function () { zustand.wahl[b.slug] = v[0]; speichern(); zeige(); });
+      var tb = el("b", "", v[1]), mo = MODELLE[b.slug + "/" + v[0]];
+      if (!mo) throw new Error("Modell fehlt: " + b.slug + "/" + v[0]);
+      tb.append(" ", el("span", "modell", mo));
+      l.append(r, tb, el("small", "", v[2]));
+      ["computer", "handy"].forEach(function (art) {
+        var d = el("div", "schirm schirm--" + art);
+        d.dataset.art = art;
+        d.append(rahmen(b, v, art));
+        schau.append(d);
+        beobachter.observe(d);
+      });
+      p = el("p"); p.append(el("span", "", "Farben"));
+      f = el("span", "farben"); v[4].forEach(function (c) { var i = el("i"); i.style.background = c; f.append(i); }); p.append(f); a.append(p);
+      p = el("p", "", v[3]); p.prepend(el("span", "", "Schrift")); a.append(p);
+      o = el("a", "oeffnen", "Allein öffnen"); o.target = "_blank"; o.rel = "noopener"; o.href = adresse(b.slug, v[0]);
+      o.setAttribute("aria-label", "Allein öffnen: " + b.name + ", " + v[1]);
+      p = el("p"); p.append(o); a.append(p);
+      schau.append(a); k.append(l, schau); karten.append(k);
+    });
+    var n = el("label", "notiz", "Notiz / Änderungswunsch (optional)"), t = el("textarea");
+    t.name = "notiz_" + b.slug; t.rows = 2; t.value = zustand.notiz[b.slug] || "";
+    t.addEventListener("input", function () { zustand.notiz[b.slug] = t.value; speichern(); zeige(); });
+    n.append(t); s.append(kopf, karten, n); $("betriebe").append(s);
+  });
+
+  function gewaehlt(b) { return b.v.find(function (v) { return v[0] === zustand.wahl[b.slug]; }); }
+  function zeige() {
+    var n = BETRIEBE.filter(gewaehlt).length;
+    $("stand").textContent = n + " von " + BETRIEBE.length + " entschieden";
+    document.body.classList.toggle("fertig", n === BETRIEBE.length);
+    [].forEach.call($("balken").children, function (i, k) { i.classList.toggle("voll", k < n); });
+    $("tabelle").replaceChildren.apply($("tabelle"), BETRIEBE.map(function (b) {
+      var v = gewaehlt(b), s = document.querySelector('[data-slug="' + b.slug + '"]'), m = s.querySelector(".marke"), z = el("tr"), th = el("th", "", b.name);
+      m.textContent = v ? "Gewählt: " + v[1] : "Noch offen";
+      m.classList.toggle("gewaehlt", !!v);
+      s.querySelectorAll(".karte").forEach(function (k) { k.classList.toggle("gewaehlt", !!v && k.dataset.variante === v[0]); });
+      th.scope = "row";
+      z.append(th, el("td", v ? "ja" : "offen", v ? v[1] : "Noch offen"), el("td", "", (zustand.notiz[b.slug] || "").trim()));
+      return z;
+    }));
+  }
+  function daten() {
+    return {
+      erstellt_am: new Date().toISOString(),
+      anzahl_gewaehlt: BETRIEBE.filter(gewaehlt).length,
+      gesamt: BETRIEBE.length,
+      betriebe: BETRIEBE.map(function (b) {
+        var v = gewaehlt(b);
+        return {slug: b.slug, name: b.name, variante: v ? v[0] : null, variante_titel: v ? v[1] : null, pfad: v ? "2027-01-02_E10_Sechs_Entwuerfe/" + b.slug + "/" + v[0] + "/index.html" : null, notiz: (zustand.notiz[b.slug] || "").trim()};
+      })
+    };
+  }
+  function alsText() {
+    var d = daten();
+    return "Auswahl der Entwürfe (" + d.anzahl_gewaehlt + " von " + d.gesamt + " entschieden)\n" + d.betriebe.map(function (b) {
+      return "- " + b.name + ": " + (b.variante ? b.variante_titel + " (" + b.variante + ")" : "noch offen") + (b.notiz ? ". Notiz: " + b.notiz : "");
+    }).join("\n") + "\n\n" + JSON.stringify(d, null, 2) + "\n";
+  }
+  function melde(t, knopf) {
+    $("meldung").textContent = t;
+    if (!knopf) return;
+    var alt = knopf.dataset.text || knopf.textContent;
+    knopf.dataset.text = alt; knopf.textContent = t.split(".")[0];
+    clearTimeout(knopf.uhr);
+    knopf.uhr = setTimeout(function () { knopf.textContent = alt; }, 2500);
+  }
+  function kopiereAlt(t) {
+    var f = el("textarea"), ok = false;
+    f.value = t; f.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.append(f); f.select();
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    f.remove();
+    return ok;
+  }
+  var tun = {
+    kopieren: function (k) {
+      var t = alsText();
+      function gut() { melde("Kopiert. Du kannst die Auswahl jetzt im Chat einfügen.", k); }
+      function alt() { if (kopiereAlt(t)) gut(); else melde("Kopieren nicht erlaubt. Nimm bitte die JSON-Datei.", k); }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(gut, alt); else alt();
+    },
+    laden: function (k) {
+      var a = el("a"), u = URL.createObjectURL(new Blob([JSON.stringify(daten(), null, 2) + "\n"], {type: "application/json"}));
+      a.href = u; a.download = "auswahl_entwuerfe.json";
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+      melde("Heruntergeladen. Die Datei heißt auswahl_entwuerfe.json.", k);
+    },
+    // Zweiter Klick bestätigt, damit eine fertige Auswahl nicht aus Versehen verschwindet
+    leeren: function (k) {
+      if (!k.dataset.sicher) {
+        k.dataset.sicher = "1"; k.textContent = "Wirklich alles löschen?";
+        k.uhr = setTimeout(function () { delete k.dataset.sicher; k.textContent = "Zurücksetzen"; }, 4000);
+        return;
+      }
+      clearTimeout(k.uhr); delete k.dataset.sicher; k.textContent = "Zurücksetzen";
+      zustand.wahl = {}; zustand.notiz = {};
+      document.querySelectorAll("#betriebe input").forEach(function (r) { r.checked = false; });
+      document.querySelectorAll("#betriebe textarea").forEach(function (t) { t.value = ""; });
+      speichern(); zeige(); melde("Auswahl und Notizen sind gelöscht.");
+    }
+  };
+  document.querySelectorAll("[data-tun]").forEach(function (k) { k.addEventListener("click", function () { tun[k.dataset.tun](k); }); });
+
+  function ansicht() {
+    document.body.dataset.ansicht = zustand.ansicht;
+    document.querySelectorAll(".schirm").forEach(skaliere);
+  }
+  document.querySelectorAll("#ansicht input").forEach(function (r) {
+    r.checked = r.value === zustand.ansicht;
+    r.addEventListener("change", function () { zustand.ansicht = r.value; speichern(); ansicht(); });
+  });
+  $("zeit").value = zustand.zeit;
+  $("zeit").addEventListener("change", function () {
+    zustand.zeit = this.value; speichern();
+    BETRIEBE.forEach(function (b) {
+      b.v.forEach(function (v) {
+        var k = document.querySelector('[data-slug="' + b.slug + '"] [data-variante="' + v[0] + '"]');
+        k.querySelector(".oeffnen").href = adresse(b.slug, v[0]);
+        // neuer Rahmen statt neuer Adresse: sonst sammelt der Zurück-Knopf jede Vorschau
+        k.querySelectorAll(".schirm").forEach(function (d) { d.replaceChildren(rahmen(b, v, d.dataset.art)); skaliere(d); });
+      });
+    });
+  });
+  ansicht();
+  zeige();
+})();
+</script>
+</body>
+</html>

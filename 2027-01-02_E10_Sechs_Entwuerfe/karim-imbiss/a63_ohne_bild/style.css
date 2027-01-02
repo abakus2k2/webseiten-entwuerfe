@@ -1,0 +1,179 @@
+@font-face {
+  font-family: Fraunces;
+  src: url("../../../fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --paper: #FFFFFF;
+  --ink: #2A1C16;
+  --brick: #A3402A;
+  --light: #F6EAE3;
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 100%/1.5 Fraunces;
+  scrollbar-color: var(--brick) var(--light);
+  caret-color: var(--brick);
+}
+* { box-sizing: border-box }
+body, h1, h2, p, ul, ol { margin: 0 }
+::selection { color: var(--paper); background: var(--ink) }
+a {
+  color: var(--brick);
+  text-underline-offset: .21em;
+  font-weight: 600;
+}
+a:hover { text-decoration-thickness: 2px }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px }
+h1, h2 { text-wrap: balance; letter-spacing: -.035em; line-height: 1.1 }
+h2 { font-size: clamp(1.65rem, 2.45vw, 2.2rem); margin-bottom: .52em }
+.preview {
+  background: var(--ink);
+  color: var(--light);
+  padding: 14px 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 3rem;
+  text-align: center;
+  text-wrap: balance;
+  line-height: 1.3;
+}
+.preview a { color: var(--paper) }
+.preview a:focus-visible, header a:focus-visible { outline-color: var(--paper) }
+.opening, .details { display: grid }
+header, .hours {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(36px, 5vw, 84px) 6%;
+}
+header {
+  background: var(--brick);
+  color: var(--paper);
+  text-align: center;
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
+}
+h1 {
+  font-size: min(13.2vw, 6rem);
+  line-height: .96;
+  letter-spacing: -.04em;
+  font-variation-settings: "SOFT" 80, "WONK" 1;
+  margin-bottom: .22em;
+}
+[role="status"] {
+  font-weight: 600;
+  font-size: clamp(1rem, 4.65vw, 1.45rem);
+  margin: clamp(28px, 4vw, 56px) 0 15px;
+  text-wrap: balance;
+}
+.actions {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  width: min(100%, 26rem);
+}
+.actions a, .offer a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  font-size: 1.2rem;
+  text-decoration: none;
+  padding: 12px 4px;
+  background: var(--paper);
+  color: var(--brick);
+  line-height: 1.25;
+}
+.actions span { font-size: 1rem; font-weight: 400; margin-top: 3px }
+.actions a:last-child { background: var(--light); color: var(--ink) }
+.actions a:hover, .offer a:hover { background: var(--ink); color: var(--paper) }
+.hours { background: var(--light) }
+.plan {
+  width: min(100%, 34rem);
+  container-type: inline-size;
+}
+.plan h2 { margin: 0 }
+.plan ol {
+  list-style: none;
+  padding: 29cqw 0 0;
+  font-size: clamp(1rem, 4cqw, 1.35rem);
+}
+.plan li {
+  height: clamp(27px, 7cqw, 38px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1;
+}
+.rest {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+svg {
+  width: 87%;
+  height: 29cqw;
+  transform: translateY(-50%);
+  overflow: visible;
+  fill: none;
+  stroke: var(--brick);
+  stroke-width: 1.5;
+}
+[aria-current] { color: var(--brick); font-weight: 700 }
+[aria-current] svg { stroke-width: 9 }
+.plan p {
+  margin-top: .38em;
+  font-size: min(10cqw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  text-align: right;
+}
+time, .actions span, [role="status"] { font-variant-numeric: tabular-nums }
+.details {
+  width: min(88%, 70rem);
+  margin: clamp(44px, 6vw, 96px) auto;
+  gap: 44px 9%;
+  font-size: 1.125rem;
+}
+.details ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .58em;
+  color: var(--brick);
+  font-size: clamp(1.55rem, 7.6vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+}
+address { font-style: normal; margin-bottom: .45em }
+.offer, footer { background: var(--light); padding: 3rem 6% }
+.offer > div, footer { text-align: center; text-wrap: pretty }
+.offer > div { max-width: 38rem; margin: auto; font-size: 1.125rem }
+.offer strong { display: block; font-size: 2rem; color: var(--brick); margin-bottom: .25em }
+.offer ol { text-align: left; width: fit-content; margin: 1.5em auto; padding-left: 1.5em }
+.offer li + li { margin-top: .5em }
+.offer li::marker { color: var(--brick); font-weight: 700 }
+.offer a { width: fit-content; padding-inline: 1em; margin: auto; background: var(--brick); color: var(--paper) }
+small { display: block; margin-top: 1.5rem; font-size: 1rem }
+footer { padding-top: 0; padding-bottom: 2rem }
+footer p { margin-bottom: .4rem }
+@media (min-width: 50rem) {
+  .opening, .details { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  h1 { width: 4em; font-size: min(9vw, 6rem) }
+  [role="status"] { font-size: clamp(1.05rem, 1.85vw, 1.45rem) }
+  .details { row-gap: 4rem }
+  .details ul { font-size: min(3.2vw, 2.7rem) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [aria-current] svg { animation: trace .75s cubic-bezier(.16, 1, .3, 1) }
+  @keyframes trace {
+    from { stroke-width: 3 }
+    to { stroke-width: 9 }
+  }
+}

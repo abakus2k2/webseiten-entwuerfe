@@ -1,0 +1,131 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Restaurant Sofram, Musterstadt (Entwurf)</title>
+  <meta name="description" content="Türkisches Restaurant in der Lindenstraße 2 in Musterstadt. Öffnungszeiten, Telefon und Anfahrt zum Restaurant Sofram.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="band">
+    Entwurf für Sie, nur mit Ihrem Code sichtbar
+    <a href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20%28Code%20S6VH4ZEB%29">Ja, ich möchte diese Seite</a>
+  </aside>
+  <main>
+    <div class="top wrap">
+      <header>
+        <div class="oval">
+          <h1>Restaurant <span>Sofram</span></h1>
+          <p>Türkische Küche in Musterstadt</p>
+        </div>
+        <p role="status"></p>
+        <div class="actions">
+          <a class="button" href="tel:+491234567890">Anrufen <span>01234 567890</span></a>
+          <a class="button route" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant%20Sofram%2C%20Lindenstra%C3%9Fe%202%2C%2012345%20Musterstadt">Anfahrt</a>
+        </div>
+      </header>
+      <section class="week">
+        <h2>Öffnungszeiten</h2>
+        <dl>
+          <div><dt>Montag</dt><dd>11:00–23:00 Uhr</dd></div>
+          <div><dt>Dienstag</dt><dd>11:00–23:00 Uhr</dd></div>
+          <div><dt>Mittwoch</dt><dd>Ruhetag</dd></div>
+          <div><dt>Donnerstag</dt><dd>11:00–23:00 Uhr</dd></div>
+          <div><dt>Freitag</dt><dd>11:00–23:00 Uhr</dd></div>
+          <div><dt>Samstag</dt><dd>11:00–23:00 Uhr</dd></div>
+          <div><dt>Sonntag</dt><dd>16:00–23:00 Uhr</dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="details wrap">
+      <section class="keywords">
+        <h2>Bei Google sind wir bekannt für</h2>
+        <ul><li>Döner</li><li>Pizza</li></ul>
+      </section>
+      <section>
+        <h2>So finden Sie uns</h2>
+        <address>Lindenstraße 2<br>12345 Musterstadt</address>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant%20Sofram%2C%20Lindenstra%C3%9Fe%202%2C%2012345%20Musterstadt">Auf der Karte zeigen</a>
+      </section>
+      <section>
+        <h2>Speisekarte</h2>
+        <p>Hier kommt Ihre Karte hin. Ein Handyfoto genügt, wir schreiben sie für Sie ab.</p>
+      </section>
+      <section>
+        <h2>Über uns</h2>
+        <p>Hier stellen Sie sich vor. Ein paar Stichworte genügen. Gern zeigen wir hier auch Ihre eigenen Fotos.</p>
+      </section>
+    </div>
+  </main>
+  <aside class="offer">
+    <div class="copy">
+      <h2>Gefällt Ihnen diese Seite?</h2>
+      <strong>99 €</strong>
+      <p>Das erste Jahr im Internet ist dabei. Ihre Karte, Texte und Fotos bauen wir ohne Aufpreis ein.</p>
+      <ol>
+        <li>Sie schreiben uns: Ja.</li>
+        <li>Wir machen die Seite fertig und zeigen sie Ihnen.</li>
+        <li>Erst wenn Sie „Passt so“ sagen, kommt die Rechnung.</li>
+      </ol>
+      <a class="button" href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20%28Code%20S6VH4ZEB%29">Ja, ich möchte diese Seite</a>
+      <small>Ab dem zweiten Jahr 39 € im Jahr. Ohne Antwort löschen wir diesen Entwurf am 25. Januar 2027, es entstehen keine Kosten.</small>
+    </div>
+  </aside>
+  <footer>
+    <div class="copy">
+      <p>Diese Seite ist ein Entwurf des Webseiten-Service, nicht des Betriebs.</p>
+      <a href="#">Impressum</a> und <a href="#">Datenschutz des Webseiten-Service</a>
+    </div>
+  </footer>
+  <script>
+    const rows = [...document.querySelectorAll('dl > div')]
+    const days = [rows[6], ...rows.slice(0, 6)].map(row => {
+      const times = row.querySelector('dd').textContent.match(/\d+(?=:)/g)
+      const [start, end] = times ? times.map(Number) : [0, 0]
+      const pattern = document.createElement('span')
+      pattern.setAttribute('aria-hidden', 'true')
+      for (let hour = 11; hour < 23; hour++) {
+        const circle = document.createElement('i')
+        if (hour >= start && hour < end) circle.className = 'open'
+        pattern.append(circle)
+      }
+      row.append(pattern)
+      return {row, start, end, name: row.querySelector('dt').textContent}
+    })
+    const params = new URLSearchParams(location.search)
+    const berlin = new Intl.DateTimeFormat('de-DE', {
+      timeZone: 'Europe/Berlin', weekday: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    })
+    function update() {
+      const now = Object.fromEntries(berlin.formatToParts(new Date()).map(p => [p.type, p.value]))
+      const testDay = params.get('simTag')
+      const testTime = params.get('simZeit')
+      const index = /^[0-6]$/.test(testDay) ? Number(testDay) : days.findIndex(d => d.name === now.weekday)
+      const time = /^([01]\d|2[0-3]):[0-5]\d$/.test(testTime) ? testTime : now.hour + ':' + now.minute
+      const hour = Number(time.slice(0, 2))
+      const today = days[index]
+      for (const day of days) {
+        if (day === today) day.row.setAttribute('aria-current', 'date')
+        else day.row.removeAttribute('aria-current')
+      }
+      let message
+      if (hour >= today.start && hour < today.end) {
+        message = 'Jetzt geöffnet · bis ' + today.end + ':00 Uhr'
+      } else {
+        let offset = hour < today.start ? 0 : 1
+        while (!days[(index + offset) % 7].end) offset++
+        const next = days[(index + offset) % 7]
+        const when = offset === 0 ? '' : offset === 1 ? 'morgen ' : 'am ' + next.name + ' '
+        message = (today.end ? 'Geschlossen' : 'Heute Ruhetag') + ' · öffnet ' + when + 'um ' + next.start + ':00 Uhr'
+      }
+      const status = document.querySelector('[role="status"]')
+      if (status.textContent !== message) status.textContent = message
+    }
+    update()
+    setInterval(update, 10000)
+    document.addEventListener('visibilitychange', update)
+  </script>
+</body>
+</html>

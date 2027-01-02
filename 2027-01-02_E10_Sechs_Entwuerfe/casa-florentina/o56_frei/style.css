@@ -1,0 +1,232 @@
+@font-face {
+  font-family: "Literata";
+  src: url("../../../fonts/Literata.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --wand: #E2AC47;
+  --wand-tief: #C48D2C;
+  --tinte: #24120F;
+  --wein: #6E1528;
+  --wein-hell: #7F1E33;
+  --wein-tief: #4C0C1A;
+  --stein: #C3C8C6;
+  --stein-hell: #E3E6E4;
+  --stein-tief: #8D9593;
+  --licht: #FFE7AE;
+  --dienst: #F1F3F5;
+  --dienst-text: #1D262D;
+  --rand: clamp(1rem, 5vw, 3.75rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: var(--wein) var(--stein-hell);
+}
+
+body {
+  margin: 0;
+  background: var(--dienst);
+  color: var(--tinte);
+  font-family: "Literata", serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-optical-sizing: auto;
+}
+
+h1, h2, p, ol, ul, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+h1, h2 { text-wrap: balance; }
+h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; }
+::selection { background: var(--wein); color: #FFFFFF; }
+[hidden] { display: none !important; }
+.vorrat { position: absolute; }
+
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 2rem;
+  padding: 0.4rem var(--rand) 0;
+  background: var(--dienst);
+  color: var(--dienst-text);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+.band a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 600; }
+
+.haus { background: var(--wand); }
+
+.kopf { padding: 1.35rem var(--rand) 0; }
+h1 {
+  margin-left: -0.04em;
+  font-size: clamp(3.4rem, 18.4vw, 6rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  color: var(--wein);
+}
+.name p { margin-top: 0.8rem; line-height: 1.35; }
+.status { margin-top: 1.1rem; font-size: 1.25rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+
+.knoepfe { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
+.knopf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--wein);
+  border-radius: 3px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.nummer { font-weight: 500; white-space: nowrap; }
+.voll { background: var(--wein); color: #FFFFFF; }
+.voll:hover { background: var(--wein-tief); }
+.ruhig { color: var(--wein-tief); }
+.ruhig:hover { background: var(--wein); color: #FFFFFF; }
+
+.zeiten { padding: 1.9rem var(--rand) 2.25rem; }
+.woche { display: grid; grid-template-columns: repeat(12, 1fr); gap: 1.25rem 0.5rem; margin-top: 0.9rem; }
+.woche li { position: relative; grid-column: span 3; min-width: 0; text-align: center; }
+.woche .auf { grid-column: span 4; }
+.woche svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.schild { margin-top: 0.15rem; padding: 0.3rem 0.1rem 0.4rem; border-radius: 3px; font-size: 1rem; line-height: 1.3; }
+.schild > span { display: block; }
+.tag { font-weight: 700; }
+.auf .tag { font-size: 1.25rem; }
+.zeit { font-variant-numeric: tabular-nums lining-nums; }
+.zeit span { display: block; white-space: nowrap; }
+.lang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.heute .schild { background: var(--wein); color: #FFFFFF; }
+.schild .marke { font-weight: 600; color: var(--licht); }
+
+figcaption { margin-top: 1.4rem; font-size: 1rem; line-height: 1.4; max-width: 46rem; }
+
+.wandschatten { fill: var(--wand-tief); }
+.stein { fill: var(--stein); }
+.stein-hell { fill: var(--stein-hell); }
+.stein-tief { fill: var(--stein-tief); }
+.fuge { fill: none; stroke: var(--stein-tief); stroke-width: 0.9; }
+.tuer { fill: var(--wein); }
+.tuer-hell { fill: var(--wein-hell); }
+.tuer-fuge { fill: var(--wein-tief); }
+.eisen { fill: #2B2023; }
+.ring { fill: none; stroke: #2B2023; stroke-width: 2; }
+.innen { fill: var(--raum, #35171C); }
+.glas { fill: var(--glasfarbe, #C9CFCC); }
+.wein { fill: #B0263E; }
+.flaschenglas { fill: #66754A; }
+.kapsel { fill: #B0263E; }
+.etikett { fill: #EFEDE4; }
+.bast { fill: #D9B26A; }
+.bast-tief { fill: #A67D38; }
+.woche .licht { --raum: #FFE7AE; --glasfarbe: #A9B3AF; }
+
+.fluegel {
+  transform-origin: 26px 100px;
+  transform: scaleX(-0.34);
+  animation: aufgehen 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+}
+@keyframes aufgehen { from { transform: scaleX(1); } }
+
+.bekannt { padding: 2.5rem var(--rand) 2.75rem; background: var(--wein); color: #FFFFFF; }
+.bekannt ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.1em;
+  margin-top: 1.1rem;
+  font-size: clamp(3.25rem, 9vw, 6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--licht);
+}
+.bekannt li { flex: 0 0 auto; }
+.bekannt ::selection { background: var(--licht); color: var(--tinte); }
+
+.sockel { display: grid; gap: 2.5rem; padding: 2.75rem var(--rand) 3.25rem; background: var(--stein); }
+.sockel p { margin-top: 0.6rem; max-width: 34rem; }
+address {
+  margin-top: 0.7rem;
+  font-size: clamp(1.5rem, 6.6vw, 2.5rem);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.kartenlink { display: inline-flex; align-items: center; min-height: 48px; margin-top: 0.5rem; font-weight: 700; color: var(--wein); }
+
+.angebot, .fuss { background: var(--dienst); color: var(--dienst-text); }
+.angebot ::selection, .fuss ::selection, .band ::selection { background: var(--dienst-text); color: #FFFFFF; }
+.angebot :focus-visible, .fuss :focus-visible, .band :focus-visible { outline-color: var(--dienst-text); }
+.innenmass { max-width: 62rem; margin: 0 auto; padding: 0 var(--rand); }
+.angebot { padding: 3.5rem 0 2.5rem; }
+.angebot .innenmass { display: grid; gap: 1.75rem; }
+.preis p { margin-top: 0.6rem; max-width: 32rem; }
+.preis strong { font-size: 2.5rem; line-height: 1.1; font-weight: 700; }
+.ablauf ol { list-style: decimal; padding-left: 1.4rem; }
+.ablauf li { padding-left: 0.3rem; margin-bottom: 0.5rem; }
+.ablauf li::marker { font-weight: 700; }
+.ablauf .knopf { margin-top: 1.25rem; min-height: 54px; background: var(--dienst-text); border-color: var(--dienst-text); color: #FFFFFF; }
+.ablauf .knopf:hover { background: #35434E; }
+.klein { font-size: 1rem; max-width: 42rem; }
+.fuss { padding-bottom: 2rem; font-size: 1rem; }
+.fuss .innenmass { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; }
+.fuss a { padding: 0.7rem 0; }
+.datum { white-space: nowrap; }
+.fuss p { padding: 0.7rem 0; }
+
+@media (min-width: 48rem) {
+  .band { padding-top: 0; }
+  .zeiten { padding-top: 2.5rem; }
+  .woche {
+    grid-template-columns: repeat(4, 1fr) repeat(3, 1.5fr);
+    grid-template-rows: auto auto;
+    gap: 0 clamp(0.5rem, 1.6vw, 1.5rem);
+    margin-top: 1rem;
+  }
+  .woche li, .woche .auf { grid-column: auto; grid-row: span 2; display: grid; grid-template-rows: subgrid; }
+  .woche svg { align-self: end; margin-bottom: -13.333%; }
+  .schild { align-self: start; margin-top: 1.9rem; }
+  .knoepfe { max-width: 26rem; }
+  .bekannt { padding-top: 3.25rem; padding-bottom: 3.75rem; }
+  .sockel { grid-template-columns: 1fr 1fr; gap: 3.25rem clamp(2rem, 6vw, 6rem); padding-top: 3.75rem; padding-bottom: 4.5rem; }
+  .weg { grid-column: 1 / -1; }
+  .angebot .innenmass { grid-template-columns: 1fr 1fr; column-gap: 4rem; }
+  .klein { grid-column: 1 / -1; }
+  .ablauf .knopf { display: inline-flex; padding-inline: 1.75rem; }
+}
+
+@media (min-width: 67rem) {
+  .kurz { display: none; }
+  .lang { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .kopf { display: grid; grid-template-columns: 1fr 26rem; align-items: end; gap: 2.5rem; padding-top: 2rem; }
+  .status { margin-top: 0; }
+  .woche { margin-top: -1.5rem; }
+}
+
+@media (min-width: 90rem) {
+  .kopf, .zeiten, .bekannt, .sockel { padding-inline: max(var(--rand), calc((100vw - 78rem) / 2)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluegel { animation: none; }
+  .knopf { transition: none; }
+}
