@@ -1,0 +1,179 @@
+@font-face {
+  font-family: Fraunces;
+  src: url("../../../fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --blau: #123887;
+  --hell: #fff3c9;
+  --luft: #e2efff;
+  --dienst: #292a35;
+  --papier: #f3f2ef;
+  color: var(--dienst);
+  background: var(--papier);
+  font: 400 100%/1.5 Fraunces;
+  font-variation-settings: "SOFT" 30;
+  caret-color: var(--blau);
+  scrollbar-color: var(--blau) var(--luft);
+}
+* { box-sizing: border-box }
+::selection { color: #102558; background: #ffbf52 }
+body,h1,h2,p,dl,dd,ul { margin: 0 }
+a {
+  color: inherit;
+  text-underline-offset: .22em;
+  text-decoration-thickness: .075em;
+}
+a:hover { text-decoration-thickness: .15em }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+.band,footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .15rem 2rem;
+  flex-wrap: wrap;
+  padding: .8rem 1rem;
+  text-align: center;
+}
+.band a,.info a { font-weight: 600 }
+main { color: var(--blau); background: var(--hell) }
+header, .info::after {
+  background: #16479f url("fliese.svg") center top / var(--tile) var(--tile);
+}
+main { --tile: clamp(6rem,11vw,10rem) }
+header { padding: clamp(1.3rem,3vw,3rem) 4vw 0 }
+.bogen {
+  position: relative;
+  max-width: 53rem;
+  margin: auto;
+  text-align: center;
+  background: var(--hell);
+  border-radius: 50% 50% 0 0 / 11rem 11rem 0 0;
+  padding: 6.75rem 1.5rem 3.25rem;
+}
+.bogen::before {
+  content: "";
+  position: absolute;
+  inset: .65rem .65rem 0;
+  border: 1px solid;
+  border-bottom: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+h1,h2,.google ul {
+  font-weight: 550;
+  letter-spacing: -.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+  font-variation-settings: "opsz" 110,"SOFT" 55,"WONK" 1;
+}
+h1 { font-size: clamp(3rem,9vw,6rem); line-height: .96 }
+h1+p { font-size: 1.375rem; margin: 1rem auto 0; text-wrap: balance }
+[role=status] {
+  margin: 2.5rem auto 1rem;
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-wrap: balance;
+  line-height: 1.35;
+}
+nav { display: flex; justify-content: center; gap: .75rem }
+nav a,.voll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .75rem 1.5rem;
+  border: 2px solid var(--blau);
+  min-height: 3.5rem;
+  text-decoration: none;
+  line-height: 1.3;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+nav span { font-size: 1rem; margin-left: .75rem; font-weight: 400 }
+nav a:last-child { min-width: 10rem }
+.voll, nav a:hover, .google { background: var(--blau); color: var(--hell) }
+.voll:hover { background: #081f53 }
+nav a:focus-visible,.voll:focus-visible { outline-color: var(--blau) }
+.zeiten { background: var(--luft); text-align: center; padding: 2.5rem 4vw 3rem }
+h2 { font-size: clamp(2rem,3.5vw,2.875rem) }
+dl {
+  display: flex;
+  justify-content: space-between;
+  max-width: 62rem;
+  margin: 1.5rem auto 0;
+  font-size: 1.125rem;
+}
+dl div { padding: .6rem 1.1rem }
+dt { font-weight: 600; margin-bottom: .15rem }
+dd { font-variant-numeric: tabular-nums }
+[aria-current] { color: white; background: var(--blau) }
+.google { text-align: center; padding: 3.5rem 4vw }
+.google h2 { font: inherit; font-size: 1.25rem; letter-spacing: 0; margin-bottom: 1rem }
+ul {
+  display: flex;
+  justify-content: center;
+  gap: 5vw;
+  font-size: clamp(1.5rem,6vw,5rem);
+  padding: 0;
+  list-style: none;
+}
+.info {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.35fr;
+  column-gap: 4vw;
+  padding: 4.5rem max(5vw, (100% - 72rem)/2) calc(4.5rem + var(--tile));
+  position: relative;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+.info::after { content: ""; position: absolute; inset: auto 0 0; height: var(--tile) }
+.info h2 { font-size: 2.125rem; margin-bottom: .75rem }
+address { font-style: normal; margin-bottom: .75rem }
+.angebot { max-width: 39rem; margin: auto; padding: 4rem 1.25rem 3rem; font-size: 1.125rem }
+.angebot strong { display: block; font-size: 2rem; margin: 1rem 0 .25rem }
+ol { padding-left: 1.4rem; margin: 1.5rem 0 }
+ol li { padding-left: .3rem; margin-bottom: .45rem }
+.angebot .voll { background: var(--dienst); border-color: var(--dienst); color: white }
+.angebot .voll:hover { background: var(--blau) }
+small { display: block; margin-top: 1.25rem; font-size: 1rem }
+footer { display: block; background: var(--dienst); color: var(--papier); padding: 2rem 1rem }
+footer p { margin-bottom: .5rem }
+@media (max-width: 60rem) {
+  dl { display: block; max-width: 29rem; margin-top: 1.25rem }
+  dl div { display: flex; justify-content: space-between; padding: .65rem .75rem; gap: .35rem; text-align: left }
+  dt { margin: 0 }
+  dd { flex-shrink: 0 }
+  .info { display: block; padding: 3rem 7vw calc(3rem + var(--tile)) }
+  .info section { max-width: 32rem; margin: auto }
+  .info section+section { margin-top: 2.5rem }
+}
+@media (max-width: 44rem) {
+  .band { flex-direction: column; padding: .55rem .75rem; line-height: 1.35; text-wrap: balance }
+  .bogen {
+    border-radius: 50% 50% 0 0 / 6.5rem 6.5rem 0 0;
+    padding: 3rem 5vw 2rem;
+  }
+  .bogen::before { inset: .4rem .4rem 0 }
+  h1 { font-size: min(15.5vw,5.25rem); line-height: .93 }
+  h1 span { display: block }
+  h1+p { font-size: 1.125rem; max-width: 16rem; line-height: 1.33; margin-top: .9rem }
+  [role=status] { font-size: 1.0625rem; margin: 1.5rem auto .9rem; max-width: 19rem }
+  nav { gap: .5rem }
+  nav a { padding: .55rem .25rem; flex-direction: column; width: 10rem; min-width: 9.1rem }
+  nav a:last-child { width: 7.5rem; min-width: 0; flex-shrink: 1.5 }
+  nav span { margin: .1rem 0 0; white-space: nowrap }
+  .zeiten { padding: 2rem 3vw }
+  dl { font-size: 1rem; margin-top: 1rem }
+  dl div { padding-inline: .5rem }
+  .google { padding: 2.25rem 2vw }
+  .google h2 { font-size: 1rem }
+  ul { font-size: 7.3vw; gap: 4vw }
+  .info,.angebot { font-size: 1rem }
+  .angebot { padding-block: 2.75rem }
+  .angebot .voll { padding-inline: .75rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bogen { animation: auf .65s cubic-bezier(.16,1,.3,1) }
+  @keyframes auf { from { transform: translateY(8px); clip-path: inset(0 0 8px) } to { transform: translateY(0); clip-path: inset(0) } }
+}

@@ -1,0 +1,98 @@
+﻿@font-face {
+  font-family: Fraunces;
+  src: url("../../../fonts/Fraunces.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+* {box-sizing:border-box}
+:root {
+  --ink:#3b2026;
+  --wine:#822c3a;
+  --pink:#f9dfda;
+  --paper:#f7f3ed;
+  color:var(--ink);
+  background:var(--paper);
+  font:400 18px/1.5 Fraunces;
+  caret-color:var(--wine);
+  scrollbar-color:var(--wine) var(--paper);
+}
+::selection {background:#582331;color:white}
+body,h1,h2,p,figure,dl,dd,ul {margin:0}
+a {color:var(--wine);font-weight:600;text-underline-offset:.2em}
+a:hover {text-decoration-thickness:2px;color:var(--ink)}
+a:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+.band,footer,.offer p:last-child,figcaption {font-size:16px}
+.band {display:flex;justify-content:center;align-items:center;gap:0 2em;flex-wrap:wrap;text-align:center;padding:11px 12px}
+main {background:var(--pink)}
+header {text-align:center;padding:clamp(34px,4.2vw,72px) 12px 0}
+h1,h2 {font-weight:600;line-height:1.07;text-wrap:balance;letter-spacing:-.035em}
+h1 {color:var(--wine);font-size:clamp(48px,9vw,96px);font-variation-settings:"SOFT" 65,"opsz" 90;line-height:.98}
+header>p {font-size:clamp(17px,2vw,24px);margin-top:14px}
+[role=status] {font-size:clamp(16px,1.7vw,21px);font-weight:600;margin:26px auto 13px;text-wrap:balance}
+.actions {display:flex;gap:10px;justify-content:center}
+.button {
+  display:inline-flex;align-items:center;justify-content:center;
+  text-align:center;flex-wrap:wrap;gap:0 .6em;
+  min-height:56px;padding:10px 24px;
+  background:var(--wine);color:white;
+  border:2px solid var(--wine);border-radius:4px;
+  text-decoration:none;line-height:1.35;
+}
+.button span {font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.route {background:transparent;color:var(--wine);min-width:150px}
+.button:hover {color:white;background:var(--ink);border-color:var(--ink)}
+.week {
+  display:grid;grid-template-columns:1.6fr 1fr;align-items:center;
+  width:min(92%,1150px);margin:auto;gap:5%;
+  padding:35px 0 62px;
+}
+svg {display:block;width:100%;height:auto;color:#eabe96}
+use.today {color:var(--wine)}
+figcaption {text-align:center;text-wrap:balance;max-width:440px;margin:12px auto 0;line-height:1.4}
+h2 {font-size:clamp(28px,3.2vw,42px)}
+dl {margin-top:18px;font-variant-numeric:tabular-nums}
+dl div {display:flex;justify-content:space-between;padding:7px 0}
+dl .today {background:var(--wine);color:white;font-weight:600;margin-inline:-12px;padding-inline:12px}
+.details {background:#fff7f2;padding:clamp(40px,6vw,90px) 6%;display:grid;gap:42px}
+.details section {width:min(100%,980px);margin:auto;display:grid;grid-template-columns:42% 1fr;gap:6%}
+.details h2 {font-size:clamp(27px,2.7vw,35px)}
+ul {padding:0;list-style:none;display:flex;gap:1em;font-size:clamp(32px,4vw,54px);color:var(--wine);line-height:1.1}
+.details a {display:inline-block;padding:12px 0}
+.offer,footer {width:min(88%,670px);margin:auto}
+.offer {padding:56px 0 36px}
+.offer strong {display:block;font-size:32px;margin:14px 0 4px;color:var(--wine)}
+ol {padding-left:1.4em;margin:24px 0}
+li+li {margin-top:6px}
+ul li {margin:0}
+ol li::marker {color:var(--wine);font-weight:600}
+.offer p:last-child {margin-top:20px}
+footer {padding:26px 0 44px;border-top:1px solid #c7b5ae}
+@media(max-width:950px){
+  .week {grid-template-columns:1.3fr 1fr}
+  dl {font-size:16px}
+}
+@media(max-width:760px){
+  .week {display:flex;flex-direction:column;width:min(96%,540px);padding:24px 0 42px;gap:36px}
+  .hours {width:88%}
+  figcaption {width:92%}
+  .details section {display:block}
+  .details h2 {margin-bottom:12px}
+  .details {gap:34px}
+  .band {flex-direction:column;line-height:1.4;padding:9px 14px}
+  .band span {text-wrap:balance}
+  :root {font-size:17px}
+  .button {padding:9px 14px}
+  .route {min-width:0}
+}
+@media(max-width:560px){
+  h1 {font-size:clamp(48px,15.6vw,78px)}
+  .actions .button:first-child {flex-direction:column;width:55%;max-width:208px}
+  .actions .button {padding-inline:6px}
+  .route {width:34%;max-width:132px}
+  .button span {font-size:16px}
+  [role=status] {margin-top:20px}
+  header {padding-top:27px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .button {transition:background-color .2s ease-out,color .2s ease-out,border-color .2s ease-out}
+}

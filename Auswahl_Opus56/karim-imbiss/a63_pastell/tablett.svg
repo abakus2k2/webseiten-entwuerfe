@@ -1,0 +1,36 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 240">
+  <defs>
+    <filter id="papier" x="-2%" y="-8%" width="104%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".39" numOctaves="3" seed="135" result="korn"/>
+      <feDisplacementMap in="SourceGraphic" in2="korn" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="druck"/>
+      <feComposite in="korn" in2="druck" operator="in" result="farbe"/>
+      <feBlend in="druck" in2="farbe" mode="multiply"/>
+    </filter>
+    <pattern id="stoff" width="70" height="62" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <path fill="#f3ead2" d="M5 10q16 0 23 14Q9 25 5 10M29 24Q25 7 42 1q-1 16-13 23M45 48q15-9 22-4-7 12-22 4"/>
+    </pattern>
+  </defs>
+  <g filter="url(#papier)">
+    <path fill="#edac89" d="M638 132l115 12c28 4 41-24 64-32l36-14c14-4 18 7 9 14l-32 24 61 39 61 2c14 1 11 12 0 16l-20 4q6 8-10 12l-23 4c0 8-10 9-24 10-42 2-68-15-106-21l-126 11Z"/>
+    <path fill="#ce7d67" d="M1362 120l-121 28c-25-3-54-43-91-46-10 1-12 11 0 17l19 15-61 37-76 9q-12 9 12 16l17 3q-10 11 25 15 0 12 41 10c34-3 72-20 103-21l122 5Z"/>
+    <path fill="#9ebfb3" d="M-5 51Q310 64 520 99l192 23-8 103Q314 194-4 221Z"/>
+    <path fill="url(#stoff)" d="M-5 51Q310 64 520 99l192 23-8 103Q314 194-4 221Z"/>
+    <path fill="#78a499" d="M694 116l66 10-7 95-64 4Z"/>
+    <path fill="#c6bfde" d="M1262 134Q1654 53 2008 88v142c-278-35-544-14-733-11Z"/>
+    <path fill="#aaa0c8" d="M1230 137l68-16 13 96-69 6Z"/>
+    <path fill="none" stroke="#f8dfc7" stroke-width="7" d="M1247 136l12 85m5-90 13 89m62-98 9 91m10-95 7 95m71-105 9 102m8-105 9 103m72-108 10 104m9-106 9 107m72-115 10 115m9-119 9 119"/>
+    <path fill="#88b2aa" d="M804 132Q995 123 1197 131l-21 50q-166 5-351-1Z"/>
+    <path fill="#f5d490" d="M794 126q165 3 411-1l-4 14q-197 5-403-1Z"/>
+    <path fill="#fff1d2" d="M886 162q28-25 46-13-15 17-46 13m51 3q12-22 40-20-9 22-40 20m62 9q-17-13 1-30 17 17-1 30m24-29q28-1 40 21-32-1-40-21m46 4q20-10 46 14-30 3-46-14"/>
+    <g fill="#f9e6d1" stroke="#99b7b9" stroke-width="3">
+      <path d="M842 25q37-6 79-2c-4 30-19 39-7 65q10 20-5 35l-54 1c-22-21 7-44-2-67Z"/>
+      <path d="M959 11q38-4 82 0c-4 27-22 49-10 72q11 23-4 39l-57 1c-18-27 6-37 1-73Z"/>
+      <path d="M1078 27q38-3 79-1c-4 33-20 39-8 63q9 21-6 35l-52-1c-21-19 6-37-4-69Z"/>
+    </g>
+    <path fill="#e99165" d="M851 45l61-1c-16 37 15 47-5 72l-49 1c-14-25 10-39-7-72M971 35l59-1c-19 41 15 56-5 81l-52 1c-12-30 12-41-2-81m116 14 60-1c-15 35 15 43-6 69h-47c-14-19 8-38-7-68"/>
+    <path fill="#c76751" d="M851 45q32-7 61-1-31 6-61 1m120-10q36-7 59-1-28 7-59 1m116 14q28-7 60-1-25 6-60 1M853 98q27 10 59-2 2 14-5 20l-49 1q-6-9-5-19m117-7q33 11 60 3 2 13-5 21l-52 1q-5-10-3-25m120 6q35 9 56 0 1 13-5 20h-47Z"/>
+    <path fill="#edac89" d="M777 153q20-4 40-10l34-1c13 3 10 15-2 18l-28 6-19 16Z"/>
+    <path fill="#ce7d67" d="M1224 158l-38-15-35 1q-12 10 9 17l22 4 20 24Z"/>
+    <path fill="none" stroke="#b86354" stroke-width="2.6" d="M806 171l14-6 31-6m81 38-42 2m9 14-28-3m190-11 45 3m-20 12 28-2"/>
+  </g>
+</svg>

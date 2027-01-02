@@ -1,0 +1,117 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Eiscafé Fontana, Musterstadt (Entwurf)</title>
+  <meta name="description" content="Öffnungszeiten, Telefon und Anfahrt zum Eiscafé Fontana am Brunnenplatz 13 in 12345 Musterstadt.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="band">
+    <span>Entwurf für Sie, nur mit Ihrem Code sichtbar</span>
+    <a href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20%28Code%20F8RM2KTD%29">Ja, ich möchte diese Seite</a>
+  </aside>
+  <main>
+    <header>
+      <h1>Eiscafé Fontana</h1>
+      <p>Italienische Eisdiele in Musterstadt</p>
+      <div class="wasser">
+        <div class="becken">
+          <div role="status" aria-atomic="true"></div>
+          <div class="kontakt">
+            <a href="tel:+491234567890">Anrufen <span>01234 567890</span></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Eiscaf%C3%A9%20Fontana%2C%20Brunnenplatz%2013%2C%2012345%20Musterstadt">Anfahrt</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="inhalt">
+      <section class="zeiten">
+        <h2>Öffnungszeiten</h2>
+        <dl>
+          <div data-tag="1"><dt>Montag</dt><dd>Ruhetag</dd></div>
+          <div data-tag="2"><dt>Dienstag</dt><dd>Ruhetag</dd></div>
+          <div data-tag="3"><dt>Mittwoch</dt><dd>10:30–20:00 Uhr</dd></div>
+          <div data-tag="4"><dt>Donnerstag</dt><dd>10:30–20:00 Uhr</dd></div>
+          <div data-tag="5"><dt>Freitag</dt><dd>10:00–20:00 Uhr</dd></div>
+          <div data-tag="6"><dt>Samstag</dt><dd>10:30–20:00 Uhr</dd></div>
+          <div data-tag="0"><dt>Sonntag</dt><dd>11:00–20:00 Uhr</dd></div>
+        </dl>
+      </section>
+      <section class="adresse">
+        <h2>So finden Sie uns</h2>
+        <address>Brunnenplatz 13<br>12345 Musterstadt</address>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Eiscaf%C3%A9%20Fontana%2C%20Brunnenplatz%2013%2C%2012345%20Musterstadt">Auf der Karte zeigen</a>
+      </section>
+      <section>
+        <h2>Speisekarte</h2>
+        <p>Hier kommt Ihre Karte hin. Ein Handyfoto genügt, wir schreiben sie für Sie ab.</p>
+      </section>
+      <section>
+        <h2>Über uns</h2>
+        <p>Hier stellen Sie sich vor. Ein paar Stichworte genügen. Gern zeigen wir hier auch Ihre eigenen Fotos.</p>
+      </section>
+    </div>
+  </main>
+  <aside class="angebot">
+    <div>
+      <h2>Gefällt Ihnen diese Seite?</h2>
+      <strong>99 €</strong>
+      <p>Das erste Jahr im Internet ist dabei. Ihre Karte, Texte und Fotos bauen wir ohne Aufpreis ein.</p>
+      <ol>
+        <li>Sie schreiben uns: Ja.</li>
+        <li>Wir machen die Seite fertig und zeigen sie Ihnen.</li>
+        <li>Erst wenn Sie „Passt so“ sagen, kommt die Rechnung.</li>
+      </ol>
+      <a href="mailto:kontakt@example.org?subject=Ja%2C%20ich%20m%C3%B6chte%20diese%20Seite%20%28Code%20F8RM2KTD%29">Ja, ich möchte diese Seite</a>
+      <small>Ab dem zweiten Jahr 39 € im Jahr. Ohne Antwort löschen wir diesen Entwurf am 25. Januar 2027, es entstehen keine Kosten.</small>
+    </div>
+  </aside>
+  <footer>
+    <p>Diese Seite ist ein Entwurf des Webseiten-Service, nicht des Betriebs.</p>
+    <a href="#">Impressum</a> und <a href="#">Datenschutz des Webseiten-Service</a>
+  </footer>
+  <script>
+    const tage = Array.from({length: 7}, (_, i) => {
+      const zeile = document.querySelector('[data-tag="' + i + '"]')
+      const zeit = zeile.querySelector('dd').textContent.match(/\d\d:\d\d/g)
+      return {zeile, name: zeile.querySelector('dt').textContent, zeit}
+    })
+    const parameter = new URLSearchParams(location.search)
+    const uhr = new Intl.DateTimeFormat('de-DE', {
+      timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    })
+    function meldung(tag, jetzt) {
+      const zeit = tage[tag].zeit
+      if (zeit && jetzt >= zeit[0] && jetzt < zeit[1]) return 'Jetzt geöffnet · bis ' + zeit[1] + ' Uhr'
+      const anfang = zeit ? 'Geschlossen' : 'Heute Ruhetag'
+      for (let i = 0; i <= 7; i++) {
+        const ziel = tage[(tag + i) % 7]
+        if (!ziel.zeit || (!i && jetzt >= ziel.zeit[0])) continue
+        const wann = i === 0 ? 'heute' : i === 1 ? 'morgen' : 'am ' + ziel.name
+        return anfang + ' · öffnet ' + wann + ' um ' + ziel.zeit[0] + ' Uhr'
+      }
+    }
+    function aktualisieren() {
+      const datum = Object.fromEntries(uhr.formatToParts(new Date()).map(t => [t.type, t.value]))
+      const t = parameter.get('simTag')
+      const z = parameter.get('simZeit')
+      const tag = /^[0-6]$/.test(t) ? Number(t) : new Date(Date.UTC(datum.year, datum.month - 1, datum.day)).getUTCDay()
+      const jetzt = /^([01]\d|2[0-3]):[0-5]\d$/.test(z) ? z : datum.hour + ':' + datum.minute
+      tage.forEach(({zeile}, i) => {
+        if (tag === i) zeile.setAttribute('aria-current', 'date')
+        else zeile.removeAttribute('aria-current')
+      })
+      const status = document.querySelector('[role="status"]')
+      const text = meldung(tag, jetzt)
+      if (status.textContent !== text) status.textContent = text
+    }
+    aktualisieren()
+    setInterval(aktualisieren, 10000)
+    document.addEventListener('visibilitychange', aktualisieren)
+  </script>
+</body>
+</html>
