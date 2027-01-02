@@ -42,7 +42,7 @@ header p {font-size:clamp(1rem,4.6vw,1.43rem);margin-top:5px}
 svg {display:block;width:100%;height:min(19.375vw,360px)}
 .tea {color:#df8765}
 .tea .today {color:var(--wine)}
-.week {display:grid;grid-template-columns:repeat(7,1fr);margin:-3.5% auto 0;width:61.25%;font-size:clamp(1rem,1.4vw,1.3rem)}
+.week {display:grid;grid-template-columns:repeat(7,1fr);margin:10px auto 0;width:61.25%;font-size:clamp(1rem,1.4vw,1.3rem)}
 .week b {font-weight:inherit}
 .week li {width:fit-content;margin:auto}
 .week [aria-current] {color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}

@@ -42,7 +42,6 @@
 <a href="tel:+491234567890">Anrufen <span>01234 567890</span></a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant%20Sofram%2C%20Lindenstra%C3%9Fe%202%2C%2012345%20Musterstadt">Anfahrt</a>
 </nav>
-<figcaption>Zeichnung: Ovaler Teller mit Gabel und Messer</figcaption>
 </figure>
 </header>
 <div class="visit">
@@ -128,7 +127,23 @@ function update(now = new Date()) {
     message = (end ? 'Geschlossen' : 'Heute Ruhetag') + ' · öffnet ' + when + ' um ' + hours[next][0] + ' Uhr'
   }
   const status = document.getElementById('status')
-  if (status.textContent !== message) status.textContent = message
+  if (status.dataset.text !== message) {
+    status.dataset.text = message
+    const parts = message.split(' · ')
+    status.replaceChildren()
+    parts.forEach((part, i) => {
+      if (i) {
+        const dot = document.createElement('span')
+        dot.className = 'dot'
+        dot.textContent = ' · '
+        status.append(dot)
+      }
+      const span = document.createElement('span')
+      span.className = 'part'
+      span.textContent = part
+      status.append(span)
+    })
+  }
 }
 update()
 setInterval(update, 10000)

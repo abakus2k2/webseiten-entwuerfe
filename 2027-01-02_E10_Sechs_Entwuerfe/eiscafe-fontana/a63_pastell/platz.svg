@@ -41,11 +41,11 @@
 </g>
 <path fill="#f4e3cd" d="M0 320L423 338 738 344 1093 333 1440 316V420H0Z"/>
 <path fill="#e7cdb6" d="M0 358L451 348 120 372 0 369ZM123 397L535 372 380 394ZM819 356L1440 338V365ZM1038 381L1401 395 1440 408ZM409 412L592 391 543 411Z"/>
-<use xlink:href="#baum" transform="translate(99 363) scale(1.52)"/>
+<use xlink:href="#baum" transform="translate(99 363) scale(1.4)"/>
 <use xlink:href="#baum" transform="translate(304 347) scale(.89)"/>
 <use xlink:href="#baum" transform="translate(885 345) scale(.78)"/>
 <use xlink:href="#baum" transform="translate(1051 351) scale(1.13)"/>
-<use xlink:href="#baum" transform="translate(1325 363) scale(1.67)"/>
+<use xlink:href="#baum" transform="translate(1325 363) scale(1.4)"/>
 <path fill="#c9bbab" d="M487 388Q567 370 735 374L1044 391Q849 406 646 401Z"/>
 <path fill="#87aea5" d="M554 308Q573 278 725 280Q867 281 887 308L875 336 567 334Z"/>
 <path fill="#aedbd1" d="M562 315Q602 290 716 292Q835 289 878 315L823 340 603 335Z"/>
