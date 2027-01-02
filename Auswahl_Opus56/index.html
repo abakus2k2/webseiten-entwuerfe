@@ -75,6 +75,7 @@ h2 { font-size: 1.625rem; line-height: 1.2; }
 .karte.gewaehlt .wahl { background: var(--gut-hell); }
 .wahl input { width: 1.75rem; height: 1.75rem; margin: 0; accent-color: var(--gut); cursor: pointer; }
 .wahl b { font-size: 1.1875rem; line-height: 1.45; }
+.modell { display: inline-block; margin-left: 0.25rem; padding: 0.05rem 0.45rem; border: 1px solid var(--linie); color: var(--leise); font-size: 0.8125rem; font-weight: 600; line-height: 1.5; vertical-align: 0.15em; max-width: 100%; }
 .wahl small { grid-column: 2; font-size: 0.9375rem; line-height: 1.4; color: var(--leise); }
 @media (min-width: 70rem) { .wahl small { min-height: 4.2em; } }
 .schau { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); gap: 0.75rem; align-items: start; padding: 0 1rem 1rem; }
@@ -190,12 +191,12 @@ td.ja { color: var(--gut); font-weight: 600; }
       ["v1_pastell", "Fassade mit Zeichnung", "Weinrote Hauswand mit großem Bogenfenster, darin Wein, Panino und Olivenzweig; je geöffnetem Tag ein kleiner Bogen.", "Fraunces", ["#8C2F39", "#F5EFE6", "#55612F", "#E3E7D0"]],
       ["v2_ohne_bild", "Marmorhaus", "Ein Haus mit eingelegtem Steinmuster wie an Fassaden in Florenz, im Tor stehen Lilie und Öffnungszeiten.", "Fraunces", ["#E3E7D0", "#8C2F39", "#FFFFFF", "#55612F"]],
       ["v3_frei", "Marmorpapier mit Banderole", "Buntes Florentiner Kammpapier über die ganze Breite, darum ein gelbes Band wie um ein Feinkostpaket.", "Literata", ["#0B4A4F", "#F2B441", "#E4573D", "#9ED0C4"]],
-      ["a63_pastell", "Astra 6.3: Sieben Fenster", "Pastellfassade mit sieben Bogenfenstern, eins je Wochentag; an den drei Öffnungstagen stehen sie offen, darüber eine Weinrebe.", "Fraunces", ["#FAE3E1", "#76233E", "#F8D2BB", "#492333"]]]},
+      ["a63_pastell", "Sieben Fenster", "Pastellfassade mit sieben Bogenfenstern, eins je Wochentag; an den drei Öffnungstagen stehen sie offen, darüber eine Weinrebe.", "Fraunces", ["#FAE3E1", "#76233E", "#F8D2BB", "#492333"]]]},
     {slug: "eiscafe-fontana", name: "Eiscafé Fontana", ort: "Musterstadt", zeiten: "Mi bis So geöffnet, Mo und Di Ruhetag", v: [
       ["v1_pastell", "Markise mit Zeichnung", "Gestreifte Markise über der Seite, darunter der Platz mit Brunnen, Eisbecher und Kaffee.", "Fraunces", ["#FBD3BF", "#1F4E6B", "#F0A183", "#EDF6F7"]],
       ["v2_ohne_bild", "Schalenbrunnen", "Ein Brunnen aus Halbkreisen und feinen Wasserlinien, im untersten Becken steht die Woche.", "Fraunces", ["#E4EBEF", "#1F4E6B", "#FBD3BF", "#14202B"]],
       ["v3_frei", "Fünf Kugeln", "Himbeerrote Seite mit einer großen Eistüte: jeder geöffnete Tag ist eine Kugel, die Ruhetage stehen auf der Waffel.", "Bricolage Grotesque", ["#B8124A", "#FFE9A8", "#BFE3B4", "#F9B6CC", "#EDB256"]],
-      ["a63_pastell", "Astra 6.3: Fünf Wasserstrahlen", "Pastellbrunnen auf einem Platz, fünf Strahlen für die fünf Öffnungstage; in der Schale steht, ob gerade geöffnet ist.", "Fraunces", ["#E2F2EB", "#163E35", "#30594C", "#F3EFE9"]]]},
+      ["a63_pastell", "Fünf Wasserstrahlen", "Pastellbrunnen auf einem Platz, fünf Strahlen für die fünf Öffnungstage; in der Schale steht, ob gerade geöffnet ist.", "Fraunces", ["#E2F2EB", "#163E35", "#30594C", "#F3EFE9"]]]},
     {slug: "karim-imbiss", name: "Karim Imbiss", ort: "Musterstadt-Süd", zeiten: "Jeden Tag 11:00 bis 21:30 Uhr", v: [
       ["v1_pastell", "Plakat mit Zeichnung", "Senfgelbes Plakat mit riesigem Namen und einem Teller, darauf Döner im Fladenbrot, Salat und Tee.", "Bricolage Grotesque", ["#FADA93", "#A3402A", "#F9F5EC", "#2A1C16"]],
       ["v2_ohne_bild", "Rautenschild", "Das Rautenmuster vom Fladenbrot wird zum großen Schild auf der Spitze, in der Mitte stehen die Zeiten.", "Bricolage Grotesque", ["#A3402A", "#FADA93", "#E2A93F", "#FFFFFF"]],
@@ -249,6 +250,7 @@ td.ja { color: var(--gut); font-weight: 600; }
     var b = schirm.clientWidth;
     if (b) schirm.firstElementChild.style.transform = "scale(" + b / MASSE[schirm.dataset.art][0] + ")";
   }
+  var MODELLE = {"casa-florentina/v1_pastell": "Claude Opus 5.6", "casa-florentina/v2_ohne_bild": "Claude Opus 5.6", "casa-florentina/v3_frei": "Claude Opus 5.6", "eiscafe-fontana/v1_pastell": "Claude Opus 5.6", "eiscafe-fontana/v2_ohne_bild": "Claude Opus 5.6", "eiscafe-fontana/v3_frei": "Claude Opus 5.6", "karim-imbiss/v1_pastell": "Claude Opus 5.6", "karim-imbiss/v2_ohne_bild": "Claude Opus 5.6", "karim-imbiss/v3_frei": "Claude Opus 5.6", "restaurant-sofram/v1_pastell": "Claude Opus 5.6", "restaurant-sofram/v2_ohne_bild": "Claude Opus 5.6, überarbeitet mit Opus 5.5", "restaurant-sofram/v3_frei": "Claude Opus 5.6", "restaurant-sofram/v4_runde_sofra": "Claude Opus 5.5", "casa-florentina/a63_pastell": "Astra 6.3", "eiscafe-fontana/a63_pastell": "Astra 6.3"};
   var beobachter = new ResizeObserver(function (alle) { alle.forEach(function (a) { skaliere(a.target); }); });
 
   BETRIEBE.forEach(function (b) {
@@ -265,7 +267,10 @@ td.ja { color: var(--gut); font-weight: 600; }
       r.type = "radio"; r.name = "wahl_" + b.slug; r.value = v[0];
       r.checked = zustand.wahl[b.slug] === v[0];
       r.addEventListener("change", function () { zustand.wahl[b.slug] = v[0]; speichern(); zeige(); });
-      l.append(r, el("b", "", v[1]), el("small", "", v[2]));
+      var tb = el("b", "", v[1]), mo = MODELLE[b.slug + "/" + v[0]];
+      if (!mo) throw new Error("Modell fehlt: " + b.slug + "/" + v[0]);
+      tb.append(" ", el("span", "modell", mo));
+      l.append(r, tb, el("small", "", v[2]));
       ["computer", "handy"].forEach(function (art) {
         var d = el("div", "schirm schirm--" + art);
         d.dataset.art = art;
