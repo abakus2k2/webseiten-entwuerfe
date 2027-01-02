@@ -203,7 +203,6 @@ td.ja { color: var(--gut); font-weight: 600; }
       ["v3_frei", "Sieben Mal Döner", "Salatgrüne Seite mit einem Döner je Wochentag in kräftigen Farben, das achte Feld nennt die Zeiten.", "Bricolage Grotesque", ["#CDE66B", "#D93A25", "#F7BFD0", "#7A2B6B", "#1B6B3A"]]]},
     {slug: "restaurant-sofram", name: "Restaurant Sofram", ort: "Musterstadt", zeiten: "bis 23 Uhr geöffnet, Mi Ruhetag", v: [
       ["v1_pastell", "Gedeckter Tisch mit Zeichnung", "Helle Seite, auf der Pizza, Döner und Tee ohne Rahmen liegen, darüber der Name in voller Breite.", "Literata", ["#F9F5EC", "#9A3324", "#47592A", "#2B1D16"]],
-      ["v2_ohne_bild", "Gedeckte Tafel in Gold", "Dunkle Seite mit einer langen gedeckten Tafel von oben, die Zeiten liegen auf dem Tischläufer.", "Literata", ["#1C1F1A", "#D4B25A", "#272B24", "#ECEAE3"]],
       ["v3_frei", "Streifentuch", "Ein buntes Tischtuch aus sieben Bahnen, eine je Tag; am Ruhetag sind nur die Fäden zu sehen.", "Bricolage Grotesque", ["#3D1238", "#C4243F", "#F5A03C", "#8FD3CB", "#F6B9BF"]],
       ["v4_runde_sofra", "Runde Sofra", "Dunkle Seite mit einem runden Tisch von oben und sieben Plätzen, einer je Wochentag; am Ruhetag bleibt der Platz frei, heute ist der Teller gold.", "Literata", ["#1C1F1A", "#D4B25A", "#272B24", "#ECEAE3"]]]}
   ];
@@ -250,7 +249,7 @@ td.ja { color: var(--gut); font-weight: 600; }
     var b = schirm.clientWidth;
     if (b) schirm.firstElementChild.style.transform = "scale(" + b / MASSE[schirm.dataset.art][0] + ")";
   }
-  var MODELLE = {"casa-florentina/v1_pastell": "Claude Opus 5.6", "casa-florentina/v2_ohne_bild": "Claude Opus 5.6", "casa-florentina/v3_frei": "Claude Opus 5.6", "eiscafe-fontana/v1_pastell": "Claude Opus 5.6", "eiscafe-fontana/v2_ohne_bild": "Claude Opus 5.6", "eiscafe-fontana/v3_frei": "Claude Opus 5.6", "karim-imbiss/v1_pastell": "Claude Opus 5.6", "karim-imbiss/v2_ohne_bild": "Claude Opus 5.6", "karim-imbiss/v3_frei": "Claude Opus 5.6", "restaurant-sofram/v1_pastell": "Claude Opus 5.6", "restaurant-sofram/v2_ohne_bild": "Claude Opus 5.6, überarbeitet mit Opus 5.5", "restaurant-sofram/v3_frei": "Claude Opus 5.6", "restaurant-sofram/v4_runde_sofra": "Claude Opus 5.5", "casa-florentina/a63_pastell": "Astra 6.3", "eiscafe-fontana/a63_pastell": "Astra 6.3"};
+  var MODELLE = {"casa-florentina/v1_pastell": "Claude Opus 5.6", "casa-florentina/v2_ohne_bild": "Claude Opus 5.6", "casa-florentina/v3_frei": "Claude Opus 5.6", "eiscafe-fontana/v1_pastell": "Claude Opus 5.6", "eiscafe-fontana/v2_ohne_bild": "Claude Opus 5.6", "eiscafe-fontana/v3_frei": "Claude Opus 5.6", "karim-imbiss/v1_pastell": "Claude Opus 5.6", "karim-imbiss/v2_ohne_bild": "Claude Opus 5.6", "karim-imbiss/v3_frei": "Claude Opus 5.6", "restaurant-sofram/v1_pastell": "Claude Opus 5.6", "restaurant-sofram/v3_frei": "Claude Opus 5.6", "restaurant-sofram/v4_runde_sofra": "Claude Opus 5.5", "casa-florentina/a63_pastell": "Astra 6.3", "eiscafe-fontana/a63_pastell": "Astra 6.3"};
   var beobachter = new ResizeObserver(function (alle) { alle.forEach(function (a) { skaliere(a.target); }); });
 
   BETRIEBE.forEach(function (b) {
